@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Lucky Vault</title>
-<meta name="description" content="Lucky Vault is a colorful minimalist 2D casino and mini-games web app for mobile.">
+<title>Lucky Gamba</title>
+<meta name="description" content="Lucky Gamba is a colorful minimalist 2D casino and mini-games web app for mobile.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --bg:#000;--card:#101014;--ac:#00ffa3;--ac2:#7a5cff;--tx:#f2f2f5;--ok:#00ffa3;--bad:#ff4d6d;
@@ -468,16 +467,90 @@ header .hname{flex:1;min-width:0;font-weight:800;font-size:14px;white-space:nowr
 .lm-mode{text-align:center;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:8px 2px;cursor:pointer;font:inherit}.lm-mode b{display:block;font-size:12px}.lm-mode small{font-size:9px;opacity:.7;line-height:1.3;display:block}
 .lm-mode.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg));box-shadow:0 0 12px color-mix(in srgb,var(--ac) 40%,transparent)}
 .lm-sum{text-align:center;font-weight:700;font-size:13px;min-height:20px;margin:6px 0}.lm-go{width:100%;padding:14px;font-size:16px}
+
+/* ===== Lucky Gamba v2 ===== */
+.logo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px;font-weight:900;letter-spacing:.02em;line-height:1.15}
+.lg-l{display:inline-block;color:var(--c);text-shadow:0 0 12px var(--c);animation:lgb 1.7s ease-in-out infinite;animation-delay:calc(var(--i)*.11s)}
+.lg-s{width:.35em}.lg-i{display:inline-block;margin:0 .15em}
+.lg-i.d{animation:lgr 3.2s cubic-bezier(.6,0,.4,1) infinite}.lg-i.c{animation:lgf 2.2s ease-in-out infinite alternate}
+.lg-suits{flex-basis:100%;text-align:center;font-size:.55em;letter-spacing:.5em;margin-top:2px}
+.lg-suits b{display:inline-block;animation:lgb 1.9s ease-in-out infinite;animation-delay:calc(var(--k)*.25s)}
+@keyframes lgb{50%{transform:translateY(-.2em) rotate(-5deg)}}
+@keyframes lgr{0%{transform:rotate(0)}60%,100%{transform:rotate(360deg)}}
+@keyframes lgf{from{transform:rotate(-16deg) translateY(0)}to{transform:rotate(16deg) translateY(-.12em)}}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin:10px 0}
+.seg-b{border:1px solid hsl(var(--h) 60% 40%/.5);background:hsl(var(--h) 45% 13%);color:var(--tx);border-radius:14px;padding:8px 2px;font:700 11px system-ui;cursor:pointer;transition:transform .12s,box-shadow .2s}
+.seg-b b{display:block;font-size:22px;margin-bottom:2px}.seg-b.on{background:hsl(var(--h) 65% 28%);box-shadow:0 0 14px hsl(var(--h) 90% 50%/.55);transform:translateY(-2px)}
+[data-t=white] .seg-b{background:hsl(var(--h) 60% 94%)}[data-t=white] .seg-b.on{background:hsl(var(--h) 70% 82%)}
+.gm{border-color:var(--bd)}.gm-head{display:flex;gap:10px;align-items:center;margin-bottom:6px}.gm-head>span{font-size:30px}.gm-head h3{margin:0}.gm-head small{opacity:.7;line-height:1.3;display:block;font-size:12px}
+.gcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--tx);cursor:pointer;margin:10px 0;padding:14px;border-radius:16px;font:inherit;border:1px solid hsl(var(--h) 60% 40%/.5);background:linear-gradient(120deg,hsl(var(--h) 50% 16%),var(--card))}
+.gcard .gi{font-size:30px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:hsl(var(--h) 70% 30%)}.gcard small{display:block;opacity:.7;font-size:12px}.gcard>i{margin-left:auto;font-style:normal;color:hsl(var(--h) 90% 65%)}.gcard:active{transform:scale(.98)}
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.qz-dots{display:flex;gap:4px;flex:1}.qz-dots i{flex:1;height:6px;border-radius:4px;background:var(--bd2)}.qz-dots i.d{background:var(--ac)}.qz-dots i.c{background:var(--ac2);animation:lgb 1s infinite}
+.qz-q{display:flex;gap:12px;align-items:center;margin:14px 0}.qz-ring{width:56px;height:56px;flex:none;transform:rotate(-90deg)}.qz-ring circle{fill:none;stroke-width:5}.qz-ring .rb{stroke:var(--bd2)}.qz-ring .rf{stroke:var(--ac);stroke-linecap:round;transition:stroke .3s}
+.qz-t{margin:0;font-size:17px;color:var(--tx);background:none;-webkit-text-fill-color:var(--tx)}.qz-big{font-size:46px;line-height:1.1}
+.qz-o{display:grid;gap:8px}.qz-o .qb{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;transition:transform .12s,opacity .2s}.qz-o .qb em{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--bd2);font-size:12px;flex:none}.qz-o .qb:active{transform:scale(.98)}.qz-o .qb.ok{animation:lgb .4s}.qz-o .qb.no{animation:shk .35s}
+.qfact{margin-top:10px;padding:10px;border-radius:12px;background:var(--inp);border:1px solid var(--bd2);font-size:13px}.qfact.win{color:var(--ok);font-weight:700}
+.qz-end{text-align:center}.shake{animation:shk .3s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.nd.frz{background:var(--ac)}.b.stop{min-width:160px;font-size:16px}
+.set h3,.pf h3{margin-bottom:10px}.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.sw-b{display:flex;align-items:center;gap:7px;padding:9px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:600 12px system-ui;cursor:pointer}.sw-b i{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));flex:none}.sw-b.on{border-color:var(--ac)}
+.tg-row{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 4px;background:none;border:0;border-bottom:1px solid var(--bd2);color:var(--tx);font:inherit;cursor:pointer}.tg-row:last-child{border:0}
+.sw2{width:44px;height:26px;border-radius:14px;background:var(--bd);position:relative;transition:background .2s}.sw2::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}.sw2.on{background:var(--ac)}.sw2.on::after{transform:translateX(18px)}
+.pf-top{text-align:center}.pf-av{position:relative;width:96px;height:96px;margin:auto}.pf-av .av{width:96px;height:96px}.pf-cam{position:absolute;right:-4px;bottom:-4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#000;cursor:pointer;font-size:15px}
+.pf-name{display:flex;gap:6px;justify-content:center;margin:10px 0}.pf-name input{width:150px;text-align:center;font-weight:700}
+.pf-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd2);font-size:13px}.pf-row:last-child{border:0}
+
+/* ===== v3: audio, casino, room ===== */
+#aud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:12px;right:12px;max-width:340px;margin-left:auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px 14px 12px;box-shadow:0 12px 30px var(--sh);z-index:20;display:none}#aud.open{display:block;animation:dl .15s}
+.aud-t{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;background:none;border:0;border-bottom:1px solid var(--bd2);color:var(--tx);font:600 14px system-ui;cursor:pointer}.aud-t span{flex:1;text-align:left}
+.aud-v{display:flex;align-items:center;gap:8px;margin-top:12px}.aud-v input{flex:1;padding:0;accent-color:var(--ac)}
+.hh-txt{flex:1 1 150px}.hh-char{flex:none}.home-hero{flex-wrap:wrap;justify-content:center}
+.pl-felt,.pk-felt{background:radial-gradient(ellipse at 50% 0,#0b7a45,#054d2b 75%);border:5px solid #5a3a1a;border-radius:22px;padding:10px 6px 12px;text-align:center;box-shadow:inset 0 0 30px #000a;color:#f2f2f5}
+.pl-hist{display:flex;gap:5px;justify-content:center;min-height:24px;margin-top:6px;flex-wrap:wrap}.pl-hist span{font:800 11px system-ui;color:#000;border-radius:10px;padding:3px 8px}
+.pk-row{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}.pkw{cursor:pointer}.pkw small{height:14px;font-size:10px;color:#ffd24a;font-weight:800;margin-top:6px}
+.pc2{width:54px;height:78px;background:#fff;border-radius:9px;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:0 4px 10px #0008;border:3px solid transparent;transition:transform .15s,box-shadow .15s;animation:dl .25s ease-out;user-select:none}
+.pc2 i{font-style:normal;font-size:21px;line-height:1}.pc2 b{font-size:26px;line-height:1.1}.pc2.rd{color:#e11d48}.pc2.hold{transform:translateY(-10px);border-color:#ffd24a;box-shadow:0 0 16px #ffd24a99}
+.pc2.bk{background:repeating-linear-gradient(45deg,#7a5cff,#7a5cff 6px,#5a3cd8 6px,#5a3cd8 12px);color:#fff}
+.pk-pay summary{cursor:pointer;font-weight:700;margin:10px 0 4px}
+.rm-pl{display:flex;gap:8px;margin:8px 0}.rm-p{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;background:var(--inp);border:1px solid var(--bd2);min-width:0}.rm-p.on{border-color:var(--ok)}.rm-p .av{width:46px;height:46px;font-size:22px}.rm-p b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rm-p small{opacity:.65;font-size:11px}
+.mp-invite{text-align:center;padding:14px;border-radius:16px;background:var(--inp);border:2px solid var(--ac);margin:10px 0}.mp-invite h3{margin:4px 0}
+#mpPlay.locked{pointer-events:none;opacity:.55}
+.room-code{cursor:pointer;user-select:none}
+
+/* ===== wheel of fortune v2 ===== */
+.rl-wheel svg{display:block;width:100%;filter:drop-shadow(0 8px 16px var(--sh))}.rl-wheel.jp{animation:wfj .5s ease-in-out 6}
+@keyframes wfj{50%{filter:drop-shadow(0 0 26px #ffd24a)}}
+.wf-b{fill:#ffd24a;animation:wfb .8s steps(1) infinite}@keyframes wfb{50%{fill:#7a5a10}}
+.wf-ptr{transform-box:fill-box;transform-origin:50% 0}.wf-ptr.flick{animation:wfk .13s ease-out}@keyframes wfk{0%{transform:rotate(-24deg)}100%{transform:rotate(0)}}
+.wf-h{font:800 11px system-ui;border-radius:10px;padding:3px 8px;color:#fff;display:inline-block;margin:2px}
+.wf-pay{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.wf-pay span{font:700 11px system-ui;border-radius:10px;padding:4px 9px;border:1px solid var(--pc);color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,var(--card))}
+.rl-spin:disabled{opacity:.5;filter:grayscale(.6);box-shadow:none;cursor:not-allowed}
+
+/* hero fix */
+.logo{flex-direction:column;flex-wrap:nowrap}.lg-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;white-space:nowrap}.lg-suits{flex-basis:auto}
+.home-hero{flex-wrap:nowrap;align-items:stretch;justify-content:space-between;gap:8px}
+.home-hero .logo{font-size:clamp(14px,4.7vw,23px)!important;align-items:flex-start;margin:4px 0 8px}.home-hero .lg-row{justify-content:flex-start}.home-hero .lg-suits{text-align:left;letter-spacing:.4em}
+.home-hero .hh-txt{flex:1 1 0;min-width:0}.home-hero .hh-char{flex:0 0 42%;display:flex;align-items:center;justify-content:center}.home-hero .hh-char svg{width:112%;height:auto;max-width:none}
+
+/* hero char v2: fill card height, sit on the bottom edge */
+.home-hero{position:relative;min-height:250px}
+.home-hero .hh-txt{flex:none;width:54%;position:relative;z-index:1}
+.home-hero .hh-char{position:absolute;right:-4px;bottom:0;top:8px;flex:none;width:auto;aspect-ratio:120/150;display:block;margin:0}
+.home-hero .hh-char svg{width:100%;height:100%;max-width:none;display:block}
+
+/* suits centered under the title */
+.home-hero .logo{display:inline-flex;align-items:stretch}
+.home-hero .lg-suits{text-align:center;letter-spacing:.5em;padding-left:.5em}
 </style>
 </head>
 <body>
 <header>
   <span id="hav" class="av"></span>
   <span id="hname" class="hname"></span>
-  <button id="musBtn" class="mus-btn" onclick="toggleMusic()" title="Lucky Lofi" aria-label="Music player"><span class="eq"><i></i><i></i><i></i></span><span id="musIc">▶</span></button>
-  <button id="sndBtn" class="snd-btn" onclick="toggleMute()" title="Toggle sound">🔊</button>
+  <button id="musBtn" class="mus-btn" onclick="audPanel()" title="Audio" aria-label="Audio settings"><span class="eq"><i></i><i></i><i></i></span><span id="musIc">🔊</span></button>
   <div class="bal"><span id="bc"></span><br><span id="bd" style="color:var(--bad)"></span></div>
 </header>
+<div id="aud"></div>
 <main id="main"></main>
 <div id="toast"></div>
 <nav id="nav"></nav>
@@ -549,10 +622,11 @@ function toggleMute() {
     snd(660, .08, 'triangle', .12);
     toast('🔊 Sound ON');
   } else {
-    toast('🔇 Sound Muted');
+    toast('🔇 Sound effects muted (music unaffected)');
   }
 }
 
+const VOL = () => (S && Number.isFinite(S.vol) ? S.vol : .8);
 const snd = (f, d = .1, t = 'sine', v = .15, at = 0) => {
   if (S && S.muted) return;
   try {
@@ -561,7 +635,7 @@ const snd = (f, d = .1, t = 'sine', v = .15, at = 0) => {
     const o = AC.createOscillator(), g = AC.createGain(), s = AC.currentTime + at;
     o.type = t;
     o.frequency.value = f;
-    g.gain.setValueAtTime(v, s);
+    g.gain.setValueAtTime(Math.max(.0002, v * VOL()), s);
     g.gain.exponentialRampToValueAtTime(.001, s + d);
     o.connect(g);
     g.connect(AC.destination);
@@ -578,7 +652,7 @@ const noise = (d = .15, v = .3, hp = 800) => {
     const n = AC.sampleRate * d | 0, b = AC.createBuffer(1, n, AC.sampleRate), a = b.getChannelData(0);
     for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n);
     const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
-    s.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = v;
+    s.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = v * VOL();
     s.connect(f); f.connect(g); g.connect(AC.destination); s.start();
   } catch (e) {}
 };
@@ -661,7 +735,7 @@ function lfStart() {
     if (!LF.nb) { LF.nb = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const a = LF.nb.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; }
     const bus = AC.createGain(), lp = AC.createBiquadFilter();
     lp.type = 'lowpass'; lp.frequency.value = 4800; lp.Q.value = .6;
-    bus.gain.setValueAtTime(.0001, AC.currentTime); bus.gain.linearRampToValueAtTime(.5, AC.currentTime + 1.5);
+    bus.gain.setValueAtTime(.0001, AC.currentTime); bus.gain.linearRampToValueAtTime(.0001 + .5 * VOL(), AC.currentTime + 1.5);
     bus.connect(lp); lp.connect(AC.destination); LF.bus = bus; LF.lp = lp;
     const n = AC.sampleRate * 4, cb = AC.createBuffer(1, n, AC.sampleRate), c = cb.getChannelData(0);
     for (let i = 0; i < n; i++) { c[i] = (Math.random() * 2 - 1) * .004; if (Math.random() < .00025) c[i] = (Math.random() * 2 - 1) * .5; }
@@ -684,20 +758,35 @@ function lfStop() {
 function lfSync() {
   const b = $('#musBtn'); if (!b) return;
   b.classList.toggle('on', LF.on);
-  $('#musIc').textContent = LF.on ? '⏸' : '▶';
+  $('#musIc').textContent = S.muted ? '🔇' : '🔊';
 }
 function lfApply() {
-  const want = S.music && !S.muted;
+  const want = S.music;
   if (want && !LF.on && LF.armed) lfStart(); else if (!want && LF.on) lfStop();
   lfSync();
 }
 function toggleMusic() {
   LF.armed = true;
   if (LF.on) { S.music = false; lfStop(); toast('🎵 Music paused'); }
-  else { S.music = true; S.muted = false; lfStart(); toast('🎵 Lucky Lofi — chill casino beats'); }
+  else { S.music = true; lfStart(); toast('🎵 Lucky Lofi — chill casino beats'); }
   save(); refresh();
 }
 document.addEventListener('pointerdown', () => { LF.armed = true; if (S && S.music) lfApply(); }, { once: true, passive: true });
+
+function audRender() {
+  const a = $('#aud'); if (!a) return;
+  a.innerHTML = `<button class="aud-t" onclick="toggleMute();audRender()">${S.muted ? '🔇' : '🔊'}<span>Sound effects</span><i class="sw2 ${!S.muted ? 'on' : ''}"></i></button><button class="aud-t" onclick="toggleMusic();audRender()">${S.music ? '⏸' : '▶'}<span>Lucky Lofi music</span><i class="sw2 ${S.music ? 'on' : ''}"></i></button><div class="aud-v"><span>🔈</span><input type="range" min="0" max="100" value="${Math.round(VOL() * 100)}" oninput="setVol(this.value)" onchange="snd(660,.08,'triangle',.15)"><span>🔊</span></div>`;
+}
+function audPanel() { const a = $('#aud'); a.classList.toggle('open'); if (a.classList.contains('open')) audRender(); }
+function setVol(v) {
+  S.vol = Math.min(1, Math.max(0, v / 100));
+  if (LF.bus && AC) { try { LF.bus.gain.setTargetAtTime(.0001 + .5 * S.vol, AC.currentTime, .05); } catch (e) {} }
+  clearTimeout(setVol.t); setVol.t = setTimeout(save, 300);
+}
+document.addEventListener('pointerdown', e => { const a = $('#aud'); if (a && a.classList.contains('open') && !a.contains(e.target) && !e.target.closest('#musBtn')) a.classList.remove('open'); }, true);
+
+/* ---------- LOGO ---------- */
+const logo = (sz = 32) => `<div class="logo" style="font-size:${sz}px"><div class="lg-row"><span class="lg-i d">🎲</span>${[...'Lucky Gamba'].map((c, i) => c === ' ' ? '<i class="lg-s"></i>' : `<span class="lg-l" style="--i:${i};--c:hsl(${i * 34} 95% 62%)">${c}</span>`).join('')}<span class="lg-i c">🃏</span></div><div class="lg-suits"><b style="--k:0;color:var(--tx)">♠</b><b style="--k:1;color:#ff4d6d">♥</b><b style="--k:2;color:#ffd24a">♦</b><b style="--k:3;color:#2bb8ff">♣</b></div></div>`;
 
 /* ---------- WELCOME / NEW PLAYER SETUP ---------- */
 let su = { n: '', bt: 'm', sk: 0, hc: 0 };
@@ -708,7 +797,7 @@ function openSetup() {
   const d = document.createElement('div');
   d.id = 'setup';
   d.innerHTML = `<div class="su-card">
-    <small>WELCOME TO</small><h2>Lucky Vault</h2>
+    <small>WELCOME TO</small>${logo(30)}
     <p>Create your player. You can restyle later in the Style tab.</p>
     <div id="suprev"></div>
     <input id="sun" maxlength="14" autocomplete="off" placeholder="Choose a username" value="${escHTML(su.n)}" oninput="su.n=this.value;$('#suerr').textContent=''">
@@ -716,7 +805,7 @@ function openSetup() {
     <div class="row" id="sumodel"></div>
     <div class="skins" id="suskin"></div>
     <div class="skins" id="suhair"></div>
-    <button class="b" style="width:100%" onclick="suGo()">🎰 Enter the Vault</button></div>`;
+    <button class="b" style="width:100%" onclick="suGo()">🎰 Enter Lucky Gamba</button></div>`;
   document.body.appendChild(d);
   suDraw();
 }
@@ -842,7 +931,7 @@ const THEMES = [
 ];
 const AVATARS = ['😎', '🤠', '🦊', '👑', '🐺', '🎩', '🤖', '👻'];
 const mk = () => ({ clean: 500, dirty: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { tee: 1, short: 1, bob: 1 }, eq: {}, wf: 0, bt: 'm', hc: 0 });
-const freshState = () => ({ p: { Player: mk() }, c: 'Player', t: 'amoled', bet: 10, cg: 'blackjack', wmsg: '', muted: false, jp: 2500 });
+const freshState = () => ({ p: { Player: mk() }, c: 'Player', t: 'amoled', bet: 10, cg: 'blackjack', wmsg: '', muted: false, vol: .8, jp: 2500 });
 
 function normalizeState(raw) {
   const base = freshState();
@@ -893,6 +982,7 @@ function normalizeState(raw) {
   if (!Object.keys(base.p).length) base.p.Player = mk();
   const wanted = cleanName(raw.c);
   base.c = base.p[wanted] ? wanted : Object.keys(base.p)[0];
+  Object.keys(base.p).forEach(k => { if (k !== base.c) delete base.p[k]; });
   base.setup = Boolean(raw.setup) || base.c !== 'Player';
   base.music = Boolean(raw.music);
   base.t = THEMES.some(x => x[0] === raw.t) ? raw.t : 'amoled';
@@ -900,6 +990,7 @@ function normalizeState(raw) {
   base.cg = ['blackjack', 'slots', 'roulette', 'coin', 'plinko', 'keno', 'poker'].includes(raw.cg) ? raw.cg : 'blackjack';
   base.wmsg = typeof raw.wmsg === 'string' ? raw.wmsg.slice(0, 80) : '';
   base.muted = Boolean(raw.muted);
+  base.vol = Number.isFinite(Number(raw.vol)) ? Math.min(1, Math.max(0, Number(raw.vol))) : .8;
   base.jp = Number.isFinite(Number(raw.jp)) && Number(raw.jp) >= 2500 ? Math.floor(Number(raw.jp)) : 2500;
   return base;
 }
@@ -929,16 +1020,6 @@ function refresh() {
   if (window.lfApply) lfApply();
   document.documentElement.dataset.t = S.t;
 }
-function switchPlayer(name) {
-  if (!S.p[name]) return;
-  if (name !== 'GYRO') { gyroCheatUnlocked = false; gyroPassPromptOpen = false; }
-  abortRound();
-  S.c = name;
-  save();
-  refresh();
-  go(tab);
-}
-
 function rec(g, net, win, who) {
   const p = S.p[who || S.c];
   if (!p) return;
@@ -984,7 +1065,10 @@ function claimQuest(qid) {
   toast('🎁 Claimed +' + def.reward + ' 🪙!');
   if (tab === 'skill') renderQuestCard();
 }
+let mpLive = null;
+const MPCZ = ['blackjack', 'slots', 'roulette', 'coin', 'plinko', 'keno', 'poker'];
 function stake() {
+  if (mpLive) return 1;
   const b = S.bet;
   if (P().clean < b) {
     toast('Not enough coins - try Skill, Aim or Quiz');
@@ -995,6 +1079,7 @@ function stake() {
   return b;
 }
 function done(g, b, m, t, who = S.c) {
+  if (mpLive) { submitMpScore(m, (t || g) + ' · x' + m); return; }
   const p = S.p[who];
   if (!p) return;
   const w = Math.round(b * m);
@@ -1627,12 +1712,13 @@ const pcol = m => m >= 3 ? '#ffd24a' : m >= 1 ? '#00ffa3' : '#ff4d6d';
 let pbs = [], pps = [], pfl = {}, pbf = {};
 
 G.plinko = el => {
-  pbs = []; pps = []; pfl = {}; pbf = {};
+  pbs = []; pps = []; pfl = {}; pbf = {}; plHist = [];
   onAbort(() => { pbs = []; pps = []; });
   el.innerHTML = `
-    <div class="pl-board"><canvas id="pc" style="width:min(100%,300px,calc((100svh - 400px) * .88));min-width:230px;aspect-ratio:300/340;display:block;margin:auto"></canvas></div>
-    <div class="row"><button class="b" onclick="drop(1)">🔻 DROP</button><button class="chip" onclick="drop(5)">Drop 5 balls</button></div>
-    <h3 style="margin-top:10px">📜 Paytable</h3>
+    <div class="pl-felt"><div class="ft">PLINKO · 8 ROWS</div>
+      <canvas id="pc" style="width:min(100%,300px,calc((100svh - 420px) * .88));min-width:230px;aspect-ratio:300/340;display:block;margin:auto"></canvas>
+      <div class="pl-hist" id="plh"></div></div>
+    <div class="rl-bar"><div class="rl-tot"><small>BET</small><b>🪙 ${mpLive ? 'MATCH' : S.bet}</b></div><button class="rl-spin" onclick="drop(1)">DROP</button><div class="rl-mini"><button class="chip" onclick="drop(5)">×5</button></div></div>
     <div class="pt">${PM.map((m, i) => `<div style="border-color:${pcol(m)}"><b style="color:${pcol(m)}">x${m}</b>${(C8[i] / 2.56).toFixed(1)}%</div>`).join('')}</div>
     <p id="res" class="res"></p>`;
   ploop();
@@ -1677,7 +1763,7 @@ function pdraw2(c) {
     for (let i = 0; i <= r; i++) {
       const a = now - (pfl[r + ',' + i] || -1e9), gl = a < 450 ? 1 - a / 450 : 0;
       g.shadowColor = ac; g.shadowBlur = gl * 16;
-      g.fillStyle = gl ? '#fff' : '#777';
+      g.fillStyle = gl ? '#fff' : '#cfe8d8';
       g.beginPath(); g.arc(150 + (i - r / 2) * 32, 60 + r * 30, 4 + gl * 3, 0, 7); g.fill();
     }
   }
@@ -1755,7 +1841,7 @@ function drop(n) {
     pbs.push({ ks, t0: performance.now() + q * 260, h: -1, tr: [] });
     trackTimeout(() => {
       if (rid !== roundId) return;
-      batch.returned += Math.round(b * mult);
+      batch.returned += Math.round(b * mult); plh(mult);
       done('Plinko', b, mult, n > 1 ? `${batch.count} balls · returned ${batch.returned}/${batch.spent} 🪙` : 'x' + mult, who);
     }, q * 260 + PC[8] * 1000);
   }
@@ -1763,6 +1849,8 @@ function drop(n) {
 }
 
 /* Keno - ticket board, animated ball draw, result card */
+let plHist = [];
+function plh(m) { const e = $('#plh'); if (!e) return; plHist.unshift(m); plHist = plHist.slice(0, 10); e.innerHTML = plHist.map(x => `<span style="background:${pcol(x)}">x${x}</span>`).join(''); }
 let kp = [];
 const KM = { 3: 1.5, 4: 6, 5: 40 };
 G.keno = el => {
@@ -1915,30 +2003,26 @@ G.poker = el => {
   pk = null;
   onAbort(() => { pk = null; });
   el.innerHTML = `
-    <div class="felt">
-      <div class="ft">VIDEO POKER · JACKS OR BETTER</div>
-      <div class="cards" id="pkc"></div>
+    <div class="felt pk-felt"><div class="ft">VIDEO POKER · JACKS OR BETTER</div>
+      <div class="pk-row" id="pkc"></div>
       <div class="ft" id="pkn"></div>
-      <div id="pkhint" style="margin-top:6px"></div>
-    </div>
-    <div class="row" id="pkb"></div>
+      <div id="pkhint" style="margin-top:6px"></div></div>
+    <div class="rl-bar"><div class="rl-tot"><small>BET</small><b>🪙 ${mpLive ? 'MATCH' : S.bet}</b></div><span id="pkb" style="flex:1;display:flex;justify-content:center"></span><div style="width:48px"></div></div>
     <p id="res" class="res"></p>
-    <h3>📜 Paytable</h3><table id="ptb"></table>`;
+    <details class="pk-pay"><summary>📜 Paytable</summary><table id="ptb"></table></details>`;
   pkUI();
 };
 function pkUI() {
   const c = $('#pkc');
   if (!c) return;
-  const nm = pk && pk.over ? pe(pk.h)[0] : '';
+  const nm = pk && pk.over ? pe(pk.h)[0] : '', rk = r => ({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[r] || r);
   c.innerHTML = pk
-    ? pk.h.map((x, i) => `<div class="pkw" onclick="pkh(${i})"><span class="cd big ${'♥♦'.includes(x.s) ? 'rd' : ''} ${pk.hold[i] && !pk.over ? 'hold' : ''}">${({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[x.r] || x.r) + x.s}</span><small>${pk.hold[i] && !pk.over ? 'HELD' : '&nbsp;'}</small></div>`).join('')
-    : [0, 1, 2, 3, 4].map(() => '<div class="pkw"><span class="cd big bk">★</span><small>&nbsp;</small></div>').join('');
+    ? pk.h.map((x, i) => `<div class="pkw" onclick="pkh(${i})"><div class="pc2 ${'♥♦'.includes(x.s) ? 'rd' : ''} ${pk.hold[i] && !pk.over ? 'hold' : ''}"><i>${rk(x.r)}</i><b>${x.s}</b></div><small>${pk.hold[i] && !pk.over ? 'HELD' : '&nbsp;'}</small></div>`).join('')
+    : [0, 1, 2, 3, 4].map(() => '<div class="pkw"><div class="pc2 bk"><b>★</b></div><small>&nbsp;</small></div>').join('');
   T('pkn', pk ? (pk.over ? nm : 'Tap cards to hold, then Draw') : 'Press Deal');
-  const hintBox = $('#pkhint');
-  if (hintBox) {
-    hintBox.innerHTML = pk && !pk.over ? `<span class="hint-pill">${escHTML(pkHint(pk.h))}</span>` : '';
-  }
-  $('#pkb').innerHTML = pk && !pk.over ? '<button class="b" onclick="pkDraw()">Draw</button>' : '<button class="b" onclick="pkD()">Deal</button>';
+  const hb = $('#pkhint');
+  if (hb) hb.innerHTML = pk && !pk.over ? `<span class="hint-pill">${escHTML(pkHint(pk.h))}</span>` : '';
+  $('#pkb').innerHTML = pk && !pk.over ? '<button class="rl-spin" onclick="pkDraw()">DRAW</button>' : '<button class="rl-spin" onclick="pkD()">DEAL</button>';
   const t = $('#ptb');
   if (t) t.innerHTML = PTB.map(([n, m]) => `<tr class="${n === nm ? 'hi' : ''}"><td>${n}</td><td>x${m}</td></tr>`).join('');
 }
@@ -2073,24 +2157,42 @@ function renderQuestCard() {
   }).join('');
 }
 
+const SKG = [['sc', '🎯', 'Skill Check'], ['rc', '⚡', 'Reaction'], ['cm', '🎨', 'Color Match'], ['nr', '🔢', 'Number Rush'], ['mp', '🧩', 'Memory Pads']];
+let skCur = 'sc';
 function tSkill() {
-  $('#main').innerHTML = `
-    <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
-      ${[['sc', '🎯', 'Skill Check'], ['rc', '⚡', 'Reaction'], ['cm', '🎨', 'Color Match'], ['nr', '🔢', 'Number Rush'], ['mp', '🧩', 'Memory Pads']].map(([k, i, n], j) => `<button class="tl" style="--h:${j * 70}" onclick="skMode('${k}')"><b>${i}</b>${n}</button>`).join('')}
-    </div>
-    <div class="card" id="sa">Pick a game above. Every win pays coins and advances Skill Quests.</div>
-    <div class="card" id="questBox"></div>`;
+  $('#main').innerHTML = `<div class="seg">${SKG.map(([k, i, n], j) => `<button class="seg-b" data-k="${k}" style="--h:${j * 70}" onclick="skMode('${k}')"><b>${i}</b>${n}</button>`).join('')}</div><div class="card gm" id="sa"></div><div class="card" id="questBox"></div>`;
   renderQuestCard();
+  skMode(skCur);
 }
 function skMode(m) {
   abortRound();
-  $('#sa').innerHTML = {
-    sc: '<h3>🎯 Skill Check</h3><p>3 lives. Stop the needle in the zone. Center hits are PERFECT.</p><div id="sk"></div><p id="sm" class="res"></p><div class="row"><button class="b" onclick="skill()">Start</button></div>',
-    rc: '<h3>⚡ Reaction</h3><p>Tap when it turns green.</p><div id="rk"></div><p id="rm" class="res"></p><div class="row"><button class="b" onclick="rtest()">Go</button></div>',
-    cm: '<h3>🎨 Color Match</h3><p>Tap the name of the INK color, not the word. 15 seconds.</p><div id="sa2"></div><div class="row"><button class="b" onclick="stroop()">Start</button></div>',
-    nr: '<h3>🔢 Number Rush</h3><p>Tap 1 to 9 in order, fast.</p><div id="sa2"></div><div class="row"><button class="b" onclick="nrush()">Start</button></div>',
-    mp: '<h3>🧩 Memory Pads</h3><p>Repeat the growing pattern. Each level pays more.</p><div id="sa2"></div><div class="row"><button class="b" onclick="simon()">Start</button></div>'
+  skCur = m;
+  document.querySelectorAll('.seg-b').forEach(b => b.classList.toggle('on', b.dataset.k === m));
+  const D = {
+    sc: ['🎯', 'Skill Check', 'The needle swings like a pendulum, slowest at the edges. Stop it in the zone. 3 lives, centre hits are PERFECT.', '<div id="sk"></div><p id="sm" class="res"></p>', 'skill()'],
+    rc: ['⚡', 'Reaction', 'Three rounds. Tap the moment it turns green. Tapping early restarts the round.', '<div id="rk"></div><p id="rm" class="res"></p>', 'rtest()'],
+    cm: ['🎨', 'Color Match', 'Tap the INK colour, not the word. 15 seconds, a wrong tap costs a point and a second.', '<div id="sa2"></div>', 'stroop()'],
+    nr: ['🔢', 'Number Rush', 'Tap 1 to 9 in order. Each wrong tap adds half a second.', '<div id="sa2"></div>', 'nrush()'],
+    mp: ['🧩', 'Memory Pads', 'Repeat the growing pattern. It speeds up as you climb.', '<div id="sa2"></div>', 'simon()']
   }[m];
+  $('#sa').innerHTML = `<div class="gm-head"><span>${D[0]}</span><div><h3>${D[1]}</h3><small>${D[2]}</small></div></div>${D[3]}<div class="row"><button class="b" onclick="${D[4]}">▶ Start</button></div>`;
+}
+function needle2(el, w, sp, rid = roundId) {
+  return new Promise(res => {
+    const z = 6 + Math.random() * (88 - w);
+    el.innerHTML = `<div class="bar"><div class="zone" style="left:${z}%;width:${w}%"></div><div class="nd" id="nd"></div></div><div class="row"><button class="b stop" id="stp">STOP</button></div>`;
+    let ph = Math.random() * 6.28, on = 1, x = 50, last = performance.now();
+    const n = $('#nd');
+    onAbort(() => { if (on) { on = 0; res(0); } });
+    const f = () => {
+      if (!on || rid !== roundId || !el.isConnected) return;
+      const now = performance.now(), dt = Math.min(.05, (now - last) / 1000);
+      last = now; ph += sp * 1.8 * dt; x = 50 + 50 * Math.sin(ph);
+      n.style.left = x + '%'; trackRAF(f);
+    };
+    trackRAF(f);
+    $('#stp').onclick = () => { if (!on) return; on = 0; n.classList.add('frz'); res(x >= z && x <= z + w ? 1 - Math.abs(x - z - w / 2) / (w / 2) : 0); };
+  });
 }
 async function skill() {
   if (busy) return;
@@ -2101,7 +2203,7 @@ async function skill() {
   try {
     while (rid === roundId && el.isConnected && lv > 0) {
       T('sm', '❤️'.repeat(lv) + ' · streak ' + st + ' · earned ' + tot);
-      const c = await needleP(el, Math.max(9, 28 - st * 1.5), Math.min(5, 1.5 + st * .15), rid);
+      const c = await needle2(el, Math.max(9, 28 - st * 1.5), Math.min(5, 1.5 + st * .15), rid);
       if (rid !== roundId || !el.isConnected) return;
       if (c > 0) {
         st++;
@@ -2134,21 +2236,21 @@ async function rtest() {
   if (busy) return;
   const el = $('#rk');
   if (!el) return;
-  const rid = startRound();
+  const rid = startRound(), rs = [];
   try {
-    const ms = await react(el, null, rid);
-    if (rid !== roundId || !el.isConnected) return;
-    if (ms == null) return T('rm', 'Too early!');
-    const c = Math.max(5, Math.round(80 - ms / 8));
-    if (ms < 260) {
-      questProgress('q_react', 1, 'max');
-      renderQuestCard();
+    for (let k = 0; k < 3; k++) {
+      T('rm', `Round ${k + 1}/3` + (rs.length ? ' · ' + rs.join(' / ') + ' ms' : ''));
+      const ms = await react(el, null, rid);
+      if (rid !== roundId || !el.isConnected) return;
+      if (ms == null) { T('rm', 'Too early! Round restarts'); snd(140, .2, 'square', .1); k--; await zz(900); if (rid !== roundId) return; continue; }
+      rs.push(Math.round(ms)); snd(700, .08, 'triangle', .15); await zz(600);
     }
+    const avg = Math.round(rs.reduce((a, b) => a + b) / 3), c = Math.max(5, Math.round(90 - avg / 7));
+    if (avg < 260) { questProgress('q_react', 1, 'max'); renderQuestCard(); }
     earn('Reaction', c);
-    T('rm', Math.round(ms) + ' ms');
-  } finally {
-    if (rid === roundId) busy = 0;
-  }
+    el.innerHTML = '<div class="big">⚡</div>';
+    T('rm', `Avg ${avg} ms (${rs.join(' / ')}) = ${c} 🪙`);
+  } finally { if (rid === roundId) busy = 0; }
 }
 function stroop() {
   if (busy) return;
@@ -2166,7 +2268,7 @@ function stroop() {
       b.onclick = () => {
         if (rid !== roundId) return;
         if (b.dataset.n === k[0]) { sc++; snd(600 + sc * 20, .06, 'triangle', .15); }
-        else { sc = Math.max(0, sc - 1); snd(140, .15, 'square', .1); }
+        else { sc = Math.max(0, sc - 1); t = Math.max(1, t - 1); snd(140, .15, 'square', .1); }
         q();
       };
     });
@@ -2191,19 +2293,19 @@ function nrush() {
   const el = $('#sa2');
   if (!el) return;
   const rid = startRound();
-  let n = 1;
+  let n = 1, pen = 0;
   const t0 = performance.now();
   el.innerHTML = `<p class="res" id="nt">Tap 1 to 9 in order</p><div class="kg" style="grid-template-columns:repeat(3,1fr)">${shuf([1, 2, 3, 4, 5, 6, 7, 8, 9]).map(v => `<button class="kn" style="padding:22px 0;font-size:20px" data-v="${v}">${v}</button>`).join('')}</div>`;
   el.querySelectorAll('.kn').forEach(b => {
     b.onclick = () => {
       if (rid !== roundId) return;
-      if (+b.dataset.v !== n) { snd(140, .15, 'square', .1); return; }
+      if (+b.dataset.v !== n) { snd(140, .15, 'square', .1); pen += .5; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 300); return; }
       snd(500 + n * 60, .08, 'triangle', .15);
       b.classList.add('hit');
       b.disabled = true;
       if (n++ === 9) {
         busy = 0;
-        const s = (performance.now() - t0) / 1000;
+        const s = (performance.now() - t0) / 1000 + pen;
         const c = Math.max(10, Math.round(100 - s * 7));
         if (s < 6.5) {
           questProgress('q_nrush', 1, 'max');
@@ -2229,9 +2331,9 @@ async function simon() {
     if (rid !== roundId || !pd[i]) return;
     pd[i].classList.add('lit');
     snd(300 + i * 120, .3);
-    await zz(350);
+    await zz(Math.max(160, 350 - lv * 18));
     if (pd[i]) pd[i].classList.remove('lit');
-    await zz(150);
+    await zz(Math.max(60, 150 - lv * 8));
   };
   try {
     while (rid === roundId && el.isConnected) {
@@ -2286,78 +2388,63 @@ function popText(parent, x, y, txt, color = 'var(--ac)') {
   trackTimeout(() => el.remove(), 550);
 }
 
+let aimM = 'd';
 function tAim() {
-  $('#main').innerHTML = `
-    <div class="card aim-card" style="--h:200">
-      <div class="ac-head"><span class="ac-ic">🎯</span><div><h3>Dot Trainer</h3><small>Hit the dots. A miss resets your combo.</small></div><button class="b" onclick="aim()">▶ Start</button></div>
-      <div class="ac-chips"><span>⏱ 15 seconds</span><span>🔥 Combo bonus</span><span>📉 Dots shrink</span></div>
-      <p id="aimt" class="res">Ready</p>
-      <div id="arena"></div>
-    </div>
-    <div class="card aim-card" style="--h:0">
-      <div class="ac-head"><span class="ac-ic">🔫</span><div><h3>Shooter Range</h3><small>Shoot bad guys before their red ring fills. Spare civilians.</small></div></div>
-      <div class="ac-chips"><span>🎯 Precision</span><span>⚠️ No friendly fire</span><span>🔄 Reload</span></div>
-      <div class="row">
-        <select id="wps">${Object.keys(WP).map(k => `<option>${k}</option>`).join('')}</select>
-        <button class="b" onclick="shoot()">▶ Start</button>
-        <button class="chip" onclick="window.reloadG && reloadG()">Reload</button>
-      </div>
-      <p id="hud3" class="res"></p>
-      <div id="arena3"></div>
-    </div>`;
+  const shooter = `<div class="gm-head"><span>🔫</span><div><h3>Shooter Range</h3><small>Enemies patrol and bounce. Shoot them before their red ring fills, centre shots are headshots. Spare civilians.</small></div></div><div class="row"><select id="wps">${Object.keys(WP).map(k => `<option>${k}</option>`).join('')}</select><button class="b" onclick="shoot()">▶ Start</button><button class="chip" onclick="window.reloadG && reloadG()">Reload</button></div><p id="hud3" class="res"></p><div id="arena3"></div>`;
+  const dots = `<div class="gm-head"><span>🎯</span><div><h3>Dot Trainer</h3><small>Dots drift, bounce and shrink before they vanish. They speed up as you score. Misses break your combo.</small></div></div><p id="aimt" class="res">20s · ready</p><div id="arena"></div><div class="row"><button class="b" onclick="aim()">▶ Start</button></div>`;
+  $('#main').innerHTML = `<div class="seg" style="grid-template-columns:1fr 1fr"><button class="seg-b ${aimM === 'd' ? 'on' : ''}" style="--h:200" onclick="aimM='d';tAim()"><b>🎯</b>Dot Trainer</button><button class="seg-b ${aimM === 's' ? 'on' : ''}" style="--h:0" onclick="aimM='s';tAim()"><b>🔫</b>Shooter Range</button></div><div class="card gm">${aimM === 'd' ? dots : shooter}</div>`;
 }
 function aim() {
   if (busy) return;
   const ar = $('#arena');
   if (!ar) return;
   const rid = startRound();
-  let sc = 0, t = 15, cb = 0, mx = 0;
+  let sc = 0, cb = 0, mx = 0, miss = 0, tl = 20, last = performance.now(), dots = [];
   ar.innerHTML = '';
-  ar.onpointerdown = e => {
-    if (rid !== roundId) return;
-    if (e.target === ar) { cb = 0; snd(120, .1, 'square', .1); }
-  };
-  const sp = () => {
-    if (rid !== roundId || !ar.isConnected) return;
-    ar.querySelectorAll('.tg').forEach(x => x.remove());
-    const z = Math.max(24, 50 - sc * 1.2), b = document.createElement('button');
-    const pad = 8;
-    const maxX = Math.max(pad, ar.clientWidth - z - pad);
-    const maxY = Math.max(pad, ar.clientHeight - z - pad);
-    const bx = pad + Math.random() * (maxX - pad);
-    const by = pad + Math.random() * (maxY - pad);
-    b.className = 'tg';
-    b.style.cssText = `width:${z}px;height:${z}px;left:${bx}px;top:${by}px;animation:dl .15s`;
+  ar.onpointerdown = e => { if (rid === roundId && e.target === ar) { cb = 0; miss++; tl = Math.max(0, tl - .5); snd(120, .1, 'square', .1); } };
+  const W = () => ar.clientWidth, H = () => ar.clientHeight;
+  const spawn = () => {
+    const z = Math.max(26, 54 - sc * 1.1), b = document.createElement('button'), a = Math.random() * 6.283, sp = 40 + Math.min(sc, 30) * 6;
+    const o = { b, z, x: 8 + Math.random() * Math.max(1, W() - z - 16), y: 8 + Math.random() * Math.max(1, H() - z - 16), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, age: 0 };
+    b.className = 'tg'; b.style.cssText = `width:${z}px;height:${z}px;left:0;top:0`;
     b.onpointerdown = e => {
       e.stopPropagation();
       if (rid !== roundId) return;
       sc++; cb++; mx = Math.max(mx, cb);
       snd(500 + Math.min(cb, 15) * 60, .07, 'triangle', .18);
       const p = document.createElement('div');
-      p.style.cssText = `position:absolute;left:${bx}px;top:${by}px;width:${z}px;height:${z}px;border:3px solid var(--ac);border-radius:50%;animation:ring .3s forwards;pointer-events:none`;
-      ar.appendChild(p);
-      trackTimeout(() => p.remove(), 300);
-      popText(ar, bx, Math.max(4, by - 14), cb > 1 ? cb + 'x' : '+1');
-      sp();
+      p.style.cssText = `position:absolute;left:${o.x}px;top:${o.y}px;width:${z}px;height:${z}px;border:3px solid var(--ac);border-radius:50%;animation:ring .3s forwards;pointer-events:none`;
+      ar.appendChild(p); trackTimeout(() => p.remove(), 300);
+      popText(ar, o.x, Math.max(4, o.y - 14), cb > 1 ? cb + 'x' : '+1');
+      b.remove(); dots = dots.filter(d => d !== o); spawn();
+      if (sc === 10 || sc === 25) spawn();
     };
-    ar.appendChild(b);
+    ar.appendChild(b); dots.push(o);
   };
-  sp();
-  T('aimt', t + 's');
-  const iv = trackInterval(() => {
-    if (rid !== roundId || !ar.isConnected) { clearInterval(iv); return; }
-    t--;
-    T('aimt', t + 's · hits ' + sc + ' · combo ' + cb);
-    if (t <= 0) {
-      clearInterval(iv);
-      busy = 0;
-      questProgress('q_aim', mx, 'max');
-      const c = sc * 3 + mx * 2;
-      c ? earn('Aim', c) : toast('No hits');
-      T('aimt', 'Done: ' + sc + ' hits, best combo ' + mx + ' = ' + c + ' 🪙');
-      ar.innerHTML = `<div style="text-align:center;padding-top:85px"><div class="big">🎯</div><button class="b" onclick="aim()">Play Again</button></div>`;
-    }
-  }, 1000);
+  const end = () => {
+    busy = 0; questProgress('q_aim', mx, 'max');
+    const c = sc * 3 + mx * 2, acc = sc + miss ? Math.round(sc / (sc + miss) * 100) : 0;
+    c ? earn('Aim', c) : toast('No hits');
+    T('aimt', `Done: ${sc} hits · ${acc}% accuracy · best combo ${mx} = ${c} 🪙`);
+    ar.innerHTML = `<div style="text-align:center;padding-top:85px"><div class="big">🎯</div><button class="b" onclick="aim()">Play Again</button></div>`;
+  };
+  const f = () => {
+    if (rid !== roundId || !ar.isConnected) return;
+    const now = performance.now(), dt = Math.min(.05, (now - last) / 1000);
+    last = now; tl -= dt;
+    dots.slice().forEach(o => {
+      o.age += dt; o.x += o.vx * dt; o.y += o.vy * dt;
+      const mxX = W() - o.z, mxY = H() - o.z;
+      if (o.x < 0 || o.x > mxX) { o.vx *= -1; o.x = Math.min(Math.max(o.x, 0), mxX); }
+      if (o.y < 0 || o.y > mxY) { o.vy *= -1; o.y = Math.min(Math.max(o.y, 0), mxY); }
+      o.b.style.transform = `translate(${o.x}px,${o.y}px) scale(${Math.max(.4, 1 - o.age / 2.4)})`;
+      if (o.age > 2.4) { o.b.remove(); dots = dots.filter(d => d !== o); cb = 0; miss++; snd(150, .08, 'square', .08); spawn(); }
+    });
+    T('aimt', `${Math.max(0, Math.ceil(tl))}s · hits ${sc} · combo ${cb}`);
+    if (tl <= 0) return end();
+    trackRAF(f);
+  };
+  spawn(); trackRAF(f);
 }
 function shoot() {
   if (busy) return;
@@ -2391,10 +2478,11 @@ function shoot() {
       e.style.left = (8 + Math.random() * Math.max(10, ar.clientWidth - 64)) + 'px';
       e.style.top = (28 + Math.random() * Math.max(10, ar.clientHeight - 105)) + 'px';
       ar.appendChild(e);
-      en.push({ e, civ, t0: now, warned: false });
+      en.push({ e, civ, t0: now, warned: false, vx: (Math.random() - .5) * 9, vy: (Math.random() - .5) * 5 });
     }
     en.slice().forEach(o => {
       const a = now - o.t0;
+      { let nx = o.e.offsetLeft + o.vx, ny = o.e.offsetTop + o.vy; if (nx < 0 || nx > ar.clientWidth - 48) { o.vx *= -1; nx = Math.max(0, Math.min(nx, ar.clientWidth - 48)); } if (ny < 24 || ny > ar.clientHeight - 60) { o.vy *= -1; ny = Math.max(24, Math.min(ny, ar.clientHeight - 60)); } o.e.style.left = nx + 'px'; o.e.style.top = ny + 'px'; }
       if (!o.civ && a > 1050 && !o.warned) {
         o.warned = true;
         const ring = document.createElement('div');
@@ -2449,6 +2537,7 @@ function shoot() {
           sc++;
           snd(1100, .05, 'square', .12);
           snd(700, .1, 'square', .12, .05);
+          if (Math.hypot(ex + 24 - x, ey + 24 - y) < 12) { sc++; popText(ar, ex, ey - 16, 'HEADSHOT', 'var(--ac2)'); }
           popText(ar, ex, ey, '+6 🪙');
         }
       }
@@ -2547,28 +2636,69 @@ function runQuiz(el, qs, tag, cb, rid = roundId, timePerQ = 12) {
   };
   next();
 }
+const QM = { f: ['🏳️', 'Flag Rush', 'Name the flag', 0, 12, 10], t: ['🧠', 'Trivia', 'Mixed general knowledge', 260, 12, 10], b: ['⚡', 'Speed Blitz', 'Flags + trivia, 6s each', 40, 6, 12] };
+let qzBest = 0;
 function tQuiz() {
-  $('#main').innerHTML = `
-    <div class="card"><h3>🧠 Quiz</h3><p>Right answers pay 15 coins + 5 per streak. Mix flags &amp; trivia or try fast Speed Blitz!</p>
-    <div class="row">
-      <button class="b" onclick="startQ('f')">🏳️ Flag Quiz</button>
-      <button class="b" onclick="startQ('t')">🧠 Trivia</button>
-      <button class="chip" onclick="startQ('b')">⚡ Speed Blitz (6s)</button>
-    </div></div>
-    <div class="card" id="qv" style="display:none"></div>`;
+  $('#main').innerHTML = `<div class="card"><h3>🧠 Quiz</h3><p style="margin:0;font-size:13px;opacity:.8">Right answers pay more with a streak, and faster answers earn a speed bonus. Each round has one ✂️ 50/50 lifeline.</p><small>Best streak this session: <b>${qzBest}</b></small></div>${Object.entries(QM).map(([k, m]) => `<button class="gcard" style="--h:${m[3]}" onclick="startQ('${k}')"><span class="gi">${m[0]}</span><span><b>${m[1]}</b><small>${m[2]} · ${m[5]} questions</small></span><i>▶</i></button>`).join('')}<div class="card" id="qv" style="display:none"></div>`;
 }
 function startQ(m) {
-  const rid = startRound();
-  const v = $('#qv');
+  const rid = startRound(), v = $('#qv'), M = QM[m];
   v.style.display = 'block';
-  if (m === 'f') {
-    runQuiz(v, shuf(FL).slice(0, 10).map(mkF), 'Flag Quiz', null, rid, 12);
-  } else if (m === 'b') {
-    const mix = shuf([...shuf(TV).slice(0, 6).map(mkT), ...shuf(FL).slice(0, 6).map(mkF)]);
-    runQuiz(v, mix, 'Speed Blitz', null, rid, 6);
-  } else {
-    runQuiz(v, shuf(TV).slice(0, 10).map(mkT), 'Trivia', null, rid, 12);
-  }
+  v.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const qs = m === 'f' ? shuf(FL).slice(0, 10).map(mkF) : m === 't' ? shuf(TV).slice(0, 10).map(mkT) : shuf([...shuf(TV).slice(0, 6).map(mkT), ...shuf(FL).slice(0, 6).map(mkF)]);
+  qz(v, qs, M[1], M[4], rid, m);
+}
+function qz(el, qs, tag, sec, rid, key) {
+  let i = 0, sc = 0, st = 0, best = 0, gain = 0, fifty = 1;
+  const R = 26, C = 2 * Math.PI * R;
+  const next = () => {
+    if (rid !== roundId || !el.isConnected) return;
+    if (i >= qs.length) {
+      busy = 0;
+      const pc = Math.round(sc / qs.length * 100);
+      el.innerHTML = `<div class="qz-end"><div class="big">${pc >= 80 ? '🏆' : pc >= 50 ? '🎯' : '📚'}</div><h3>${pc >= 80 ? 'Brilliant!' : pc >= 50 ? 'Solid run' : 'Keep practising'}</h3><div class="st3"><div><b>${sc}/${qs.length}</b>Correct</div><div><b>${best} 🔥</b>Best streak</div><div><b>${gain}</b>🪙 Earned</div></div><div class="row"><button class="b" onclick="startQ('${key}')">Play again</button></div></div>`;
+      return;
+    }
+    const q = qs[i], t0 = performance.now();
+    let dn = 0;
+    el.innerHTML = `<div class="qz-top"><div class="qz-dots">${qs.map((_, j) => `<i class="${j < i ? 'd' : j === i ? 'c' : ''}"></i>`).join('')}</div><span class="chip">🔥 ${st} · x${1 + Math.min(4, st >> 1) * .25}</span></div>
+    <div class="qz-q"><svg class="qz-ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="${R}" class="rb"/><circle cx="30" cy="30" r="${R}" class="rf" id="qrf" stroke-dasharray="${C}"/></svg><div>${q.big ? `<div class="qz-big">${q.big}</div>` : ''}<h3 class="qz-t">${escHTML(q.q)}</h3></div></div>
+    <div class="qz-o">${q.o.map((o, j) => `<button class="qb">${'<em>' + 'ABCD'[j] + '</em>'}${escHTML(String(o))}</button>`).join('')}</div>
+    <div class="row"><button class="chip" id="q50" ${fifty ? '' : 'disabled'}>✂️ 50/50</button></div><div id="qexp"></div>`;
+    const bt = [...el.querySelectorAll('.qb')];
+    const fin = j => {
+      if (dn || rid !== roundId) return;
+      dn = 1; clearInterval(iv);
+      bt.forEach(b => b.disabled = true);
+      bt[q.a].classList.add('ok');
+      if (j === q.a) {
+        const left = Math.max(0, 1 - (performance.now() - t0) / 1000 / sec);
+        st++; sc++; best = Math.max(best, st);
+        const c = Math.round((15 + Math.min(st, 8) * 5) * (1 + Math.min(4, st >> 1) * .25) + left * 10);
+        gain += c; earn(tag, c); questProgress('q_quiz', 1, 'add'); jingle(2);
+        $('#qexp').innerHTML = `<div class="qfact win">+${c} 🪙${left > .6 ? ' · speed bonus!' : ''}</div>`;
+      } else {
+        if (bt[j]) bt[j].classList.add('no');
+        st = 0; rec(tag, 0, 0); snd(140, .3, 'sawtooth', .1);
+        $('#qexp').innerHTML = `<div class="qfact">${j < 0 ? '⏱ Time up. ' : ''}💡 ${escHTML(q.fact || '')}</div>`;
+      }
+      qzBest = Math.max(qzBest, best); i++;
+      trackTimeout(next, j === q.a ? 900 : 1800);
+    };
+    const iv = trackInterval(() => {
+      if (rid !== roundId || !el.isConnected) { clearInterval(iv); return; }
+      const f = Math.max(0, 1 - (performance.now() - t0) / 1000 / sec), r = $('#qrf');
+      if (r) { r.style.strokeDashoffset = C * (1 - f); r.style.stroke = f < .3 ? 'var(--bad)' : 'var(--ac)'; }
+      if (f <= 0) fin(-1);
+    }, 80);
+    bt.forEach((b, j) => { b.onclick = () => fin(j); });
+    $('#q50').onclick = function () {
+      if (dn || !fifty) return;
+      fifty = 0; this.disabled = true; snd(420, .1, 'triangle', .12);
+      shuf(bt.map((_, j) => j).filter(j => j !== q.a)).slice(0, 2).forEach(j => { bt[j].disabled = true; bt[j].style.opacity = .25; });
+    };
+  };
+  next();
 }
 
 /* ---------- HEISTS TAB (Interactive Blueprints, 3 Approaches & 5 Tactile Mini-Games) ---------- */
@@ -4038,6 +4168,7 @@ function rx(m) {
   } else if (m.t === 'mp_accept') {
     if (mpSession && !mpSession.started) {
       mpSession.started = true;
+      renderMpStage();
       launchMpGame(mpSession);
     }
   } else if (m.t === 'mp_decline') {
@@ -4074,6 +4205,7 @@ function rx(m) {
   } else if (m.t === 'ok') {
     if (mpSession && !mpSession.started) {
       mpSession.started = true;
+      renderMpStage();
       launchMpGame(mpSession);
     } else if (duel) {
       runDuel();
@@ -4108,22 +4240,23 @@ function cview() {
   }
 }
 
+let showCode = false;
 function copyPin() {
-  try { navigator.clipboard.writeText(roomPin); toast('Room code ' + roomPin + ' copied'); } catch (e) { toast('Code: ' + roomPin); }
+  try { navigator.clipboard.writeText(roomPin); toast('Room code copied'); } catch (e) { showCode = true; renderHostRoomBox(); }
 }
+function toggleCode() { showCode = !showCode; renderHostRoomBox(($('#rstat') || {}).textContent || ''); }
+const roomPlayers = () => `<div class="rm-pl"><div class="rm-p on"><span class="av">${avh(P())}</span><b>${escHTML(S.c)}</b><small>you${roomRole === 'host' ? ' · host' : ''}</small></div>${peer ? `<div class="rm-p on"><span class="av">👤</span><b>${escHTML(peer)}</b><small>friend</small></div>` : `<div class="rm-p"><span class="av">⏳</span><b>Waiting…</b><small>share the code</small></div>`}</div>`;
 
 function renderHostRoomBox(statusText = '') {
   const box = $('#cbox');
   if (!box || !roomPin) return;
   box.innerHTML = `
-    <p style="text-align:center">Share this 6-character room code with your friend (works over LAN &amp; online):</p>
-    <div class="room-code">${escHTML(roomPin)}</div>
-    <div class="row">
-      <button class="chip" onclick="copyPin()">Copy Code</button>
-      <button class="b" onclick="resetSameRoom()">🔁 Reset Room (Same Code)</button>
-      <button class="chip" onclick="mkRoom(true)">🎲 New Code</button>
-    </div>
-    <p id="rstat" class="res" style="opacity:.85">${escHTML(statusText || ('Waiting for friend in room ' + roomPin + '...'))}</p>`;
+    <h3 style="font-size:14px;margin:4px 0">Players in this room</h3>${roomPlayers()}
+    <p style="text-align:center;font-size:13px;margin:8px 0 4px">Room code (tap to ${showCode ? 'hide' : 'reveal'})</p>
+    <div class="room-code" onclick="toggleCode()">${showCode ? escHTML(roomPin) : '••••••'}</div>
+    <div class="row"><button class="chip" onclick="toggleCode()">${showCode ? '🙈 Hide' : '👁 Show'}</button><button class="chip" onclick="copyPin()">📋 Copy</button></div>
+    <p id="rstat" class="res" style="opacity:.85">${escHTML(statusText || 'Waiting for your friend...')}</p>
+    <div class="row"><button class="chip" onclick="resetSameRoom()">🔁 Reset room</button><button class="chip" onclick="mkRoom(true)">🎲 New code</button><button class="chip danger" onclick="disconnectRoom()">Close</button></div>`;
 }
 
 async function mkRoom(forceNewCode = false) {
@@ -4137,6 +4270,7 @@ async function mkRoom(forceNewCode = false) {
   roomAnswering = false;
   roomRelayFallbackActive = false;
   roomIceDone = false;
+  if (tab === 'connect') tConnect();
   renderHostRoomBox((reuseCode ? 'Reopening room ' : 'Opening LAN & online channels for room ') + pin + '...');
 
   try {
@@ -4227,11 +4361,11 @@ async function mkRoom(forceNewCode = false) {
 }
 
 async function resetSameRoom() {
-  const targetPin = (roomPin || savedHostPin || '').toUpperCase();
-  if (!targetPin) return mkRoom(false);
-  savedHostPin = targetPin;
-  await mkRoom(false);
-  toast('Room ' + targetPin + ' reset with same code');
+  const pin = (roomPin || savedHostPin || '').toUpperCase(), guest = roomRole === 'guest';
+  closeRoom(true);
+  if (tab === 'connect') tConnect();
+  if (guest && pin) { joinUI(pin); await doJoin(pin); toast('Reconnecting...'); }
+  else { savedHostPin = pin; await mkRoom(false); toast('Room reset'); }
 }
 
 function joinUI(prefill = '') {
@@ -4448,6 +4582,7 @@ function acceptMpInvite() {
     oppLabel: ''
   };
   send(inc.game === 'duel' ? { t: 'ok' } : { t: 'mp_accept', sid: mpSession.sid });
+  renderMpStage();
   launchMpGame(mpSession);
 }
 
@@ -4478,6 +4613,7 @@ function submitMpScore(metric, label) {
   busy = 0;
   mpSession.myMetric = Number(metric);
   mpSession.myLabel = String(label || metric);
+  const lk = $('#mpPlay'); if (lk) lk.classList.add('locked');
   send({ t: 'mp_result', sid: mpSession.sid, game: mpSession.game, metric: mpSession.myMetric, label: mpSession.myLabel });
   if (mpSession.oppMetric == null) {
     const st = $('#mpArena');
@@ -4540,7 +4676,12 @@ function launchMpGame(sess) {
   st.innerHTML = `<div class="mp-scorebar"><span>${gObj ? gObj.ic + ' ' + gObj.name : 'Match'}</span><span>Pot: ${sess.w * 2} 🪙</span></div><div id="mpPlayArea"></div>`;
   const area = $('#mpPlayArea');
 
-  if (sess.game === 'duel') {
+  if (MPCZ.includes(sess.game)) {
+    area.innerHTML = `<div class="cz-table" id="mpPlay" style="--h:${MPCZ.indexOf(sess.game) * 50}"><div class="card" id="gv"></div></div>`;
+    mpLive = { sid: sess.sid };
+    G[sess.game]($('#gv'));
+    onAbort(() => { mpLive = null; });
+  } else if (sess.game === 'duel') {
     const qs = sess.qs || (sess.seed && sess.seed.qs) || duelQs();
     runQuiz(area, qs, null, sc => submitMpScore(sc, sc + '/5'), rid);
   } else if (sess.game === 'blackjack') {
@@ -4714,7 +4855,7 @@ function launchMpGame(sess) {
     })();
   } else if (sess.game === 'skill') {
     (async () => {
-      const c = await needleP(area, 22, 2.2, rid);
+      const c = await needle2(area, 22, 2.2, rid);
       if (rid !== roundId) return;
       const pts = Math.round(c * 100);
       submitMpScore(pts, pts + ' acc');
@@ -4839,21 +4980,20 @@ function launchMpGame(sess) {
 function renderMpStage() {
   const wrap = $('#mpStageWrap');
   if (!wrap) return;
+  const gO = id => MP_GAMES.find(g => g.id === id) || { ic: '🎮', name: 'Game' };
+  const pk = $('#mpPick');
+  if (pk) pk.style.display = (mpSession || mpIncoming) ? 'none' : 'block';
   if (mpIncoming) {
-    const gObj = MP_GAMES.find(g => g.id === mpIncoming.game) || { ic: '🎮', name: 'Game' };
-    wrap.innerHTML = `<div class="mp-stage"><p class="res">📩 <b>${escHTML(mpIncoming.from)}</b> invited you to <b>${gObj.ic} ${escHTML(mpIncoming.name)}</b> for <b>${mpIncoming.w} 🪙</b> each (Pot: ${mpIncoming.w * 2} 🪙).</p><div class="row"><button class="b" onclick="acceptMpInvite()">Accept &amp; Play</button><button class="chip danger" onclick="declineMpInvite()">Decline</button></div><div id="mpArena"></div></div>`;
+    const g = gO(mpIncoming.game);
+    wrap.innerHTML = `<div class="mp-invite"><div class="big" style="margin:0">${g.ic}</div><h3>${escHTML(mpIncoming.from)} challenges you!</h3><p style="margin:0 0 8px">${escHTML(g.name)} · ${mpIncoming.w} 🪙 each · winner takes ${mpIncoming.w * 2} 🪙</p><div class="row"><button class="b" onclick="acceptMpInvite()">✅ Accept</button><button class="chip danger" onclick="declineMpInvite()">Decline</button></div></div>`;
     return;
   }
   if (mpSession && !mpSession.started) {
-    const gObj = MP_GAMES.find(g => g.id === mpSession.game) || { ic: '🎮', name: 'Game' };
-    wrap.innerHTML = `<div class="mp-stage"><p class="res">⏳ Waiting for <b>${escHTML(peer || 'friend')}</b> to accept <b>${gObj.ic} ${escHTML(gObj.name)}</b> (${mpSession.w} 🪙)...</p><div class="row"><button class="chip" onclick="abortRound();mpSession=null;renderMpStage()">Cancel Invite</button></div><div id="mpArena"></div></div>`;
+    const g = gO(mpSession.game);
+    wrap.innerHTML = `<div class="mp-invite"><div class="big" style="margin:0">${g.ic}</div><h3>Waiting for ${escHTML(peer || 'your friend')}…</h3><p style="margin:0 0 8px">${escHTML(g.name)} · ${mpSession.w} 🪙 each</p><button class="chip danger" onclick="abortMpMatchRefund()">Cancel</button></div>`;
     return;
   }
-  if (mpSession && mpSession.started) {
-    wrap.innerHTML = `<div class="mp-stage"><div id="mpArena"></div></div>`;
-    return;
-  }
-  wrap.innerHTML = `<div class="mp-stage"><div id="mpArena"><p style="text-align:center;opacity:.75;margin:4px 0">Select any casino or mini-game above, pick a stake, and send a match invite.</p></div></div>`;
+  wrap.innerHTML = '<div id="mpArena"></div>';
 }
 
 function disconnectRoom() {
@@ -4863,58 +5003,39 @@ function disconnectRoom() {
 
 function tConnect() {
   const on = isRoomTransportOpen();
-  const linkLabel = (dc && dc.readyState === 'open') ? 'P2P' : (roomRelayFallbackActive ? 'Online Relay' : 'Room');
-  const filteredGames = mpCat === 'all'
-    ? [...MP_GAMES.filter(g => g.cat === 'casino'), ...MP_GAMES.filter(g => g.cat !== 'casino')]
-    : MP_GAMES.filter(g => g.cat === mpCat);
-  const activeGame = MP_GAMES.find(g => g.id === mpSelected) || MP_GAMES[0];
-
-  $('#main').innerHTML = `
-    <div class="card"><h3>🌐 Connect</h3>
-      <p class="res">${on ? '🟢 Connected to ' + escHTML(peer || 'friend') + ' (' + linkLabel + ')' : roomPin ? '🟡 Room ' + escHTML(roomPin) + ' active' : '⚪ Not connected'}</p>
-      ${on ? `
-        <div class="mp-banner">🎰 <b>All 7 Casino Games Ready:</b> Blackjack, Lucky Slots, Roulette, Coin Flip, Plinko, Keno &amp; Video Poker</div>
-        <div class="mp-cat">
-          <button class="chip ${mpCat === 'casino' ? 'on' : ''}" onclick="setMpCat('casino')">🎰 Casino (7)</button>
-          <button class="chip ${mpCat === 'all' ? 'on' : ''}" onclick="setMpCat('all')">All (${MP_GAMES.length})</button>
-          <button class="chip ${mpCat === 'arcade' ? 'on' : ''}" onclick="setMpCat('arcade')">🎮 Skill, Aim &amp; Reflex (6)</button>
-          <button class="chip ${mpCat === 'quiz' ? 'on' : ''}" onclick="setMpCat('quiz')">🧠 Quiz (1)</button>
-        </div>
-        <div class="mp-picker">
-          ${filteredGames.map(g => `<button class="mp-tile ${g.id === mpSelected ? 'on' : ''}" data-g="${g.id}" onclick="selectMpGame('${g.id}')"><b>${g.ic}</b>${escHTML(g.name)}${g.cat === 'casino' ? '<span class="mp-tag">CASINO</span>' : ''}</button>`).join('')}
-        </div>
-        <p id="mpSelectedDesc" class="res" style="font-size:13px;opacity:.85">${activeGame.ic} ${escHTML(activeGame.name)} — ${escHTML(activeGame.desc)}</p>
-        <div class="row">
-          <span style="font-size:13px;font-weight:700">Stake:</span>
-          <select id="wg">${[50, 100, 250].map(w => `<option value="${w}">${w} 🪙</option>`).join('')}</select>
-          <button class="b" onclick="sendMpInvite()">🚀 Start Game</button>
-        </div>
-        <div id="mpStageWrap"></div>
-        <hr style="border:0;border-top:1px solid var(--bd2);margin:12px 0">
-        <h3>💬 Room Chat</h3>
-        <div id="clog" class="card" style="height:100px;overflow:auto;font-size:13px;margin:6px 0"></div>
-        <div class="row"><input id="cm" placeholder="Message" style="flex:1" onkeydown="if(event.key==='Enter')csend()"><button class="b" onclick="csend()">Send</button></div>
-        <div class="row" style="margin-top:10px">
-          <button class="b" onclick="resetSameRoom()">🔁 Reset Room (Same Code)</button>
-          <button class="chip danger" onclick="disconnectRoom()">Disconnect</button>
-        </div>` : `
-        <p>Create a room to get a short 6-character code, or enter a friend's room code to connect over LAN or online, chat, and play all 7 casino games and mini-games together.</p>
-        <div class="row">
-          <button class="b" onclick="mkRoom(false)">${savedHostPin ? 'Reopen ' + escHTML(savedHostPin) : 'Create room'}</button>
-          <button class="chip" onclick="joinUI()">Join room</button>
-          ${savedHostPin ? `<button class="chip" onclick="mkRoom(true)">🎲 New Code</button>` : ''}
-          <button class="chip danger" onclick="disconnectRoom()">Reset Room</button>
-        </div>
-        <p class="mp-mode-note">Supports local tabs/LAN plus cross-network online signaling with automatic online relay fallback.</p>
-        <div id="cbox"></div>`}
-    </div>
-    <div class="card"><h3>👥 Players on this device</h3><p>${Object.keys(S.p).map(escHTML).join(', ')}</p></div>`;
+  const link = (dc && dc.readyState === 'open') ? 'P2P' : (roomRelayFallbackActive ? 'Online relay' : 'Room');
+  const cats = [['casino', '🎰', 'Casino'], ['arcade', '🎮', 'Arcade'], ['quiz', '🧠', 'Quiz']];
+  if (!cats.some(c => c[0] === mpCat)) mpCat = 'casino';
+  const list = MP_GAMES.filter(g => g.cat === mpCat);
+  if (!list.some(g => g.id === mpSelected)) mpSelected = list[0].id;
+  const ag = MP_GAMES.find(g => g.id === mpSelected);
+  let body;
   if (on) {
-    renderMpStage();
-    cview();
-  } else if (roomPin && pc && pc.localDescription) {
-    renderHostRoomBox('Waiting for friend in room ' + roomPin + '...');
+    body = `${roomPlayers()}
+      <div id="mpStageWrap"></div>
+      <div id="mpPick">
+        <h3 style="font-size:14px;margin:10px 0 4px">1 · Pick a game</h3>
+        <div class="mp-cat">${cats.map(([k, i, n]) => `<button class="chip ${mpCat === k ? 'on' : ''}" onclick="setMpCat('${k}')">${i} ${n}</button>`).join('')}</div>
+        <div class="mp-picker">${list.map(g => `<button class="mp-tile ${g.id === mpSelected ? 'on' : ''}" data-g="${g.id}" onclick="selectMpGame('${g.id}')"><b>${g.ic}</b>${escHTML(g.name)}</button>`).join('')}</div>
+        <p id="mpSelectedDesc" class="res" style="font-size:13px;opacity:.85">${ag.ic} ${escHTML(ag.name)} — ${escHTML(ag.desc)}</p>
+        <h3 style="font-size:14px;margin:10px 0 4px">2 · Stake &amp; challenge</h3>
+        <div class="row"><select id="wg">${[50, 100, 250].map(w => `<option value="${w}">${w} 🪙 each</option>`).join('')}</select><button class="b" onclick="sendMpInvite()">⚔️ Challenge ${escHTML(peer || 'friend')}</button></div>
+        <p class="mp-mode-note">Your friend gets an invite. When they accept, the game opens for both of you and the higher result wins the pot.</p>
+      </div>
+      <details class="card" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">💬 Room chat</summary>
+        <div id="clog" style="height:90px;overflow:auto;font-size:13px;margin:8px 0"></div>
+        <div class="row"><input id="cm" placeholder="Message" style="flex:1" onkeydown="if(event.key==='Enter')csend()"><button class="b" onclick="csend()">Send</button></div></details>
+      <div class="row"><button class="chip" onclick="resetSameRoom()">🔁 Reset room</button><button class="chip danger" onclick="disconnectRoom()">Leave room</button></div>`;
+  } else if (roomPin) {
+    body = '<div id="cbox"></div>';
+  } else {
+    body = `<p style="margin:0 0 8px;font-size:13px;opacity:.85">Create a room and share its code, or join a friend's room. Works on the same Wi-Fi or online.</p>
+      <div class="row"><button class="b" onclick="mkRoom(false)">🏠 Create room</button><button class="chip" onclick="joinUI()">🔑 Join room</button></div><div id="cbox"></div>`;
   }
+  $('#main').innerHTML = `<div class="card"><h3>🌐 Play with a friend</h3><p class="res">${on ? '🟢 Connected to ' + escHTML(peer || 'friend') + ' (' + link + ')' : roomPin ? '🟡 Room open' : '⚪ Not in a room'}</p>${body}</div>`;
+  if (on) { renderMpStage(); cview(); }
+  else if (roomPin && roomRole !== 'guest') renderHostRoomBox();
+  else if (roomPin) { const b = $('#cbox'); if (b) b.innerHTML = `<p class="res">Joining room…</p><div class="row"><button class="chip danger" onclick="disconnectRoom()">Cancel</button></div>`; }
 }
 
 /* ---------- PROFILE & SETTINGS ---------- */
@@ -4960,43 +5081,19 @@ function tProfile() {
   const p = P(), s = p.st, k = Object.keys(s);
   let n = 0, w = 0, nt = 0;
   k.forEach(g => { n += s[g].plays; w += s[g].wins; nt += s[g].net; });
-  const lv = 1 + Math.floor(Math.sqrt(n));
-  const f = (n - (lv - 1) ** 2) / (lv ** 2 - (lv - 1) ** 2);
-  const doneQuests = Object.keys(p.qc || {}).length;
-
+  const lv = 1 + Math.floor(Math.sqrt(n)), f = (n - (lv - 1) ** 2) / (lv ** 2 - (lv - 1) ** 2), dq = Object.keys(p.qc || {}).length;
   $('#main').innerHTML = `
-    <div class="card" style="text-align:center">
-      <div class="av" style="width:90px;height:90px;font-size:50px;margin:auto">${avh(p)}</div>
-      <h3 style="font-size:22px;margin-top:8px">${escHTML(S.c)}</h3>
-      <p>Level ${lv} · Quests ${doneQuests}/${QUEST_DEFS.length}</p>
-      <div class="pbar"><i style="width:${f * 100}%"></i></div>
-      <div class="row"><input id="pn" value="${escHTML(S.c)}" maxlength="14" onkeydown="if(event.key==='Enter')pname()"><button class="b" onclick="pname()">Rename</button></div>
-      <div class="row"><label class="b" style="cursor:pointer">📷 Upload picture<input type="file" accept="image/*" hidden onchange="pfile(this)"></label></div>
-      <div class="row" id="avrow"></div>
+    <div class="card pf pf-top">
+      <div class="pf-av"><div class="av">${avh(p)}</div><label class="pf-cam">📷<input type="file" accept="image/*" hidden onchange="pfile(this)"></label></div>
+      <div class="pf-name"><input id="pn" value="${escHTML(S.c)}" maxlength="14" onkeydown="if(event.key==='Enter')pname()"><button class="b" style="padding:8px 14px" onclick="pname()">Save</button></div>
+      <small>Level ${lv} · ${dq}/${QUEST_DEFS.length} quests done</small>
+      <div class="pbar"><i style="width:${Math.round(f * 100)}%"></i></div>
     </div>
-    <div class="st3">
-      <div><b>${p.clean.toLocaleString()}</b>🪙 Coins</div>
-      <div><b>${p.dirty.toLocaleString()}</b>💵 Dirty</div>
-      <div><b>${n}</b>Rounds</div>
-      <div><b>${n ? Math.round(w / n * 100) : 0}%</b>Win rate</div>
-      <div><b>${nt}</b>Net</div>
-      <div><b>${p.wl || 0}</b>Washer Lv</div>
-    </div>
-    <div class="card">
-      <table>
-        <tr><th>Game</th><th>Plays</th><th>Win%</th><th>Net</th></tr>
-        ${k.map(g => `<tr><td>${escHTML(g)}</td><td>${s[g].plays}</td><td>${Math.round(s[g].wins / s[g].plays * 100)}%</td><td style="color:var(--${s[g].net < 0 ? 'bad' : 'ok'})">${s[g].net}</td></tr>`).join('') || '<tr><td colspan="4">Nothing yet. Go play!</td></tr>'}
-      </table>
-    </div>`;
-
+    <div class="st3"><div><b>${p.clean.toLocaleString()}</b>🪙 Coins</div><div><b>${p.dirty.toLocaleString()}</b>💵 Dirty</div><div><b>${n ? Math.round(w / n * 100) : 0}%</b>Win rate</div></div>
+    <div class="card pf"><h3>Game stats</h3>${k.map(g => `<div class="pf-row"><span>${escHTML(g)}</span><span>${s[g].plays} plays · ${Math.round(s[g].wins / s[g].plays * 100)}% · <b style="color:var(--${s[g].net < 0 ? 'bad' : 'ok'})">${s[g].net}</b></span></div>`).join('') || '<small>Nothing played yet.</small>'}</div>
+    <details class="card pf"><summary style="cursor:pointer;font-weight:700">Pick an emoji avatar</summary><div class="row" id="avrow"></div></details>`;
   const avrow = $('#avrow');
-  AVATARS.forEach(e => {
-    const b = document.createElement('button');
-    b.className = 'chip';
-    b.textContent = e;
-    b.onclick = () => setAvatarEmoji(e);
-    avrow.appendChild(b);
-  });
+  AVATARS.forEach(e => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = e; b.onclick = () => setAvatarEmoji(e); avrow.appendChild(b); });
 }
 
 /* ---------- SETTINGS & GYRO CHEAT MENU ---------- */
@@ -5058,28 +5155,6 @@ function setTheme(k) {
   refresh();
   tSettings();
 }
-function addP() {
-  const n = $('#nn').value.trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14);
-  if (!n || S.p[n]) return toast('Pick a new name');
-  S.p[n] = mk();
-  switchPlayer(n);
-}
-function delP(n) {
-  if (Object.keys(S.p).length < 2) return toast('Keep at least one player');
-  if (confirmDelPlayer !== n) {
-    confirmDelPlayer = n;
-    tSettings();
-    trackTimeout(() => { if (confirmDelPlayer === n) { confirmDelPlayer = ''; if (tab === 'settings') tSettings(); } }, 3000);
-    return toast('Tap Delete again to confirm');
-  }
-  confirmDelPlayer = '';
-  delete S.p[n];
-  if (S.c === n) S.c = Object.keys(S.p)[0];
-  save();
-  refresh();
-  tSettings();
-  toast('Deleted ' + n);
-}
 function resetCurrentPlayer() {
   if (!confirmResetFlag) {
     confirmResetFlag = true;
@@ -5092,7 +5167,7 @@ function resetCurrentPlayer() {
   save();
   refresh();
   tSettings();
-  toast('Player reset');
+  toast('Progress reset');
 }
 function cheatGiveCoins(amount) {
   if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
@@ -5182,102 +5257,29 @@ function cheatRemoteAction(type) {
 }
 
 function tSettings() {
-  const isGyro = S.c === 'GYRO';
-  const connected = isRoomTransportOpen();
-  const otherLocalPlayers = Object.keys(S.p).filter(n => n !== 'GYRO');
-  const targetLabel = selectedGiftTarget === '__PEER__' ? (peer || 'Connected Friend') : selectedGiftTarget;
-  const selfSym = cheatCurrency === 'dirty' ? '💵' : '🪙';
-  const giftSym = giftCurrency === 'dirty' ? '💵' : '🪙';
-
+  const isGyro = S.c === 'GYRO', connected = isRoomTransportOpen(), sym = cheatCurrency === 'dirty' ? '💵' : '🪙';
+  if (connected) selectedGiftTarget = '__PEER__';
+  const cheat = !isGyro ? '' : !gyroCheatUnlocked ? `
+    <div class="card set"><h3>🔐 Cheat menu</h3>
+      <div class="row"><button class="b" onclick="openGyroPassPrompt()">🔑 Password</button></div>
+      ${gyroPassPromptOpen ? `<div class="row"><input id="gyroPassInput" type="password" placeholder="Password" style="flex:1" onkeydown="if(event.key==='Enter')unlockGyroCheat()"><button class="b" onclick="unlockGyroCheat()">Unlock</button><button class="chip" onclick="closeGyroPassPrompt()">Cancel</button></div>` : ''}
+    </div>` : `
+    <div class="card set"><h3>⚡ Cheat menu <button class="chip" style="float:right" onclick="lockGyroCheat()">🔒 Lock</button></h3>
+      <div class="row"><button class="chip ${cheatCurrency === 'clean' ? 'on' : ''}" onclick="setCheatCurrency('clean')">🪙 Coins</button><button class="chip ${cheatCurrency === 'dirty' ? 'on' : ''}" onclick="setCheatCurrency('dirty')">💵 Dirty</button></div>
+      <div class="row">${[500, 2500, 10000, 100000].map(v => `<button class="b" onclick="cheatGiveCoins(${v})">+${v.toLocaleString()} ${sym}</button>`).join('')}</div>
+      <div class="row"><input id="cheatCustomAmt" type="number" min="1" placeholder="Custom amount" style="flex:1" onkeydown="if(event.key==='Enter')cheatCustomGive()"><button class="b" onclick="cheatCustomGive()">Give</button></div>
+      <p style="font-size:12px;opacity:.7;margin:10px 0 4px">${connected ? '🟢 Connected: <b>' + escHTML(peer || 'friend') + '</b>' : '⚪ Connect a friend to use these'}</p>
+      <div class="row"><button class="chip" ${connected ? '' : 'disabled'} onclick="giftCoinsToPlayer(1000)">🎁 Send +1,000 ${giftCurrency === 'dirty' ? '💵' : '🪙'}</button><button class="chip danger" ${connected ? '' : 'disabled'} onclick="cheatRemoteAction('coins')">Reset their coins</button><button class="chip danger" ${connected ? '' : 'disabled'} onclick="cheatRemoteAction('all')">Reset all</button></div>
+    </div>`;
   $('#main').innerHTML = `
-    <div class="card"><h3>🎨 Theme &amp; Sound</h3>
-      <div class="row">${THEMES.map(([k, l]) => `<button class="chip ${S.t === k ? 'on' : ''}" onclick="setTheme('${k}')">${l}</button>`).join('')}</div>
-      <div class="row" style="justify-content:flex-start"><button class="chip ${!S.muted ? 'on' : ''}" onclick="toggleMute()">${S.muted ? '🔇 Sound: Muted' : '🔊 Sound: Enabled'}</button></div>
+    <div class="card set"><h3>Appearance</h3><div class="sw">${THEMES.map(([k, l]) => `<button class="sw-b ${S.t === k ? 'on' : ''}" data-t="${k}" onclick="setTheme('${k}')"><i></i>${l}</button>`).join('')}</div></div>
+    <div class="card set"><h3>Sound</h3>
+      <button class="tg-row" onclick="toggleMute();tSettings()"><span>🔊 Sound effects</span><i class="sw2 ${!S.muted ? 'on' : ''}"></i></button>
+      <button class="tg-row" onclick="toggleMusic();tSettings()"><span>🎵 Lucky Lofi music</span><i class="sw2 ${S.music ? 'on' : ''}"></i></button>
     </div>
-    <div class="card"><h3>🎵 Music</h3>
-      <div class="row" style="justify-content:flex-start"><button class="chip ${S.music ? 'on' : ''}" onclick="toggleMusic();tSettings()">${S.music ? '⏸ Lucky Lofi: Playing' : '▶ Lucky Lofi: Off'}</button></div>
-    </div>
-    <div class="card"><h3>⚠️ Data</h3>
-      <div class="row"><button class="chip danger ${confirmResetFlag ? 'confirming' : ''}" onclick="resetCurrentPlayer()">${confirmResetFlag ? 'Confirm Reset Current Player?' : 'Reset current player'}</button></div>
-      <p style="opacity:.6">To install: Chrome menu, then Add to Home screen or Install app.</p>
-    </div>
-    ${isGyro ? (!gyroCheatUnlocked ? `
-    <div class="card cheat-card">
-      <h3>🔐 Cheat Menu Locked <span class="cheat-badge">GYRO ONLY</span></h3>
-      <p style="font-size:13px;opacity:.85">Password required to access the GYRO cheat menu.</p>
-      <div class="row" style="justify-content:flex-start;margin-top:10px">
-        <button class="b" onclick="openGyroPassPrompt()">🔑 Password</button>
-      </div>
-      ${gyroPassPromptOpen ? `
-        <div class="row" style="margin-top:10px">
-          <input id="gyroPassInput" type="password" placeholder="Enter password..." style="flex:1" onkeydown="if(event.key==='Enter')unlockGyroCheat()">
-          <button class="b" onclick="unlockGyroCheat()">Unlock</button>
-          <button class="chip" onclick="closeGyroPassPrompt()">Cancel</button>
-        </div>
-      ` : ''}
-    </div>
-    ` : `
-    <div class="card cheat-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <h3 style="margin:0">⚡ Cheat Mode <span class="cheat-badge">GYRO ONLY</span></h3>
-        <button class="chip" onclick="lockGyroCheat()">🔒 Lock</button>
-      </div>
-      <p style="font-size:13px;opacity:.85">Instant coin injection, gifting to players &amp; connected player controls.</p>
-      <div class="row" style="justify-content:flex-start;margin-top:10px">
-        <button class="chip ${cheatCurrency === 'clean' ? 'on' : ''}" onclick="setCheatCurrency('clean')">🪙 Coins</button>
-        <button class="chip ${cheatCurrency === 'dirty' ? 'on' : ''}" onclick="setCheatCurrency('dirty')">💵 Dirty Money</button>
-        <button class="chip ${cheatSubTab === 'presets' ? 'on' : ''}" onclick="setCheatSubTab('presets')">⚡ Presets</button>
-        <button class="chip ${cheatSubTab === 'custom' ? 'on' : ''}" onclick="setCheatSubTab('custom')">✏️ Custom Amount</button>
-      </div>
-      ${cheatSubTab === 'presets' ? `
-        <div class="row">
-          <button class="b" onclick="cheatGiveCoins(500)">+500 ${selfSym}</button>
-          <button class="b" onclick="cheatGiveCoins(2500)">+2,500 ${selfSym}</button>
-          <button class="b" onclick="cheatGiveCoins(10000)">+10,000 ${selfSym}</button>
-          <button class="b" onclick="cheatGiveCoins(100000)">+100,000 ${selfSym}</button>
-        </div>
-      ` : `
-        <div class="row">
-          <input id="cheatCustomAmt" type="number" min="1" step="1" placeholder="Enter ${cheatCurrency === 'dirty' ? 'dirty money' : 'coin'} amount..." style="flex:1" onkeydown="if(event.key==='Enter')cheatCustomGive()">
-          <button class="b" onclick="cheatCustomGive()">Give</button>
-        </div>
-      `}
-      <hr style="border:0;border-top:1px solid var(--bd2);margin:12px 0">
-      <h3>🎁 Gift Coins or Dirty Money to Other Players</h3>
-      <p style="font-size:13px;opacity:.85">Tap a player's name to open buttons:</p>
-      <div class="mp-target-list">
-        ${otherLocalPlayers.map(n => `<button class="mp-target-btn ${selectedGiftTarget === n ? 'on' : ''}" onclick="selectGiftPlayer('${escHTML(n)}')">👤 ${escHTML(n)} <span style="opacity:.75">(${S.p[n].clean} 🪙 · ${S.p[n].dirty} 💵)</span></button>`).join('')}
-        ${connected ? `<button class="mp-target-btn ${selectedGiftTarget === '__PEER__' ? 'on' : ''}" onclick="selectGiftPlayer('__PEER__')">🌐 ${escHTML(peer || 'Connected Friend')}</button>` : ''}
-        ${!otherLocalPlayers.length && !connected ? `<span style="font-size:12px;opacity:.65">Add another player above or connect in the Connect tab.</span>` : ''}
-      </div>
-      ${selectedGiftTarget ? `
-        <div class="mp-gift-panel">
-          <p class="res" style="margin:0 0 8px">Give to <b>${escHTML(targetLabel)}</b>:</p>
-          <div class="row" style="margin-top:0">
-            <button class="chip ${giftCurrency === 'clean' ? 'on' : ''}" onclick="setGiftCurrency('clean')">🪙 Coins</button>
-            <button class="chip ${giftCurrency === 'dirty' ? 'on' : ''}" onclick="setGiftCurrency('dirty')">💵 Dirty Money</button>
-          </div>
-          <div class="row">
-            <button class="b" onclick="giftCoinsToPlayer(100)">+100 ${giftSym}</button>
-            <button class="b" onclick="giftCoinsToPlayer(500)">+500 ${giftSym}</button>
-            <button class="b" onclick="giftCoinsToPlayer(2500)">+2,500 ${giftSym}</button>
-            <button class="b" onclick="giftCoinsToPlayer(10000)">+10,000 ${giftSym}</button>
-          </div>
-          <div class="row">
-            <input id="giftCustomAmt" type="number" min="1" step="1" placeholder="Custom ${giftCurrency === 'dirty' ? 'dirty money' : 'coins'}..." style="flex:1" onkeydown="if(event.key==='Enter'&&this.value)giftCoinsToPlayer(this.value)">
-            <button class="b" onclick="const i=$('#giftCustomAmt');if(i&&i.value){giftCoinsToPlayer(i.value);i.value=''}">Send</button>
-          </div>
-        </div>
-      ` : ''}
-      <hr style="border:0;border-top:1px solid var(--bd2);margin:12px 0">
-      <h3>🌐 Connected Player Control</h3>
-      <p style="font-size:13px;opacity:.85">${connected ? '🟢 Target: <b>' + escHTML(peer || 'Connected Player') + '</b>' : '⚪ Connect with another player in the Connect tab first.'}</p>
-      <div class="row">
-        <button class="chip danger" ${connected ? '' : 'disabled style="opacity:.45;cursor:not-allowed"'} onclick="cheatRemoteAction('coins')">💸 Reset Their Coins</button>
-        <button class="chip danger" ${connected ? '' : 'disabled style="opacity:.45;cursor:not-allowed"'} onclick="cheatRemoteAction('all')">💥 Reset Everything</button>
-      </div>
-    </div>
-    `) : ''}`;
+    <div class="card set"><h3>Data</h3><div class="row"><button class="chip danger ${confirmResetFlag ? 'confirming' : ''}" onclick="resetCurrentPlayer()">${confirmResetFlag ? 'Tap again to erase everything' : 'Reset my progress'}</button></div>
+      <small style="opacity:.6">Install: browser menu, then Add to Home screen.</small></div>
+    ${cheat}`;
 }
 
 /* ---------- PWA MANIFEST & BOOT ---------- */
@@ -5285,35 +5287,40 @@ try {
   const ic = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#000"/><text x="50" y="70" font-size="60" text-anchor="middle">🎰</text></svg>');
   const l = document.createElement('link');
   l.rel = 'manifest';
-  l.href = URL.createObjectURL(new Blob([JSON.stringify({ name: 'Lucky Vault', short_name: 'Vault', start_url: location.href, display: 'standalone', background_color: '#000000', theme_color: '#000000', icons: [{ src: ic, sizes: 'any', type: 'image/svg+xml' }] })], { type: 'application/manifest+json' }));
+  l.href = URL.createObjectURL(new Blob([JSON.stringify({ name: 'Lucky Gamba', short_name: 'Gamba', start_url: location.href, display: 'standalone', background_color: '#000000', theme_color: '#000000', icons: [{ src: ic, sizes: 'any', type: 'image/svg+xml' }] })], { type: 'application/manifest+json' }));
   document.head.appendChild(l);
 } catch (e) {}
 
 /* ---------- WHEEL OF FORTUNE ---------- */
 const WF_CD = 3600000;
 const WF = [
-  { t: '🪙 50', c: 50, w: 14 }, { t: '💵 80', d: 80, w: 12 }, { t: '🪙 100', c: 100, w: 14 }, { t: '💵 150', d: 150, w: 10 },
-  { t: '🪙 200', c: 200, w: 10 }, { t: '💵 250', d: 250, w: 7 }, { t: '🪙 75', c: 75, w: 14 }, { t: '💵 400', d: 400, w: 4 },
-  { t: '🪙 500', c: 500, w: 3 }, { t: '💎 1000', c: 1000, w: 1 }
+  { t: '🪙 40', c: 40, w: 16, k: 'c' }, { t: '💵 50', d: 50, w: 12, k: 'c' }, { t: '🪙 60', c: 60, w: 14, k: 'c' }, { t: '💵 75', d: 75, w: 10, k: 'c' },
+  { t: '🪙 100', c: 100, w: 12, k: 'c' }, { t: '🔁 FREE', free: 1, w: 5, k: 'f' }, { t: '🪙 200', c: 200, w: 9, k: 'u' }, { t: '💵 150', d: 150, w: 7, k: 'u' },
+  { t: '🪙 300', c: 300, w: 6, k: 'u' }, { t: '💵 500', d: 500, w: 4, k: 'r' }, { t: '🪙 750', c: 750, w: 4, k: 'r' }, { t: '💎 5K', c: 5000, w: 1, k: 'j' }
 ];
-let wheelRot = 0, wfSpinning = false;
+const WFT = { c: ['Common', '#c1121f'], f: ['Free spin', '#00b3a4'], u: ['Uncommon', '#0b9a55'], r: ['Rare', '#7a5cff'], j: ['💎 JACKPOT 5,000 🪙', '#ffd24a'] };
+let wheelRot = 0, wfSpinning = false, wfHist = [];
 function wheelSVG() {
   const R = 100, n = WF.length, step = 360 / n, pt = (a, r) => [(r * Math.sin(a * Math.PI / 180)).toFixed(1), (-r * Math.cos(a * Math.PI / 180)).toFixed(1)];
   const sl = WF.map((w, i) => {
     const a = i * step, [x1, y1] = pt(a - step / 2, R), [x2, y2] = pt(a + step / 2, R);
-    const big = i === n - 1, fill = big ? '#ffd24a' : i % 2 ? '#111' : '#c1121f', tc = big ? '#000' : i % 2 ? '#ffd24a' : '#fff';
-    return `<path d="M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="${fill}" stroke="#ffd24a" stroke-width="1.5"/><text transform="rotate(${a}) translate(0,-68)" text-anchor="middle" font-size="11" font-weight="700" fill="${tc}">${w.t}</text>`;
+    const fill = w.k === 'c' ? (i % 2 ? '#161616' : '#c1121f') : WFT[w.k][1], tc = w.k === 'j' ? '#000' : w.k === 'c' && i % 2 ? '#ffd24a' : '#fff';
+    return `<path d="M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="${fill}" stroke="#ffd24a" stroke-width="1.2"/><text transform="rotate(${a}) translate(0,-66)" text-anchor="middle" font-size="${w.k === 'j' ? 12 : 10.5}" font-weight="800" fill="${tc}">${w.t}</text>`;
   }).join('');
-  return `<svg viewBox="-112 -112 224 224" class="wf-svg"><circle r="110" fill="#111" stroke="#ffd24a" stroke-width="4"/><circle r="105" fill="none" stroke="#ffd24a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g id="wfg" style="transform:rotate(${wheelRot}deg);transition:transform 4s cubic-bezier(.12,.7,.1,1)">${sl}</g><circle r="16" fill="#111" stroke="#ffd24a" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14">👑</text><path d="M-9 -114 L9 -114 L0 -92Z" fill="#c1121f" stroke="#ffd24a" stroke-width="2"/></svg>`;
+  const bulbs = [...Array(24)].map((_, i) => { const [x, y] = pt(i * 15, 105); return `<circle class="wf-b" cx="${x}" cy="${y}" r="2.6" style="animation-delay:${i % 2 * .4}s"/>`; }).join('');
+  return `<svg viewBox="-114 -118 228 232"><circle r="113" fill="#5a3a1a" stroke="#ffd24a" stroke-width="3"/>${bulbs}<g id="wfg" style="transform:rotate(${wheelRot}deg)">${sl}</g><circle r="100" fill="none" stroke="#ffd24a" stroke-width="2.5"/><circle r="17" fill="#111" stroke="#ffd24a" stroke-width="3"/><text y="6" text-anchor="middle" font-size="15">👑</text><path id="wfptr" class="wf-ptr" d="M-10 -118 L10 -118 L0 -90Z" fill="#c1121f" stroke="#ffd24a" stroke-width="2"/></svg>`;
 }
 function wfLeft() { return Math.max(0, (P().wf || 0) + WF_CD - Date.now()); }
 function wfBtn() {
   const b = $('#wfb'); if (!b) return;
-  const l = wfLeft();
-  if (wfSpinning) { b.disabled = true; b.textContent = 'Spinning…'; return; }
-  b.disabled = l > 0;
-  const s = Math.ceil(l / 1000), f = x => String(x).padStart(2, '0');
-  b.textContent = l > 0 ? `⏳ ${f(Math.floor(s / 3600))}:${f(Math.floor(s % 3600 / 60))}:${f(s % 60)}` : '🎡 SPIN!';
+  const l = wfLeft(), n = $('#wfn'), s = Math.ceil(l / 1000), f = x => String(x).padStart(2, '0');
+  b.disabled = wfSpinning || l > 0;
+  b.textContent = wfSpinning ? '…' : 'SPIN';
+  if (n) n.textContent = wfSpinning ? 'Spinning…' : l > 0 ? `${f(s / 3600 | 0)}:${f(s % 3600 / 60 | 0)}:${f(s % 60)}` : 'Ready!';
+}
+function wfHistR() {
+  const e = $('#wfh'); if (!e) return;
+  e.innerHTML = wfHist.map(w => `<span class="wf-h" style="background:${WFT[w.k][1]};color:${w.k === 'j' ? '#000' : '#fff'}">${w.t}</span>`).join('');
 }
 function spinWheel() {
   const p = P();
@@ -5321,21 +5328,38 @@ function spinWheel() {
   wfSpinning = true;
   let r = Math.random() * WF.reduce((a, w) => a + w.w, 0), k = 0;
   for (; k < WF.length - 1; k++) { r -= WF[k].w; if (r < 0) break; }
-  const prize = WF[k], step = 360 / WF.length, off = (Math.random() - .5) * step * .6;
+  const pz = WF[k], step = 360 / WF.length, off = (Math.random() - .5) * step * .7;
   const target = ((360 - k * step + off) % 360 + 360) % 360;
-  wheelRot += 1800 + (((target - wheelRot % 360) % 360) + 360) % 360;
-  p.wf = Date.now();
-  if (prize.c) p.clean += prize.c; else p.dirty += prize.d;
+  wheelRot += 2160 + (((target - wheelRot % 360) % 360) + 360) % 360;
+  p.wf = pz.free ? 0 : Date.now();
+  if (pz.c) p.clean += pz.c; else if (pz.d) p.dirty += pz.d;
   save();
-  const g = $('#wfg'); if (g) g.style.transform = `rotate(${wheelRot}deg)`;
-  fx.horn && snd(660, .2, 'triangle', .1);
+  const g = $('#wfg'), rs = $('#wfres'), wr = $('.rl-wheel');
+  if (rs) rs.classList.remove('show', 'win');
+  if (wr) wr.classList.remove('jp');
+  if (g) { g.style.transition = 'transform 5s cubic-bezier(.08,.6,.12,1)'; g.style.transform = `rotate(${wheelRot}deg)`; }
   wfBtn();
+  let last = -1;
+  const tick = () => {
+    const g2 = $('#wfg'); if (!g2 || !wfSpinning) return;
+    const m = getComputedStyle(g2).transform, v = m && m.match(/matrix\(([^)]+)\)/);
+    if (v) {
+      const q = v[1].split(',').map(Number), ang = ((Math.atan2(q[1], q[0]) * 180 / Math.PI) % 360 + 360) % 360, idx = Math.floor((ang + step / 2) / step);
+      if (idx !== last) { last = idx; snd(1000, .025, 'square', .06); const pt = $('#wfptr'); if (pt) { pt.classList.remove('flick'); void pt.getBoundingClientRect(); pt.classList.add('flick'); } }
+    }
+    trackRAF(tick);
+  };
+  trackRAF(tick);
   setTimeout(() => {
-    wfSpinning = false; refresh(); fx.cash();
-    toast(`You won ${prize.t}${prize.d ? ' dirty cash' : ' coins'}!`);
-    const m = $('#wfmsg'); if (m) m.textContent = `Last win: ${prize.t}`;
-    wfBtn();
-  }, 4200);
+    wfSpinning = false; refresh();
+    wfHist.unshift(pz); wfHist = wfHist.slice(0, 8);
+    const rs2 = $('#wfres'), wr2 = $('.rl-wheel');
+    if (rs2) { rs2.innerHTML = `<b>${pz.t}</b>`; rs2.classList.add('show', 'win'); }
+    wfHistR(); wfBtn();
+    if (pz.k === 'j') { if (wr2) wr2.classList.add('jp'); fx.siren(); setTimeout(fx.fanfare, 1100); toast('💎 JACKPOT! +5,000 🪙'); }
+    else if (pz.free) { jingle(3); toast('🔁 Free spin! Spin again now'); }
+    else { fx.cash(); toast(`You won ${pz.t}${pz.d ? ' dirty cash' : ' coins'}!`); }
+  }, 5200);
 }
 
 /* ---------- HOME & STYLE ---------- */
@@ -5347,17 +5371,19 @@ function tHome() {
     <div class="card home-hero">
       <div class="hh-txt">
         <small>WELCOME TO</small>
-        <h2>Lucky Vault</h2>
+        ${logo(26)}
         <p>Hey <b>${escHTML(S.c)}</b> — your vault is open. Earn with skill, gamble smart, rob the big targets and look good doing it.</p>
         <div class="row" style="justify-content:flex-start"><button class="b" onclick="go('casino')">🎰 Play now</button><button class="chip" onclick="go('style')">👗 Dress up</button></div>
       </div>
-      <div class="hh-char" onclick="go('style')">${charSVG(p, 104)}</div>
+      <div class="hh-char" onclick="go('style')">${charSVG(p, 150)}</div>
     </div>
-    <div class="card" style="text-align:center"><h3>🎡 Wheel of Fortune</h3>
-      <small style="opacity:.7">Free spin every hour — coins or dirty cash</small>
-      <div class="wf-wrap">${wheelSVG()}</div>
-      <button class="b" id="wfb" onclick="spinWheel()" style="min-width:180px"></button>
-      <div id="wfmsg" style="font-size:12px;opacity:.75;margin-top:6px;min-height:16px"></div></div>
+    <div class="cz-table" style="--h:40"><div class="cz-title"><span>🎡 Wheel of Fortune</span><small>Free spin every hour</small></div>
+      <div class="card" style="text-align:center">
+        <div class="rl-wheel">${wheelSVG()}<div class="rl-res" id="wfres"></div></div>
+        <div class="rl-hist" id="wfh"></div>
+        <div class="rl-bar"><div class="rl-tot"><small>NEXT FREE SPIN</small><b id="wfn"></b></div><button class="rl-spin" id="wfb" onclick="spinWheel()">SPIN</button><div style="width:60px"></div></div>
+        <div class="wf-pay">${Object.entries(WFT).map(([k, [n, c]]) => `<span style="--pc:${c}">${n} ${WF.filter(w => w.k === k).reduce((a, w) => a + w.w, 0)}%</span>`).join('')}</div>
+      </div></div>
     <div class="card"><h3>How it works</h3>
       <div class="steps">${steps.map((s, i) => `<div class="stp"><span class="sn">${i + 1}</span><span class="si">${s[0]}</span><div><b>${s[1]}</b><br><small>${s[2]}</small></div></div>`).join('')}</div>
     </div>
@@ -5386,7 +5412,7 @@ function tStyle() {
 }
 function setModel(b) { const p = P(); p.bt = b; if (p.own) { p.own.short = 1; p.own.bob = 1; } save(); refresh(); tStyle(); }
 function setHairC(i) { P().hc = i; save(); tStyle(); }
-function _wfInit() { wfBtn(); trackInterval(wfBtn, 1000); }
+function _wfInit() { wfBtn(); wfHistR(); trackInterval(wfBtn, 1000); }
 function setSkin(i) { P().sk = i; save(); tStyle(); }
 function wear(id, on) {
   const i = itemById(id), p = P();
