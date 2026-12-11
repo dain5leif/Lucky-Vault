@@ -1,15 +1,4680 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=./lucky-vault-v3.html">
-    <title>Lucky Vault</title>
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="canonical" href="./lucky-vault-v3.html">
-  </head>
-  <body>
-    <p>Opening Lucky Vault… <a href="./lucky-vault-v3.html">Continue to the game</a>.</p>
-    <script>window.location.replace("./lucky-vault-v3.html");</script>
-  </body>
+<head>
+<meta charset="utf-8">
+<title>Lucky Vault</title>
+<meta name="description" content="Lucky Vault is a colorful minimalist 2D casino and mini-games web app for mobile.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#000;--card:#101014;--ac:#00ffa3;--ac2:#7a5cff;--tx:#f2f2f5;--ok:#00ffa3;--bad:#ff4d6d;
+  --bd:#333;--bd2:#222;--gl:#ffffff14;--nav:#000d;--sh:#0007;--inp:#101014;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+[data-t=neon]{--bg:#07000f;--card:#16072a;--ac:#ff2bd6;--ac2:#00e5ff;--inp:#16072a}
+[data-t=ocean]{--bg:#00060d;--card:#08141f;--ac:#2bb8ff;--ac2:#00ffd5;--inp:#08141f}
+[data-t=sunset]{--bg:#0a0300;--card:#1c0c06;--ac:#ff7a1a;--ac2:#ff2b6a;--inp:#1c0c06}
+[data-t=gold]{--bg:#000;--card:#14110a;--ac:#ffd24a;--ac2:#ff9f1a;--inp:#14110a}
+[data-t=white]{
+  --bg:#f4f5f8;--card:#ffffff;--ac:#00a86b;--ac2:#5a38fd;--tx:#11131a;--ok:#00995e;--bad:#e11d48;
+  --bd:#d1d5db;--bd2:#e5e7eb;--gl:#00000010;--nav:#ffffffeb;--sh:#00000014;--inp:#f9fafb;
+  color-scheme:light;
+}
+[data-t=white] .b{color:#fff}
+[data-t=white] .kn.dr{background:#e5e7eb}
+[data-t=white] .pbar{background:#e5e7eb}
+[data-t=white] .tl{color:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;transition:background .2s,color .2s}
+body{padding:0 12px 88px;max-width:560px;margin:auto}
+
+header{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--bd2)}
+header .bal{margin-left:auto;font-weight:700;text-align:right;line-height:1.25;font-size:13px}
+.snd-btn{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 9px;font-size:15px;cursor:pointer;line-height:1}
+.snd-btn:active{transform:scale(.94)}
+select,input{background:var(--inp);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px;font:inherit}
+textarea{background:var(--inp);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px;font:12px monospace;color:var(--tx)}
+
+.card{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;border:1px solid var(--gl);box-shadow:0 0 0 1px var(--gl),0 8px 24px var(--sh)}
+#main>*{animation:dl .25s ease-out}
+h3{margin:0 0 6px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;justify-content:center;align-items:center}
+
+.b,.chip{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;color:#000;background:linear-gradient(90deg,var(--ac),var(--ac2));cursor:pointer;box-shadow:0 4px 14px var(--sh);transition:transform .1s,opacity .15s}
+.chip{background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:7px 12px;box-shadow:none}
+.chip.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.chip.danger{border-color:var(--bad);color:var(--bad)}
+.chip.danger.confirming{background:var(--bad);color:#fff}
+.b:active,.chip:active{transform:scale(.96)}
+.b:disabled,.chip:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.bc{width:50px;height:50px;border-radius:50%;border:4px dashed var(--bd);background:var(--card);color:var(--tx);font-weight:700;cursor:pointer;font-size:13px}
+.bc.on{background:linear-gradient(var(--ac),var(--ac2));color:#000;border-color:#fff8}
+[data-t=white] .bc.on{color:#fff}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.tl{border:2px solid hsl(var(--h) 80% 50%);background:hsl(var(--h) 60% 14%);color:var(--tx);border-radius:14px;padding:8px 2px;font:600 11px system-ui;cursor:pointer;transition:transform .1s,box-shadow .15s}
+.tl b{display:block;font-size:24px}
+.tl.on{background:hsl(var(--h) 70% 28%);box-shadow:0 0 14px hsl(var(--h) 90% 50%)}
+
+.big{font-size:44px;text-align:center;margin:12px 0;min-height:56px}
+.res{text-align:center;min-height:22px;font-weight:700}
+.win{color:var(--ok)}.lose{color:var(--bad)}
+
+.av{width:38px;height:38px;border-radius:50%;overflow:hidden;background:linear-gradient(var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+
+.pbar{height:12px;background:#222;border-radius:8px;overflow:hidden;margin:8px 0}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .35s linear}
+
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st3 div{background:var(--card);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;border:1px solid var(--gl)}
+.st3 b{display:block;font-size:17px;color:var(--ac)}
+
+table{width:100%;border-collapse:collapse}
+td,th{padding:6px 4px;text-align:left;border-bottom:1px solid var(--bd2)}
+tr.hi td{background:var(--ac);color:#000;font-weight:700}
+
+/* Cards & Felt */
+.felt{background:radial-gradient(ellipse at 50% 0,#0b7a45,#054d2b 70%);border:6px solid #5a3a1a;border-radius:24px 24px 110px 110px/24px 24px 60px 60px;padding:12px 6px 26px;text-align:center;box-shadow:inset 0 0 30px #000a;color:#f2f2f5}
+.ft{font-size:12px;letter-spacing:2px;font-weight:700;opacity:.9;min-height:16px}
+.arc{font-size:10px;opacity:.6;letter-spacing:2px;margin:10px 0;border-top:1px dashed #fff5;border-bottom:1px dashed #fff5;padding:3px}
+.chipst{display:inline-block;margin-top:6px;background:#c1121f;border:3px dashed #fff;border-radius:50%;padding:9px 11px;font-weight:700}
+.cards{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.cd{background:#fff;color:#111;border-radius:8px;padding:10px 8px;font-weight:700;min-width:52px;font-size:18px;text-align:center;border:3px solid transparent;animation:dl .25s ease-out;user-select:none}
+.cd.rd{color:#e11d48}
+.cd.bk{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#000}
+.cd.hold{border-color:var(--ac);transform:translateY(-6px)}
+.cd.big{min-width:54px;padding:18px 6px;font-size:22px;cursor:pointer}
+.pkw{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;color:var(--ac);cursor:pointer}
+.hint-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--ac) 16%,var(--card));color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
+
+/* Slots */
+.sm{position:relative;overflow:hidden;background:linear-gradient(#2a0a3a,#12041c);border:4px solid var(--ac);border-radius:20px;padding:18px 10px;box-shadow:0 0 24px var(--ac2)}
+.sm.flash{animation:fl .3s 6}
+.bn{text-align:center;font:900 26px system-ui;letter-spacing:4px;background:linear-gradient(90deg,#ffd24a,#ff2bd6,#2bb8ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}
+.jp-bar{text-align:center;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#ffd24a;background:#0006;border:1px solid #ffd24a55;border-radius:999px;padding:3px 10px;display:inline-block;margin:0 auto 6px}
+.bulbs{display:flex;justify-content:space-between;margin:6px 4px}
+.bulbs i{width:9px;height:9px;border-radius:50%;background:#ffd24a;box-shadow:0 0 8px #ffd24a;animation:bl 1s infinite}
+.bulbs i:nth-child(even){animation-delay:.5s}
+.reels{position:relative;display:flex;gap:8px;justify-content:center}
+.pl{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1px;background:#ff4d6d;z-index:2;pointer-events:none;box-shadow:0 0 8px #ff4d6d}
+.rl{position:relative;width:30%;background:#fff;border-radius:12px;box-shadow:inset 0 0 16px #0009;overflow:hidden}
+.rl::after{content:'';position:absolute;inset:0;background:linear-gradient(#000b,#0000 32%,#0000 68%,#000b);pointer-events:none}
+.rl i{display:flex;height:62px;align-items:center;justify-content:center;font-style:normal;font-size:42px;color:#000}
+.rl i:nth-child(2){background:#fff3b0}
+.rl.sp i{filter:blur(1.5px)}
+.rl.win i:nth-child(2){animation:wn .3s 6}
+.sp3{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px;margin-top:6px}
+.sp3 span{background:var(--card);border-radius:8px;padding:4px 7px;border:1px solid var(--bd)}
+
+/* Roulette */
+.rc{position:relative;border:0;border-radius:4px;padding:9px 0;font-size:11px;color:#fff;background:#111;font-weight:700;cursor:pointer;transition:transform .08s,box-shadow .15s}
+.rc.r{background:#c1121f}
+.rc.hit-num{outline:3px solid #ffd24a;box-shadow:0 0 14px #ffd24a;z-index:2}
+.rc[data-c]::after{content:attr(data-c);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:24px;height:24px;border-radius:50%;background:#ffd24a;color:#000;border:2px dashed #000;font-size:10px;line-height:20px;box-shadow:0 2px 4px #000a}
+.felt .rc{background:#0a5c34;border:2px solid #ffffff55;padding:14px 2px;font-size:13px;line-height:1.3}
+.felt .rc.r{background:#c1121f}
+.felt .rc.k{background:#111}
+.ro3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}
+.rg{display:grid;grid-template-columns:34px repeat(12,1fr);gap:2px;margin-bottom:8px}
+.rg .rc{padding:12px 0;font-size:11px}
+.rg .rc.g0{grid-row:span 3;background:#0b8a4a;font-size:16px}
+.d{display:inline-block;min-width:26px;padding:4px;margin:2px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-style:normal;text-align:center}
+.d.r{background:#c1121f}.d.g{background:#0b8a4a}
+
+/* Coin Flip */
+.cstage{height:190px;display:flex;align-items:flex-end;justify-content:center;perspective:700px}
+.cn{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3b0,#ffd24a 45%,#b57a00);border:6px solid #e0a800;display:flex;align-items:center;justify-content:center;font-size:54px;box-shadow:0 0 30px #ffd24a88,inset 0 0 14px #8a5c00;margin-bottom:16px}
+.cn.pop{animation:pp .4s}
+
+/* Plinko */
+canvas{display:block;margin:auto;max-width:100%}
+.pt{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:8px 0}
+.pt div{border:2px solid;border-radius:8px;text-align:center;padding:4px 0;font-size:10px}
+.pt b{display:block;font-size:12px}
+
+/* Keno & Grids */
+.kg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.kn{padding:10px 0;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.kn.sel{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--card))}
+.kn.dr{background:#333}
+.kn.hit{background:var(--ok);color:#000;font-weight:800}
+
+/* Mini-Game Engines */
+.bar{position:relative;height:56px;border-radius:14px;background:linear-gradient(90deg,#1b1b2f,#2d1b45);border:2px solid #ffffff22;box-shadow:inset 0 0 14px #000;margin:12px 0;overflow:hidden}
+.zone{position:absolute;top:0;bottom:0;background:linear-gradient(#00ffa3,#009a6a);opacity:.85;box-shadow:0 0 16px var(--ok)}
+.nd{position:absolute;top:0;bottom:0;width:8px;background:#fff;box-shadow:0 0 12px #fff,0 0 26px var(--ac);transform:translateX(-50%)}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pad{height:70px;border:0;border-radius:14px;opacity:.35;cursor:pointer;transition:opacity .12s,transform .1s}.pad.lit{opacity:1;transform:scale(1.03)}
+.p0{background:#ff4d6d}.p1{background:#2bb8ff}.p2{background:#ffd24a}.p3{background:#00ffa3}
+.tap{height:150px;background:var(--bad);border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#000;font-size:20px;margin:10px 0;cursor:pointer;user-select:none}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.qb{background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:14px;padding:16px 6px;font:600 14px system-ui;cursor:pointer}
+.qb.ok{background:var(--ok);color:#000;border-color:var(--ok)}
+.qb.no{background:var(--bad);color:#000;border-color:var(--bad)}
+.qfact{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--inp);border:1px solid var(--bd);font-size:12px;opacity:.9;text-align:center}
+
+/* Skill Quests */
+.qcard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-radius:12px;background:var(--inp);border:1px solid var(--bd2);margin:6px 0}
+.qcard.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.qinfo{flex:1;min-width:0}
+.qtitle{font-weight:700;font-size:13px}
+.qsub{font-size:11px;opacity:.75;margin-top:2px}
+.qmini-bar{height:6px;background:var(--bd2);border-radius:99px;overflow:hidden;margin-top:5px}
+.qmini-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+
+/* Aim & Shooter Arenas */
+#arena,#arena3{position:relative;height:300px;background:radial-gradient(#1c1c3a,#050510);border-radius:14px;margin-top:8px;overflow:hidden;touch-action:none}
+#arena3{background:linear-gradient(#1a1a3a,#2b1a1a 70%,#4a3a2a)}
+.tg{position:absolute;border-radius:50%;border:0;background:radial-gradient(var(--ac2),var(--ac));cursor:pointer}
+.float-pop{position:absolute;font-weight:900;font-size:13px;color:var(--ac);pointer-events:none;animation:popUp .55s ease-out forwards;text-shadow:0 2px 6px #000}
+.enemy-wrap{position:absolute;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:40px;pointer-events:none;animation:dl .2s}
+.enemy-warn{position:absolute;inset:-4px;border-radius:50%;border:3px solid #ff4d6d;animation:warnPulse .45s infinite}
+
+/* Laundry */
+.dr{width:120px;height:120px;margin:10px auto;border-radius:50%;border:9px solid #778;display:flex;align-items:center;justify-content:center;font-size:54px;background:radial-gradient(#145a7a,#071a24)}
+.spin{animation:sp .5s linear infinite}
+
+/* Cheat Menu & Room Code */
+.cheat-card{border:2px solid var(--ac);box-shadow:0 0 24px color-mix(in srgb,var(--ac) 28%,transparent)}
+.cheat-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#000;margin-left:6px;vertical-align:middle}
+[data-t=white] .cheat-badge{color:#fff}
+.room-code{font:900 28px monospace;letter-spacing:5px;text-align:center;padding:14px;border-radius:14px;background:var(--inp);border:2px dashed var(--ac);color:var(--ac);margin:8px 0;user-select:all}
+
+/* Navigation & Toast */
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;scrollbar-width:none;background:var(--nav);backdrop-filter:blur(8px);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px;border-top:1px solid var(--bd2);z-index:9}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;min-width:56px;background:none;border:0;color:#888;font:11px system-ui;padding:5px 7px;border-radius:10px;cursor:pointer;transition:color .15s,background .15s}
+nav button.on{color:var(--ac);background:var(--card);box-shadow:0 0 12px var(--ac2)}
+nav b{display:block;font-size:19px;margin-bottom:1px}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--ac);color:#000;font-weight:700;padding:8px 14px;border-radius:20px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px #0008}
+[data-t=white] #toast{color:#fff}
+
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes dl{from{transform:translateY(-26px);opacity:0}}
+@keyframes fl{50%{box-shadow:0 0 56px #ffd24a;border-color:#ffd24a}}
+@keyframes wn{50%{background:#ffd24a;transform:scale(1.12)}}
+@keyframes fall{to{transform:translateY(300px) rotate(360deg);opacity:0}}
+@keyframes ring{to{transform:scale(2.2);opacity:0}}
+@keyframes popUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-28px);opacity:0}}
+@keyframes warnPulse{50%{transform:scale(1.22);opacity:.35}}
+@keyframes pp{50%{transform:scale(1.25)}}
+@keyframes bl{50%{opacity:.2}}
+
+.mp-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.mp-cat{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.mp-tile{position:relative;border:1px solid var(--bd);background:var(--inp);color:var(--tx);border-radius:12px;padding:10px 6px;font:700 12px system-ui;cursor:pointer;text-align:center;transition:transform .12s,border-color .15s,background .15s}
+.mp-tile b{display:block;font-size:22px;margin-bottom:2px}
+.mp-tile:hover{border-color:var(--ac)}
+.mp-tile.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,var(--card));box-shadow:0 0 12px color-mix(in srgb,var(--ac) 25%,transparent)}
+.mp-tag{display:inline-block;margin-top:4px;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.5px;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac)}
+.mp-banner{border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 9%,var(--inp));border-radius:12px;padding:8px 10px;font-size:12px;text-align:center;margin:8px 0}
+.mp-stage{background:var(--inp);border:1px solid var(--bd2);border-radius:14px;padding:12px;margin:10px 0}
+.mp-scorebar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--gl);font-size:13px;font-weight:700;margin-bottom:8px}
+.mp-target-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.mp-target-btn{border:1px solid var(--bd);background:var(--inp);color:var(--tx);border-radius:12px;padding:8px 12px;font:700 13px system-ui;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.mp-target-btn.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--card))}
+.mp-gift-panel{background:var(--inp);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:8px}
+.mp-mode-note{font-size:12px;opacity:.78;text-align:center;margin:6px 0 0}
+
+/* ---------- ELABORATE INTERACTIVE HEISTS ---------- */
+.h-map{position:relative;border-radius:16px;padding:12px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--ac2) 18%,var(--inp)),var(--inp) 75%);border:1px solid var(--bd);overflow:hidden;margin:8px 0}
+.h-grid-bg{position:absolute;inset:0;background-image:linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,var(--gl) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;opacity:.55}
+.h-targets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0;position:relative;z-index:1}
+.h-tcard{position:relative;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 8px;text-align:left;cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s}
+.h-tcard:active{transform:scale(.97)}
+.h-tcard.on{border-color:var(--ac);box-shadow:0 0 16px color-mix(in srgb,var(--ac) 28%,transparent);background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+.h-tcard .ht-top{display:flex;justify-content:space-between;align-items:center;font-size:22px;margin-bottom:4px}
+.h-tcard .ht-name{font-weight:800;font-size:13px;display:block}
+.h-tcard .ht-meta{font-size:11px;opacity:.75;display:block;margin-top:2px}
+.h-approach-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.h-app{border:1px solid var(--bd);background:var(--inp);color:var(--tx);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;cursor:pointer;transition:.15s}
+.h-app b{display:block;font-size:13px;margin-bottom:2px}
+.h-app.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,var(--card));color:var(--ac)}
+.h-blueprint{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 8px;border-radius:12px;background:#0004;border:1px dashed var(--bd);margin:8px 0;overflow-x:auto}
+.h-node{flex:1;min-width:54px;text-align:center;font-size:10px;opacity:.65;position:relative}
+.h-node span{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--card);border:2px solid var(--bd);font-size:15px;margin-bottom:3px;transition:.2s}
+.h-node.done{opacity:1}
+.h-node.done span{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--card))}
+.h-node.cur{opacity:1;font-weight:800;color:var(--ac)}
+.h-node.cur span{border-color:var(--ac);box-shadow:0 0 12px var(--ac);transform:scale(1.12)}
+.h-node.fail span{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 25%,var(--card))}
+.h-hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0}
+.h-stat{background:var(--inp);border:1px solid var(--bd2);border-radius:10px;padding:6px 4px;text-align:center;font-size:11px}
+.h-stat b{display:block;font-size:14px;color:var(--ac)}
+.h-trace-bar{height:8px;border-radius:99px;background:var(--bd2);overflow:hidden;margin:6px 0}
+.h-trace-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#ffd24a,var(--bad));transition:width .2s}
+/* Heist Mini-Game 1: Circuit Hacker */
+.h-circuit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:250px;margin:10px auto}
+.h-node-btn{aspect-ratio:1;border-radius:14px;border:2px solid var(--bd);background:var(--inp);color:var(--tx);font:900 18px monospace;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.12s}
+.h-node-btn.lit{border-color:#00e5ff;background:color-mix(in srgb,#00e5ff 28%,var(--card));box-shadow:0 0 16px #00e5ff;transform:scale(1.04)}
+.h-node-btn.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 24%,var(--card));color:var(--ok)}
+.h-node-btn.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 24%,var(--card))}
+/* Heist Mini-Game 2: Rotary Vault Dial */
+.h-dial-wrap{position:relative;width:190px;height:190px;margin:10px auto;touch-action:none;user-select:none}
+.h-dial{width:100%;height:100%;border-radius:50%;border:8px solid #555;background:radial-gradient(circle,#2a2a35,#111);box-shadow:inset 0 0 20px #000,0 6px 20px #0008;display:flex;align-items:center;justify-content:center;position:relative}
+.h-dial-ticks{position:absolute;inset:8px;border-radius:50%;border:2px dashed #ffffff33}
+.h-dial-num{font:900 32px monospace;color:var(--ac);text-shadow:0 0 12px color-mix(in srgb,var(--ac) 50%,transparent)}
+.h-pins{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.h-pin{padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--inp);font:700 12px monospace}
+.h-pin.on{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+/* Heist Mini-Game 3: Laser Grid Runner */
+.h-laser-box{position:relative;height:210px;border-radius:14px;background:linear-gradient(180deg,#090d16,#120714);border:2px solid var(--bd);overflow:hidden;margin:8px 0;touch-action:none}
+.h-laser{position:absolute;left:0;right:0;height:6px;background:linear-gradient(90deg,#ff2b6a,#ff4d6d,#ff2b6a);box-shadow:0 0 12px #ff4d6d;transition:opacity .15s}
+.h-laser.off{opacity:.12;box-shadow:none}
+.h-runner{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:28px;transition:bottom .12s}
+.h-goal-line{position:absolute;top:0;left:0;right:0;height:26px;background:color-mix(in srgb,var(--ok) 22%,transparent);border-bottom:2px dashed var(--ok);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--ok)}
+/* Heist Mini-Game 4: Loot Bag Packer */
+.h-vault-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.h-loot-item{border:1px solid var(--bd);background:var(--inp);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;transition:.12s;user-select:none}
+.h-loot-item:active{transform:scale(.94)}
+.h-loot-item.taken{opacity:.28;pointer-events:none}
+.h-loot-item.trap{border-color:color-mix(in srgb,var(--bad) 50%,var(--bd))}
+.h-loot-item b{display:block;font-size:22px}
+.h-loot-item span{display:block;font-size:10px;font-weight:700;color:var(--ac)}
+/* Heist Mini-Game 5: Getaway Lane Dodge */
+.h-road{position:relative;height:220px;border-radius:14px;background:#14161d;border:2px solid var(--bd);overflow:hidden;margin:8px 0;display:grid;grid-template-columns:repeat(3,1fr)}
+.h-lane{border-right:1px dashed #ffffff22;position:relative}
+.h-lane:last-child{border-right:0}
+.h-car{position:absolute;bottom:14px;font-size:32px;transition:left .12s ease-out;transform:translateX(-50%);z-index:2}
+.h-obs{position:absolute;font-size:28px;transform:translateX(-50%);z-index:1}
+
+</style>
+</head>
+<body>
+<header>
+  <span id="hav" class="av"></span>
+  <select id="ps" aria-label="Active player"></select>
+  <button id="sndBtn" class="snd-btn" onclick="toggleMute()" title="Toggle sound">🔊</button>
+  <div class="bal"><span id="bc"></span><br><span id="bd" style="color:var(--bad)"></span></div>
+</header>
+<main id="main"></main>
+<div id="toast"></div>
+<nav id="nav"></nav>
+
+<script>
+const $ = s => document.querySelector(s);
+const zz = ms => new Promise(r => setTimeout(r, ms));
+const escHTML = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = (id, t) => { const e = $('#' + id); if (e) e.textContent = t; };
+const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - p[0] ? p[0] - q[0] : 0).map(x => x[1]);
+
+/* ---------- ROUND LIFECYCLE & CLEANUP ---------- */
+let roundId = 0, busy = 0, sauto = 0, praf = 0;
+const timers = new Set(), rafs = new Set(), cleanups = new Set();
+
+function trackInterval(fn, ms) {
+  const id = setInterval(fn, ms);
+  timers.add(id);
+  return id;
+}
+function trackTimeout(fn, ms) {
+  const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+  timers.add(id);
+  return id;
+}
+function trackRAF(fn) {
+  const id = requestAnimationFrame(ts => { rafs.delete(id); fn(ts); });
+  rafs.add(id);
+  return id;
+}
+function onAbort(fn) {
+  cleanups.add(fn);
+}
+function abortRound() {
+  roundId++;
+  busy = 0;
+  sauto = 0;
+  praf = 0;
+  timers.forEach(id => { clearInterval(id); clearTimeout(id); });
+  timers.clear();
+  rafs.forEach(id => cancelAnimationFrame(id));
+  rafs.clear();
+  cleanups.forEach(fn => { try { fn(); } catch (e) {} });
+  cleanups.clear();
+  window.reloadG = null;
+}
+function startRound() {
+  abortRound();
+  busy = 1;
+  return roundId;
+}
+
+/* ---------- SOUND ENGINE (WITH MUTE & AUTO-UNLOCK) ---------- */
+let AC;
+function unlockAudio() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', unlockAudio, { passive: true });
+
+function toggleMute() {
+  S.muted = !S.muted;
+  save();
+  refresh();
+  if (!S.muted) {
+    unlockAudio();
+    snd(660, .08, 'triangle', .12);
+    toast('🔊 Sound ON');
+  } else {
+    toast('🔇 Sound Muted');
+  }
+}
+
+const snd = (f, d = .1, t = 'sine', v = .15, at = 0) => {
+  if (S && S.muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), s = AC.currentTime + at;
+    o.type = t;
+    o.frequency.value = f;
+    g.gain.setValueAtTime(v, s);
+    g.gain.exponentialRampToValueAtTime(.001, s + d);
+    o.connect(g);
+    g.connect(AC.destination);
+    o.start(s);
+    o.stop(s + d);
+  } catch (e) {}
+};
+const jingle = n => [523, 659, 784, 1047, 1319, 1568].slice(0, n).forEach((f, i) => snd(f, .2, 'triangle', .2, i * .1));
+const noise = (d = .15, v = .3, hp = 800) => {
+  if (S && S.muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const n = AC.sampleRate * d | 0, b = AC.createBuffer(1, n, AC.sampleRate), a = b.getChannelData(0);
+    for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    s.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = v;
+    s.connect(f); f.connect(g); g.connect(AC.destination); s.start();
+  } catch (e) {}
+};
+const fx = {
+  coin: () => { snd(988, .08, 'square', .1); snd(1319, .3, 'square', .1, .08); },
+  boing: () => [300, 500, 250, 450, 200].forEach((f, i) => snd(f, .12, 'sine', .2, i * .07)),
+  horn: () => { snd(440, .6, 'sawtooth', .12); snd(554, .6, 'sawtooth', .1); snd(659, .6, 'sawtooth', .08); },
+  siren: () => { for (let i = 0; i < 6; i++) snd(i % 2 ? 700 : 900, .18, 'square', .1, i * .18); },
+  laser: () => { for (let i = 0; i < 8; i++) snd(1500 - i * 150, .04, 'square', .08, i * .02); },
+  cash: () => { noise(.08, .2, 3000); fx.coin(); snd(1568, .4, 'triangle', .15, .2); },
+  tada: () => { [523, 659, 784].forEach(f => snd(f, .5, 'triangle', .15)); snd(1047, .8, 'triangle', .2, .3); },
+  glass: () => noise(.4, .2, 4000),
+  fanfare: () => [523, 523, 523, 659, 784, 1047].forEach((f, i) => snd(f, .25, 'square', .12, i * .14))
+};
+const surprise = () => { const k = Object.keys(fx); fx[k[Math.random() * k.length | 0]](); };
+
+/* ---------- SKILL QUESTS DEFINITIONS ---------- */
+const QUEST_DEFS = [
+  { id: 'q_perfect', ic: '🎯', title: 'Sharpshooter', desc: 'Hit 3 PERFECT stops in Skill Check', goal: 3, reward: 120 },
+  { id: 'q_react', ic: '⚡', title: 'Lightning Reflex', desc: 'React under 260ms in Reaction', goal: 1, reward: 100 },
+  { id: 'q_stroop', ic: '🎨', title: 'Color Master', desc: 'Score 12+ in a single Color Match round', goal: 12, reward: 140 },
+  { id: 'q_nrush', ic: '🔢', title: 'Speed Demon', desc: 'Clear Number Rush in under 6.5s', goal: 1, reward: 150 },
+  { id: 'q_simon', ic: '🧩', title: 'Photographic Mind', desc: 'Reach Level 5 in Memory Pads', goal: 5, reward: 160 },
+  { id: 'q_aim', ic: '🎮', title: 'Combo King', desc: 'Hit a 12x combo in Dot Trainer', goal: 12, reward: 150 },
+  { id: 'q_shoot', ic: '🔫', title: 'Range Ace', desc: 'Eliminate 15 targets in Shooter Range', goal: 15, reward: 180 },
+  { id: 'q_quiz', ic: '🧠', title: 'Quiz Scholar', desc: 'Answer 20 Quiz questions correctly', goal: 20, reward: 200 }
+];
+
+/* ---------- STATE & STORAGE ---------- */
+const THEMES = [
+  ['amoled', 'AMOLED'],
+  ['neon', 'Neon'],
+  ['ocean', 'Ocean'],
+  ['sunset', 'Sunset'],
+  ['gold', 'Gold'],
+  ['white', 'White']
+];
+const AVATARS = ['😎', '🤠', '🦊', '👑', '🐺', '🎩', '🤖', '👻'];
+const mk = () => ({ clean: 500, dirty: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {} });
+const freshState = () => ({ p: { Player: mk() }, c: 'Player', t: 'amoled', bet: 10, cg: 'blackjack', wmsg: '', muted: false, jp: 2500 });
+
+function normalizeState(raw) {
+  const base = freshState();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
+  const players = raw.p && typeof raw.p === 'object' && !Array.isArray(raw.p) ? raw.p : {};
+  const cleanName = n => String(n).trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14);
+  const money = v => Number.isFinite(Number(v)) ? Math.max(0, Math.floor(Number(v))) : 0;
+
+  for (const [key, value] of Object.entries(players)) {
+    const name = cleanName(key);
+    if (!name || !value || typeof value !== 'object' || Array.isArray(value)) continue;
+    const st = {};
+    if (value.st && typeof value.st === 'object' && !Array.isArray(value.st)) {
+      for (const [game, stats] of Object.entries(value.st)) {
+        if (!stats || typeof stats !== 'object' || Array.isArray(stats)) continue;
+        st[String(game).slice(0, 40)] = {
+          plays: money(stats.plays),
+          wins: money(stats.wins),
+          net: Number.isFinite(Number(stats.net)) ? Math.trunc(Number(stats.net)) : 0
+        };
+      }
+    }
+    const qp = {};
+    if (value.qp && typeof value.qp === 'object' && !Array.isArray(value.qp)) {
+      for (const [qid, prog] of Object.entries(value.qp)) qp[String(qid).slice(0, 24)] = money(prog);
+    }
+    const qc = {};
+    if (value.qc && typeof value.qc === 'object' && !Array.isArray(value.qc)) {
+      for (const [qid, claimed] of Object.entries(value.qc)) if (claimed) qc[String(qid).slice(0, 24)] = 1;
+    }
+    const job = value.job && typeof value.job === 'object' && Number.isFinite(value.job.a) && Number.isFinite(value.job.s) && Number.isFinite(value.job.e)
+      ? { a: money(value.job.a), s: Number(value.job.s), e: Number(value.job.e) }
+      : null;
+    base.p[name] = {
+      ...mk(),
+      clean: money(value.clean),
+      dirty: money(value.dirty),
+      wl: Math.min(8, money(value.wl)),
+      em: typeof value.em === 'string' && value.em.length <= 8 ? value.em : '😎',
+      av: typeof value.av === 'string' && value.av.startsWith('data:image/') ? value.av : null,
+      job,
+      st,
+      qp,
+      qc
+    };
+  }
+  if (!Object.keys(base.p).length) base.p.Player = mk();
+  const wanted = cleanName(raw.c);
+  base.c = base.p[wanted] ? wanted : Object.keys(base.p)[0];
+  base.t = THEMES.some(x => x[0] === raw.t) ? raw.t : 'amoled';
+  base.bet = [10, 25, 100, 500].includes(Number(raw.bet)) ? Number(raw.bet) : 10;
+  base.cg = ['blackjack', 'slots', 'roulette', 'coin', 'plinko', 'keno', 'poker'].includes(raw.cg) ? raw.cg : 'blackjack';
+  base.wmsg = typeof raw.wmsg === 'string' ? raw.wmsg.slice(0, 80) : '';
+  base.muted = Boolean(raw.muted);
+  base.jp = Number.isFinite(Number(raw.jp)) && Number(raw.jp) >= 2500 ? Math.floor(Number(raw.jp)) : 2500;
+  return base;
+}
+
+let S = null;
+try { S = normalizeState(JSON.parse(localStorage.getItem('lv1'))); } catch (e) { S = freshState(); }
+const P = () => S.p[S.c];
+const avh = p => p.av ? `<img src="${escHTML(p.av)}">` : escHTML(p.em || '😎');
+
+function save() { try { localStorage.setItem('lv1', JSON.stringify(S)); } catch (e) {} }
+function toast(t) {
+  const e = $('#toast');
+  e.textContent = t;
+  e.style.opacity = 1;
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { e.style.opacity = 0; }, 1750);
+}
+function refresh() {
+  $('#bc').textContent = '🪙 ' + P().clean.toLocaleString();
+  $('#bd').textContent = '💵 ' + P().dirty.toLocaleString();
+  const hav = $('#hav');
+  if (hav) hav.innerHTML = avh(P());
+  const sb = $('#sndBtn');
+  if (sb) sb.textContent = S.muted ? '🔇' : '🔊';
+  const ps = $('#ps');
+  ps.replaceChildren(...Object.keys(S.p).map(n => {
+    const o = document.createElement('option');
+    o.value = n;
+    o.textContent = n;
+    o.selected = n === S.c;
+    return o;
+  }));
+  document.documentElement.dataset.t = S.t;
+}
+function switchPlayer(name) {
+  if (!S.p[name]) return;
+  if (name !== 'GYRO') { gyroCheatUnlocked = false; gyroPassPromptOpen = false; }
+  abortRound();
+  S.c = name;
+  save();
+  refresh();
+  go(tab);
+}
+$('#ps').onchange = function () { switchPlayer(this.value); };
+
+function rec(g, net, win, who) {
+  const p = S.p[who || S.c];
+  if (!p) return;
+  const s = p.st[g] = p.st[g] || { plays: 0, wins: 0, net: 0 };
+  s.plays++;
+  if (win) s.wins++;
+  s.net += net;
+  save();
+  refresh();
+}
+function earn(g, n) {
+  P().clean += n;
+  rec(g, n, 1);
+  fx.coin();
+  toast('+' + n + ' 🪙');
+}
+function questProgress(qid, val, mode = 'add') {
+  const p = P();
+  p.qp = p.qp || {};
+  p.qc = p.qc || {};
+  const def = QUEST_DEFS.find(q => q.id === qid);
+  if (!def) return;
+  const prev = p.qp[qid] || 0;
+  const next = mode === 'max' ? Math.max(prev, val) : prev + val;
+  p.qp[qid] = Math.min(def.goal, next);
+  if (prev < def.goal && p.qp[qid] >= def.goal && !p.qc[qid]) {
+    toast('🏆 Quest Ready: ' + def.title + '!');
+    jingle(3);
+  }
+  save();
+}
+function claimQuest(qid) {
+  const p = P();
+  p.qp = p.qp || {};
+  p.qc = p.qc || {};
+  const def = QUEST_DEFS.find(q => q.id === qid);
+  if (!def || (p.qp[qid] || 0) < def.goal || p.qc[qid]) return;
+  p.qc[qid] = 1;
+  p.clean += def.reward;
+  save();
+  refresh();
+  fx.cash();
+  toast('🎁 Claimed +' + def.reward + ' 🪙!');
+  if (tab === 'skill') renderQuestCard();
+}
+function stake() {
+  const b = S.bet;
+  if (P().clean < b) {
+    toast('Not enough coins - try Skill, Aim or Quiz');
+    return 0;
+  }
+  P().clean -= b;
+  refresh();
+  return b;
+}
+function done(g, b, m, t, who = S.c) {
+  const p = S.p[who];
+  if (!p) return;
+  const w = Math.round(b * m);
+  p.clean += w;
+  rec(g, w - b, w > b, who);
+  if (who === S.c) {
+    const r = $('#res');
+    if (r) {
+      r.textContent = t + (w > b ? ` +${w - b} 🪙` : w === b ? ' (push)' : ` -${b} 🪙`);
+      r.className = 'res ' + (w > b ? 'win' : w < b ? 'lose' : '');
+    }
+  }
+  if (w > b) {
+    jingle(m >= 25 ? 6 : m >= 5 ? 5 : 3);
+    if (m >= 25) {
+      fx.siren();
+      trackTimeout(fx.fanfare, 1100);
+    } else if (Math.random() < .35) {
+      trackTimeout(surprise, 500);
+    }
+  } else if (w === b) {
+    snd(300, .15);
+  } else {
+    snd(140, .35, 'sawtooth', .1);
+  }
+}
+
+/* ---------- NAVIGATION ---------- */
+let tab = 'casino';
+const TABS = [
+  ['casino', '🎰', 'Casino'],
+  ['skill', '🎯', 'Skill'],
+  ['aim', '🎮', 'Aim'],
+  ['quiz', '🧠', 'Quiz'],
+  ['heist', '🕵️', 'Heists'],
+  ['laundry', '🧺', 'Laundry'],
+  ['connect', '🌐', 'Connect'],
+  ['profile', '👤', 'Profile'],
+  ['settings', '⚙️', 'Settings']
+];
+function go(t) {
+  abortRound();
+  tab = t;
+  const nav = $('#nav');
+  nav.innerHTML = TABS.map(x => `<button data-tab="${x[0]}" class="${x[0] === t ? 'on' : ''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');
+  const activeNav = nav.querySelector(`button[data-tab="${t}"]`);
+  if (activeNav && activeNav.scrollIntoView) {
+    activeNav.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
+  ({
+    casino: tCasino,
+    skill: tSkill,
+    aim: tAim,
+    quiz: tQuiz,
+    heist: tHeist,
+    laundry: tLaundry,
+    connect: tConnect,
+    profile: tProfile,
+    settings: tSettings
+  })[t]();
+}
+
+/* ---------- CASINO ---------- */
+const CG = {
+  blackjack: ['🃏', 'Blackjack'],
+  slots: ['🎰', 'Slots'],
+  roulette: ['🎡', 'Roulette'],
+  coin: ['🪙', 'Coin Flip'],
+  plinko: ['🔻', 'Plinko'],
+  keno: ['🔢', 'Keno'],
+  poker: ['♠️', 'Poker']
+};
+const G = {};
+
+function setBet(v) {
+  if (busy) return;
+  S.bet = v;
+  save();
+  document.querySelectorAll('.bc').forEach(btn => {
+    btn.classList.toggle('on', Number(btn.dataset.b) === v);
+  });
+  snd(520, .04, 'triangle', .08);
+}
+function setCasinoGame(k) {
+  abortRound();
+  S.cg = k;
+  save();
+  tCasino();
+}
+function tCasino() {
+  $('#main').innerHTML = `
+    <div class="row">${[10, 25, 100, 500].map(v => `<button class="bc ${S.bet === v ? 'on' : ''}" data-b="${v}" onclick="setBet(${v})">${v}</button>`).join('')}</div>
+    <div class="tiles">${Object.entries(CG).map(([k, v], i) => `<button class="tl ${S.cg === k ? 'on' : ''}" style="--h:${i * 50}" onclick="setCasinoGame('${k}')"><b>${v[0]}</b>${v[1]}</button>`).join('')}</div>
+    <div class="card" id="gv"></div>`;
+  G[S.cg]($('#gv'));
+}
+
+/* Blackjack (with Double Down & Split) */
+let bj = null;
+const card = () => ({ r: 1 + Math.random() * 13 | 0, s: '♠♥♦♣'[Math.random() * 4 | 0] });
+const bjPts = c => c.r > 10 ? 10 : c.r === 1 ? 11 : c.r;
+const val = h => {
+  let t = 0, a = 0;
+  h.forEach(c => { t += c.r > 10 ? 10 : c.r === 1 ? (a++, 11) : c.r; });
+  while (t > 21 && a > 0) { t -= 10; a--; }
+  return t;
+};
+const cd = c => `<span class="cd ${'♥♦'.includes(c.s) ? 'rd' : ''}">${({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[c.r] || c.r) + c.s}</span>`;
+
+G.blackjack = el => {
+  bj = null;
+  onAbort(() => { bj = null; });
+  el.innerHTML = '<div id="bjv"></div><div class="row" id="bjb"></div><p id="res" class="res"></p>';
+  bjUI();
+};
+function bjUI() {
+  const v = $('#bjv');
+  if (!v) return;
+  const h = bj && !bj.over;
+  let playerHTML = '';
+  if (!bj) {
+    playerHTML = `<div class="ft">PLACE YOUR BET</div>`;
+  } else if (bj.hands.length === 1) {
+    playerHTML = `
+      <div class="cards">${bj.hands[0].c.map(c => cd(c)).join('')}</div>
+      <div class="ft">YOU ${val(bj.hands[0].c)}</div>
+      <div class="chipst">🪙 ${bj.hands[0].b}</div>`;
+  } else {
+    playerHTML = bj.hands.map((hd, idx) => `
+      <div style="margin:6px 0;padding:6px;border-radius:12px;${h && bj.cur === idx ? 'outline:2px solid var(--ac);background:#0003' : 'opacity:.85'}">
+        <div class="ft">HAND ${idx + 1} · ${val(hd.c)} ${hd.res ? '· ' + hd.res : ''}</div>
+        <div class="cards">${hd.c.map(c => cd(c)).join('')}</div>
+        <div class="chipst" style="padding:5px 9px;font-size:12px">🪙 ${hd.b}</div>
+      </div>`).join('');
+  }
+
+  v.innerHTML = `<div class="felt">
+    <div class="ft">DEALER ${bj ? (h ? val([bj.d[0]]) : val(bj.d)) : ''}</div>
+    <div class="cards">${bj ? bj.d.map((c, i) => i === 1 && h ? '<span class="cd bk">★</span>' : cd(c)).join('') : ''}</div>
+    <div class="arc">BLACKJACK PAYS 3 TO 2</div>
+    ${playerHTML}
+  </div>`;
+  if (bj) snd(700, .05, 'triangle', .1);
+
+  if (!h) {
+    $('#bjb').innerHTML = '<button class="b" onclick="bjD()">Deal</button>';
+    return;
+  }
+  const curHand = bj.hands[bj.cur];
+  const canDouble = curHand.c.length === 2 && P().clean >= curHand.b;
+  const canSplit = bj.hands.length === 1 && curHand.c.length === 2 && bjPts(curHand.c[0]) === bjPts(curHand.c[1]) && P().clean >= curHand.b;
+  $('#bjb').innerHTML = `
+    <button class="b" onclick="bjH()">Hit</button>
+    <button class="b" onclick="bjS()">Stand</button>
+    ${canDouble ? `<button class="chip" onclick="bjDouble()">2x Double</button>` : ''}
+    ${canSplit ? `<button class="chip" onclick="bjSplit()">✂️ Split</button>` : ''}`;
+}
+function bjD() {
+  if (busy) return;
+  const b = stake();
+  if (!b) return;
+  busy = 1;
+  $('#res').textContent = '';
+  bj = { hands: [{ b, c: [card(), card()], res: '' }], cur: 0, d: [card(), card()] };
+  if (val(bj.hands[0].c) === 21) bjE();
+  else bjUI();
+}
+function bjAdvance() {
+  if (bj.cur + 1 < bj.hands.length) {
+    bj.cur++;
+    bjUI();
+  } else {
+    bjDealerTurn();
+  }
+}
+function bjH() {
+  if (!bj || bj.over) return;
+  const hd = bj.hands[bj.cur];
+  hd.c.push(card());
+  if (val(hd.c) >= 21) {
+    bjAdvance();
+  } else {
+    bjUI();
+  }
+}
+function bjS() {
+  if (!bj || bj.over) return;
+  bjAdvance();
+}
+function bjDouble() {
+  if (!bj || bj.over) return;
+  const hd = bj.hands[bj.cur];
+  if (hd.c.length !== 2 || P().clean < hd.b) return;
+  P().clean -= hd.b;
+  hd.b *= 2;
+  refresh();
+  hd.c.push(card());
+  bjAdvance();
+}
+function bjSplit() {
+  if (!bj || bj.over || bj.hands.length !== 1) return;
+  const hd = bj.hands[0];
+  if (hd.c.length !== 2 || bjPts(hd.c[0]) !== bjPts(hd.c[1]) || P().clean < hd.b) return;
+  P().clean -= hd.b;
+  refresh();
+  bj.hands = [
+    { b: hd.b, c: [hd.c[0], card()], res: '' },
+    { b: hd.b, c: [hd.c[1], card()], res: '' }
+  ];
+  bj.cur = 0;
+  bjUI();
+}
+async function bjDealerTurn() {
+  const anyAlive = bj.hands.some(hd => val(hd.c) <= 21);
+  if (anyAlive) {
+    while (val(bj.d) < 17) {
+      bj.d.push(card());
+      bjUI();
+      await zz(260);
+      if (!bj) return;
+    }
+  }
+  bjE();
+}
+function bjE() {
+  bj.over = 1;
+  busy = 0;
+  const d = val(bj.d);
+  let totalStake = 0, totalWin = 0;
+  const isSplit = bj.hands.length > 1;
+  let singleLabel = 'Dealer wins';
+
+  bj.hands.forEach(hd => {
+    const p = val(hd.c);
+    totalStake += hd.b;
+    let m = 0, t = 'Dealer wins';
+    if (p > 21) t = 'Bust';
+    else if (!isSplit && p === 21 && hd.c.length === 2 && !(d === 21 && bj.d.length === 2)) { m = 2.5; t = 'Blackjack!'; }
+    else if (d > 21 || p > d) { m = 2; t = 'Win'; }
+    else if (p === d) { m = 1; t = 'Push'; }
+    hd.res = t;
+    totalWin += Math.round(hd.b * m);
+    if (!isSplit) singleLabel = t === 'Win' ? 'You win' : t;
+  });
+
+  bjUI();
+  const label = isSplit ? bj.hands.map((h, i) => `H${i + 1}: ${h.res}`).join(' · ') : singleLabel;
+  done('Blackjack', totalStake, totalWin / totalStake, label);
+}
+
+/* Slots (with progressive jackpot meter & reel history) */
+const SY = ['🍒', '🍋', '🔔', '💎', '7️⃣'];
+const SM = { '🍒': 10, '🍋': 10, '🔔': 15, '💎': 25, '7️⃣': 50 };
+let slotHist = [];
+
+G.slots = el => {
+  sauto = 0;
+  const bl = `<div class="bulbs">${'<i></i>'.repeat(11)}</div>`;
+  el.innerHTML = `
+    <div class="sm" id="smc">
+      <div class="bn">LUCKY 7s</div>
+      <div style="text-align:center"><span class="jp-bar" id="jpVal">👑 GRAND 777 JACKPOT: ${S.jp.toLocaleString()} 🪙</span></div>
+      ${bl}
+      <div class="reels">${[0, 1, 2].map(i => `<div class="rl" id="r${i}"><i>🍒</i><i>🍋</i><i>🔔</i></div>`).join('')}<div class="pl"></div></div>${bl}
+    </div>
+    <div class="row">
+      <button class="b" id="spb" onclick="spin()">🎰 SPIN</button>
+      <button class="chip" id="aub" onclick="toggleAutoSpin()">Auto: OFF</button>
+    </div>
+    <p id="res" class="res"></p>
+    <div id="slotHist" style="text-align:center;min-height:24px;font-size:12px;opacity:.85"></div>
+    <div class="sp3">${Object.entries(SM).map(([s, m]) => `<span>${s}${s}${s} x${m}</span>`).join('')}<span>🍒🍒 x1</span></div>`;
+  renderSlotHist();
+};
+function renderSlotHist() {
+  const e = $('#slotHist');
+  if (e && slotHist.length) {
+    e.innerHTML = slotHist.slice(0, 6).map(x => `<span style="display:inline-block;margin:2px;padding:2px 7px;border-radius:8px;background:var(--inp);border:1px solid var(--bd2)">${x}</span>`).join('');
+  }
+}
+function toggleAutoSpin() {
+  sauto = !sauto;
+  T('aub', sauto ? 'Auto: ON' : 'Auto: OFF');
+  if (sauto && !busy) spin();
+}
+async function spin() {
+  if (busy) return;
+  const b = stake();
+  if (!b) { sauto = 0; T('aub', 'Auto: OFF'); return; }
+  S.jp = (S.jp || 2500) + Math.max(5, Math.round(b * .25));
+  save();
+  T('jpVal', '👑 GRAND 777 JACKPOT: ' + S.jp.toLocaleString() + ' 🪙');
+
+  const rid = startRound();
+  noise(.08, .25, 300);
+  const r = [0, 1, 2].map(() => SY[Math.random() * 5 | 0]);
+  const st = [10, 16, 22];
+  const rl = i => $('#r' + i);
+  T('res', '');
+  [0, 1, 2].forEach(i => { const e = rl(i); if (e) { e.classList.remove('win'); e.classList.add('sp'); } });
+  snd(220, .4, 'sawtooth', .06);
+  try {
+    for (let f = 0; f <= 22; f++) {
+      if (rid !== roundId) return;
+      for (let i = 0; i < 3; i++) {
+        const e = rl(i);
+        if (!e) return;
+        if (f < st[i]) {
+          for (const x of e.children) x.textContent = SY[Math.random() * 5 | 0];
+        } else if (f === st[i]) {
+          e.children[1].textContent = r[i];
+          e.classList.remove('sp');
+          snd(180, .09, 'square', .2);
+        }
+      }
+      if (f < st[2]) snd(500 + f * 20, .03, 'triangle', .05);
+      await zz(85);
+    }
+  } finally {
+    if (rid === roundId) busy = 0;
+  }
+  if (rid !== roundId) return;
+  const triple7 = r[0] === '7️⃣' && r[1] === '7️⃣' && r[2] === '7️⃣';
+  let m = r[0] === r[1] && r[1] === r[2] ? SM[r[0]] : r.filter(x => x === '🍒').length === 2 ? 1 : 0;
+  let bonusJp = 0;
+  if (triple7) {
+    bonusJp = S.jp;
+    P().clean += bonusJp;
+    S.jp = 2500;
+    save();
+    refresh();
+    T('jpVal', '👑 GRAND 777 JACKPOT: ' + S.jp.toLocaleString() + ' 🪙');
+  }
+  slotHist.unshift(r.join('') + (m ? ` x${m}` : ''));
+  slotHist.length = Math.min(slotHist.length, 6);
+  renderSlotHist();
+
+  const sm = $('#smc');
+  if (m && sm) {
+    [0, 1, 2].forEach(i => rl(i)?.classList.add('win'));
+    if (m >= 10) {
+      sm.classList.add('flash');
+      trackTimeout(() => sm.classList.remove('flash'), 1900);
+    }
+    for (let i = 0; i < (m >= 10 ? 18 : 6); i++) {
+      const s = document.createElement('span');
+      s.textContent = '🪙';
+      s.style.cssText = `position:absolute;left:${Math.random() * 95}%;top:-24px;font-size:22px;animation:fall 1.5s ${Math.random() * .6}s ease-in forwards`;
+      sm.appendChild(s);
+      trackTimeout(() => s.remove(), 2400);
+    }
+  }
+  done('Slots', b, m, triple7 ? `👑 JACKPOT +${bonusJp}!` : m >= 25 ? '💎 BIG WIN!' : m ? 'Winner!' : 'No luck');
+  const sb = $('#spb');
+  if (sb) sb.textContent = '🎰 SPIN AGAIN';
+  if (sauto && $('#smc')) trackTimeout(() => sauto && spin(), 1100);
+}
+
+/* Roulette (Hi-DPI wheel, Undo Chip, guaranteed spin direction & hit highlight) */
+const RED = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+const WH = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+const S37 = 2 * Math.PI / 37;
+let ra = 0, rb = {}, rbStack = [], rh = [];
+
+const rpay = (k, n) => {
+  k = isNaN(k) ? k : +k;
+  const red = RED.includes(n);
+  if (typeof k === 'number') return n === k ? 36 : 0;
+  const w = { red, black: n > 0 && !red, even: n > 0 && n % 2 === 0, odd: n % 2 === 1, low: n >= 1 && n <= 18, high: n >= 19, d1: n >= 1 && n <= 12, d2: n >= 13 && n <= 24, d3: n >= 25 }[k];
+  return w ? (k[0] === 'd' ? 3 : 2) : 0;
+};
+const rtot = () => Object.values(rb).reduce((a, b) => a + b, 0);
+function rhist() {
+  const e = $('#rhist');
+  if (e) e.innerHTML = rh.map(n => `<i class="d ${n === 0 ? 'g' : RED.includes(n) ? 'r' : ''}">${n}</i>`).join('');
+}
+function rsyncChips() {
+  document.querySelectorAll('.rc').forEach(e => {
+    const amt = rb[e.dataset.k];
+    if (amt) e.dataset.c = amt;
+    else delete e.dataset.c;
+  });
+}
+function wdraw(a = ra, bp) {
+  const c = $('#rw');
+  if (!c) return;
+  const dpr = window.devicePixelRatio || 1;
+  if (c.width !== 260 * dpr) {
+    c.width = 260 * dpr;
+    c.height = 260 * dpr;
+  }
+  const g = c.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, 260, 260);
+  g.save();
+  g.translate(130, 130);
+  g.fillStyle = '#5a3a1a';
+  g.beginPath(); g.arc(0, 0, 126, 0, 7); g.fill();
+  WH.forEach((n, i) => {
+    g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 105, a + i * S37, a + (i + 1) * S37);
+    g.fillStyle = n === 0 ? '#0b8a4a' : RED.includes(n) ? '#c1121f' : '#111';
+    g.fill();
+  });
+  g.fillStyle = '#222';
+  g.beginPath(); g.arc(0, 0, 62, 0, 7); g.fill();
+  g.fillStyle = '#fff';
+  g.font = 'bold 9px sans-serif';
+  g.textAlign = 'center';
+  WH.forEach((n, i) => {
+    const t = a + (i + .5) * S37;
+    g.fillText(n, Math.cos(t) * 90, Math.sin(t) * 90 + 3);
+  });
+  if (bp) {
+    g.beginPath(); g.arc(Math.cos(bp.a) * bp.r, Math.sin(bp.a) * bp.r, 6, 0, 7); g.fill();
+  }
+  g.restore();
+  g.fillStyle = '#ffd24a';
+  g.beginPath(); g.moveTo(122, 2); g.lineTo(138, 2); g.lineTo(130, 18); g.fill();
+}
+function rpick(k) {
+  if (busy) return;
+  if (P().clean < rtot() + S.bet) return toast('Not enough coins');
+  const key = String(k);
+  rb[key] = (rb[key] || 0) + S.bet;
+  rbStack.push([key, S.bet]);
+  const e = document.querySelector(`.rc[data-k='${key}']`);
+  if (e) e.dataset.c = rb[key];
+  snd(600, .04, 'triangle', .1);
+  T('res', 'On the table: ' + rtot() + ' 🪙');
+}
+function rundo() {
+  if (busy || !rbStack.length) return;
+  const [key, amt] = rbStack.pop();
+  rb[key] = (rb[key] || 0) - amt;
+  if (rb[key] <= 0) delete rb[key];
+  rsyncChips();
+  snd(420, .04, 'triangle', .08);
+  T('res', rtot() ? 'On the table: ' + rtot() + ' 🪙' : 'Table cleared');
+}
+function rclr() {
+  if (busy) return;
+  rb = {};
+  rbStack = [];
+  rsyncChips();
+  document.querySelectorAll('.rc.hit-num').forEach(x => x.classList.remove('hit-num'));
+  T('res', 'Table cleared');
+}
+G.roulette = el => {
+  const bt = a => a.map(([k, l, c]) => `<button class="rc ${c || ''}" data-k="${k}" onclick="rpick('${k}')">${l}</button>`).join('');
+  let n = '';
+  for (const r of [3, 2, 1]) {
+    for (let c = 0; c < 12; c++) {
+      const v = c * 3 + r;
+      n += `<button class="rc ${RED.includes(v) ? 'r' : 'k'}" data-k="${v}" onclick="rpick(${v})">${v}</button>`;
+    }
+  }
+  el.innerHTML = `
+    <canvas id="rw" style="width:260px;height:260px"></canvas>
+    <div id="rhist" style="text-align:center;min-height:30px"></div>
+    <div class="felt" style="padding:10px 6px 16px">
+      <div class="rg"><button class="rc g0" data-k="0" onclick="rpick(0)">0</button>${n}</div>
+      <div class="ro3">${bt([['d1', '1st 12<br>x3'], ['d2', '2nd 12<br>x3'], ['d3', '3rd 12<br>x3']])}</div>
+      <div class="ro3">${bt([['low', '1 to 18<br>x2'], ['even', 'Even<br>x2'], ['red', '🔴 Red<br>x2', 'r']])}</div>
+      <div class="ro3">${bt([['black', '⚫ Black<br>x2', 'k'], ['odd', 'Odd<br>x2'], ['high', '19 to 36<br>x2']])}</div>
+    </div>
+    <div class="row">
+      <button class="b" onclick="rspin()">🎡 SPIN</button>
+      <button class="chip" onclick="rundo()">↩️ Undo</button>
+      <button class="chip" onclick="rclr()">Clear</button>
+    </div>
+    <p id="res" class="res">${rtot() ? 'On the table: ' + rtot() + ' 🪙' : 'Tap numbers or bets to stack chips, then spin.'}</p>
+    <h3>📜 Paytable</h3>
+    <table><tr><td>Single number</td><td>x36</td></tr><tr><td>1st / 2nd / 3rd 12</td><td>x3</td></tr><tr><td>Red, Black, Odd, Even, 1 to 18, 19 to 36</td><td>x2</td></tr></table>`;
+  rsyncChips();
+  wdraw();
+  rhist();
+};
+async function rspin() {
+  if (busy) return;
+  const ks = Object.keys(rb), tot = rtot();
+  if (!tot) return toast('Tap the table to place chips');
+  if (P().clean < tot) return toast('Not enough coins');
+  P().clean -= tot;
+  refresh();
+  document.querySelectorAll('.rc.hit-num').forEach(x => x.classList.remove('hit-num'));
+  const rid = startRound();
+  const i = Math.random() * 37 | 0, n = WH[i], T0 = ra;
+  const tb = -Math.PI / 2 - (i + .5) * S37;
+  const delta = ((tb - T0) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+  const aT = T0 + delta + 10 * Math.PI;
+  const t0 = performance.now();
+  let last = -1;
+  try {
+    await new Promise(res => {
+      function f() {
+        if (rid !== roundId || !$('#rw')) return res();
+        const t = Math.min(1, (performance.now() - t0) / 3400);
+        const e = 1 - Math.pow(1 - t, 3);
+        ra = T0 + (aT - T0) * e;
+        const k = Math.floor(ra / S37);
+        if (k !== last) { last = k; snd(900, .02, 'square', .04); }
+        wdraw(ra, { a: -Math.PI / 2 - (1 - e) * 12.5, r: 112 - 27 * e });
+        if (t < 1) trackRAF(f);
+        else res();
+      }
+      trackRAF(f);
+    });
+  } finally {
+    if (rid === roundId) busy = 0;
+  }
+  if (rid !== roundId) return;
+  const hitCell = document.querySelector(`.rc[data-k='${n}']`);
+  if (hitCell) hitCell.classList.add('hit-num');
+  const pay = ks.reduce((s, k) => s + rb[k] * rpay(k, n), 0);
+  rh.unshift(n);
+  rh.length = Math.min(rh.length, 14);
+  rhist();
+  done('Roulette', tot, pay / tot, 'Ball landed on ' + n + (n === 0 ? ' 🟢' : RED.includes(n) ? ' 🔴' : ' ⚫') + '.');
+}
+
+/* Coin Flip (with streak tracking) */
+let flh = [], coinStreak = 0;
+G.coin = el => {
+  el.innerHTML = `
+    <div class="cstage"><div class="cn" id="cn">👑</div></div>
+    <p id="cstreak" class="res" style="font-size:12px;opacity:.8">${coinStreak ? '🔥 Streak: ' + coinStreak : ''}</p>
+    <p id="res" class="res"></p>
+    <div class="row"><button class="b" onclick="flip(0)">👑 Heads</button><button class="b" onclick="flip(1)">🦅 Tails</button></div>
+    <div id="chs" style="text-align:center"></div>
+    <p style="text-align:center;opacity:.6">Pays x1.95</p>`;
+  fh();
+};
+function fh() {
+  const e = $('#chs');
+  if (e) e.innerHTML = flh.slice(0, 10).map(r => `<i class="d">${r ? '🦅' : '👑'}</i>`).join('');
+}
+async function flip(c) {
+  if (busy) return;
+  const b = stake();
+  if (!b) return;
+  const rid = startRound();
+  const r = Math.random() < .5 ? 0 : 1, cn = $('#cn');
+  T('res', '');
+  noise(.1, .15, 1500);
+  snd(500, .25, 'sine', .12);
+  if (cn) {
+    cn.textContent = r ? '🦅' : '👑';
+    try {
+      await cn.animate([
+        { transform: 'translateY(0) rotateY(0deg) scale(1)' },
+        { transform: 'translateY(-140px) rotateY(1080deg) scale(1.3)', offset: .5 },
+        { transform: 'translateY(0) rotateY(2160deg) scale(1)' }
+      ], { duration: 1400, easing: 'cubic-bezier(.3,.6,.4,1)' }).finished;
+    } catch (e) {}
+  }
+  if (rid !== roundId) return;
+  busy = 0;
+  if (cn) { cn.classList.remove('pop'); void cn.offsetWidth; cn.classList.add('pop'); }
+  fx.coin();
+  flh.unshift(r);
+  fh();
+  if (r === c) coinStreak++;
+  else coinStreak = 0;
+  T('cstreak', coinStreak ? '🔥 Win Streak: ' + coinStreak : '');
+  done('Coin Flip', b, r === c ? 1.95 : 0, r ? 'Tails' : 'Heads');
+}
+
+/* Plinko (with multi-ball batch tally) */
+const PM = [8, 3, 1.4, .6, .3, .6, 1.4, 3, 8];
+const C8 = [1, 8, 28, 56, 70, 56, 28, 8, 1];
+const PD = [.3, .27, .27, .27, .27, .27, .27, .27, .38];
+const PC = PD.reduce((a, x) => (a.push((a.length ? a[a.length - 1] : 0) + x), a), []);
+const pcol = m => m >= 3 ? '#ffd24a' : m >= 1 ? '#00ffa3' : '#ff4d6d';
+let pbs = [], pps = [], pfl = {}, pbf = {};
+
+G.plinko = el => {
+  pbs = []; pps = []; pfl = {}; pbf = {};
+  onAbort(() => { pbs = []; pps = []; });
+  el.innerHTML = `
+    <canvas id="pc" style="width:100%;max-width:340px;display:block;margin:auto"></canvas>
+    <div class="row"><button class="b" onclick="drop(1)">🔻 DROP</button><button class="chip" onclick="drop(5)">Drop 5 balls</button></div>
+    <h3 style="margin-top:10px">📜 Paytable</h3>
+    <div class="pt">${PM.map((m, i) => `<div style="border-color:${pcol(m)}"><b style="color:${pcol(m)}">x${m}</b>${(C8[i] / 2.56).toFixed(1)}%</div>`).join('')}</div>
+    <p id="res" class="res"></p>`;
+  ploop();
+};
+function bpos(b, t) {
+  let j = PC.findIndex(x => t < x);
+  if (j < 0) j = 8;
+  const u = Math.min(1, (t - (PC[j - 1] || 0)) / PD[j]), e = u * u;
+  const xp = s => 150 + (b.ks[s] - s / 2) * 36;
+  const py = s => 49 + s * 30;
+  if (j === 0) return [150, 10 + 39 * e];
+  if (j < 8) {
+    const x0 = xp(j - 1), x1 = xp(j);
+    return [x0 + (x1 - x0) * u, py(j - 1) + (py(j) - py(j - 1)) * (.35 * u + .65 * e) - 56 * u * (1 - u)];
+  }
+  const x0 = xp(7), x1 = 150 + (b.ks[8] - 4) * 36;
+  return [x0 + (x1 - x0) * u, py(7) + (292 - py(7)) * e - 40 * u * (1 - u)];
+}
+function ploop() {
+  if (praf) return;
+  const f = () => {
+    const c = $('#pc');
+    if (!c) { praf = 0; return; }
+    pdraw2(c);
+    if (pbs.length || pps.length) {
+      praf = trackRAF(f);
+    } else {
+      praf = 0;
+    }
+  };
+  praf = trackRAF(f);
+}
+function pdraw2(c) {
+  const d = window.devicePixelRatio || 1, now = performance.now();
+  const ac = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim() || '#00ffa3';
+  if (c.width !== 300 * d) { c.width = 300 * d; c.height = 340 * d; }
+  const g = c.getContext('2d');
+  g.setTransform(d, 0, 0, d, 0, 0);
+  g.clearRect(0, 0, 300, 340);
+
+  for (let r = 0; r < 8; r++) {
+    for (let i = 0; i <= r; i++) {
+      const a = now - (pfl[r + ',' + i] || -1e9), gl = a < 450 ? 1 - a / 450 : 0;
+      g.shadowColor = ac; g.shadowBlur = gl * 16;
+      g.fillStyle = gl ? '#fff' : '#777';
+      g.beginPath(); g.arc(150 + (i - r / 2) * 36, 60 + r * 30, 4 + gl * 3, 0, 7); g.fill();
+    }
+  }
+  g.shadowBlur = 0;
+  g.font = 'bold 11px sans-serif';
+  g.textAlign = 'center';
+  PM.forEach((m, i) => {
+    const x = 150 + (i - 4) * 36, a = now - (pbf[i] || -1e9), gl = a < 600 ? 1 - a / 600 : 0;
+    g.fillStyle = pcol(m);
+    g.globalAlpha = .22 + gl * .7;
+    g.beginPath(); g.roundRect(x - 16, 298, 32, 28, 6); g.fill();
+    g.globalAlpha = 1;
+    g.strokeStyle = pcol(m); g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#fff';
+    g.fillText('x' + m, x, 316);
+  });
+
+  pbs = pbs.filter(b => {
+    const t = (now - b.t0) / 1000;
+    if (t < 0) return true;
+    for (let j = 0; j < 8; j++) {
+      if (t >= PC[j] && b.h < j) {
+        b.h = j;
+        pfl[j + ',' + b.ks[j]] = now;
+        snd(380 + j * 55, .05, 'triangle', .08);
+      }
+    }
+    const [x, y] = bpos(b, t);
+    b.tr.push([x, y]);
+    if (b.tr.length > 12) b.tr.shift();
+    b.tr.forEach(([tx, ty], i) => {
+      g.globalAlpha = i / b.tr.length * .4;
+      g.fillStyle = ac;
+      g.beginPath(); g.arc(tx, ty, 6 * i / b.tr.length, 0, 7); g.fill();
+    });
+    g.globalAlpha = 1;
+    const gr = g.createRadialGradient(x - 2, y - 2, 1, x, y, 8);
+    gr.addColorStop(0, '#fff'); gr.addColorStop(1, ac);
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
+
+    if (t >= PC[8]) {
+      pbf[b.ks[8]] = now;
+      const m = PM[b.ks[8]];
+      snd(m >= 1 ? 220 : 120, .12, 'square', .12);
+      for (let i = 0; i < (m >= 3 ? 60 : m >= 1 ? 25 : 8); i++) {
+        pps.push({ x, y: 292, vx: (Math.random() - .5) * 6, vy: -Math.random() * 6 - 1, l: 50, c: m >= 1 ? ['#ffd24a', '#00ffa3', '#ff2bd6', '#2bb8ff'][i % 4] : '#ff4d6d' });
+      }
+      return false;
+    }
+    return true;
+  });
+
+  pps = pps.filter(p => {
+    p.x += p.vx; p.vy += .18; p.y += p.vy; p.l--;
+    g.globalAlpha = Math.max(0, p.l / 50);
+    g.fillStyle = p.c;
+    g.fillRect(p.x, p.y, 4, 4);
+    g.globalAlpha = 1;
+    return p.l > 0;
+  });
+}
+function drop(n) {
+  const rid = roundId, who = S.c;
+  const batch = { count: 0, returned: 0, spent: 0 };
+  for (let q = 0; q < n; q++) {
+    const b = stake();
+    if (!b) break;
+    batch.count++;
+    batch.spent += b;
+    let k = 0;
+    const ks = [0];
+    for (let s = 0; s < 8; s++) { k += Math.random() < .5 ? 1 : 0; ks.push(k); }
+    const mult = PM[k];
+    pbs.push({ ks, t0: performance.now() + q * 260, h: -1, tr: [] });
+    trackTimeout(() => {
+      if (rid !== roundId) return;
+      batch.returned += Math.round(b * mult);
+      done('Plinko', b, mult, n > 1 ? `${batch.count} balls · returned ${batch.returned}/${batch.spent} 🪙` : 'x' + mult, who);
+    }, q * 260 + PC[8] * 1000);
+  }
+  ploop();
+}
+
+/* Keno (with Quick Pick & Clear) */
+let kp = [];
+G.keno = el => {
+  kp = [];
+  el.innerHTML = `
+    <p style="text-align:center">Pick 5 numbers. 3 hits x1.5, 4 hits x6, 5 hits x40.</p>
+    <div class="kg">${[...Array(20)].map((_, i) => `<button class="kn" id="k${i + 1}" onclick="kpick(${i + 1})">${i + 1}</button>`).join('')}</div>
+    <div class="row">
+      <button class="b" onclick="kdraw()">Draw 8</button>
+      <button class="chip" onclick="kquick()">🎲 Quick Pick</button>
+      <button class="chip" onclick="kclear()">Clear</button>
+    </div>
+    <p id="res" class="res"></p>`;
+};
+function ksync() {
+  for (let j = 1; j <= 20; j++) {
+    const e = $('#k' + j);
+    if (e) e.className = 'kn' + (kp.includes(j) ? ' sel' : '');
+  }
+}
+function kpick(n) {
+  const i = kp.indexOf(n);
+  if (i >= 0) kp.splice(i, 1);
+  else if (kp.length < 5) kp.push(n);
+  ksync();
+  snd(520, .03, 'triangle', .07);
+}
+function kquick() {
+  kp = shuf([...Array(20)].map((_, i) => i + 1)).slice(0, 5);
+  ksync();
+  snd(640, .06, 'triangle', .1);
+}
+function kclear() {
+  kp = [];
+  ksync();
+  T('res', '');
+}
+function kdraw() {
+  if (kp.length !== 5) return toast('Pick exactly 5 numbers');
+  const b = stake();
+  if (!b) return;
+  const d = [];
+  while (d.length < 8) {
+    const n = 1 + Math.random() * 20 | 0;
+    if (!d.includes(n)) d.push(n);
+  }
+  let h = 0;
+  for (let j = 1; j <= 20; j++) {
+    const e = $('#k' + j), pk = kp.includes(j), dr = d.includes(j);
+    if (pk && dr) h++;
+    if (e) e.className = 'kn' + (pk && dr ? ' hit' : dr ? ' dr' : pk ? ' sel' : '');
+  }
+  done('Keno', b, { 3: 1.5, 4: 6, 5: 40 }[h] || 0, h + ' hits.');
+}
+
+/* Video Poker (Jacks or Better + live hand hint) */
+let pk = null;
+const PTB = [['Royal Flush', 250], ['Straight Flush', 50], ['Four of a Kind', 25], ['Full House', 9], ['Flush', 6], ['Straight', 4], ['Three of a Kind', 3], ['Two Pair', 2], ['Jacks or Better', 1]];
+const deck = () => {
+  const d = [];
+  for (let r = 1; r <= 13; r++) for (const s of '♠♥♦♣') d.push({ r, s });
+  return shuf(d);
+};
+function pe(h) {
+  const r = h.map(c => c.r).sort((a, b) => a - b);
+  const f = h.every(c => c.s === h[0].s);
+  const n = {};
+  r.forEach(x => { n[x] = (n[x] || 0) + 1; });
+  const v = Object.values(n).sort((a, b) => b - a).join('');
+  const st = new Set(r).size === 5 && (r[4] - r[0] === 4 || r.join() === '1,10,11,12,13');
+  if (st && f) return r[0] === 1 && r[1] === 10 ? ['Royal Flush', 250] : ['Straight Flush', 50];
+  if (v === '41') return ['Four of a Kind', 25];
+  if (v === '32') return ['Full House', 9];
+  if (f) return ['Flush', 6];
+  if (st) return ['Straight', 4];
+  if (v === '311') return ['Three of a Kind', 3];
+  if (v === '221') return ['Two Pair', 2];
+  if (v === '2111') {
+    const p = +Object.keys(n).find(k => n[k] === 2);
+    if (p === 1 || p > 10) return ['Jacks or Better', 1];
+  }
+  return ['Nothing', 0];
+}
+function pkHint(h) {
+  const [made, mult] = pe(h);
+  if (mult > 0) return 'Current hand: ' + made + ' (x' + mult + ')';
+  const suits = {};
+  h.forEach(c => { suits[c.s] = (suits[c.s] || 0) + 1; });
+  if (Object.values(suits).includes(4)) return 'Hint: 4 cards to a Flush!';
+  const highs = h.filter(c => c.r === 1 || c.r > 10).length;
+  if (highs) return `Hint: ${highs} high card${highs > 1 ? 's' : ''} (J/Q/K/A)`;
+  return 'Tip: Hold pairs or 4-card flushes';
+}
+G.poker = el => {
+  pk = null;
+  onAbort(() => { pk = null; });
+  el.innerHTML = `
+    <div class="felt">
+      <div class="ft">VIDEO POKER · JACKS OR BETTER</div>
+      <div class="cards" id="pkc"></div>
+      <div class="ft" id="pkn"></div>
+      <div id="pkhint" style="margin-top:6px"></div>
+    </div>
+    <div class="row" id="pkb"></div>
+    <p id="res" class="res"></p>
+    <h3>📜 Paytable</h3><table id="ptb"></table>`;
+  pkUI();
+};
+function pkUI() {
+  const c = $('#pkc');
+  if (!c) return;
+  const nm = pk && pk.over ? pe(pk.h)[0] : '';
+  c.innerHTML = pk
+    ? pk.h.map((x, i) => `<div class="pkw" onclick="pkh(${i})"><span class="cd big ${'♥♦'.includes(x.s) ? 'rd' : ''} ${pk.hold[i] && !pk.over ? 'hold' : ''}">${({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[x.r] || x.r) + x.s}</span><small>${pk.hold[i] && !pk.over ? 'HELD' : '&nbsp;'}</small></div>`).join('')
+    : [0, 1, 2, 3, 4].map(() => '<div class="pkw"><span class="cd big bk">★</span><small>&nbsp;</small></div>').join('');
+  T('pkn', pk ? (pk.over ? nm : 'Tap cards to hold, then Draw') : 'Press Deal');
+  const hintBox = $('#pkhint');
+  if (hintBox) {
+    hintBox.innerHTML = pk && !pk.over ? `<span class="hint-pill">${escHTML(pkHint(pk.h))}</span>` : '';
+  }
+  $('#pkb').innerHTML = pk && !pk.over ? '<button class="b" onclick="pkDraw()">Draw</button>' : '<button class="b" onclick="pkD()">Deal</button>';
+  const t = $('#ptb');
+  if (t) t.innerHTML = PTB.map(([n, m]) => `<tr class="${n === nm ? 'hi' : ''}"><td>${n}</td><td>x${m}</td></tr>`).join('');
+}
+function pkD() {
+  if (busy) return;
+  const b = stake();
+  if (!b) return;
+  busy = 1;
+  $('#res').textContent = '';
+  const d = deck();
+  pk = { b, d, h: d.splice(0, 5), hold: [] };
+  pkUI();
+}
+function pkh(i) {
+  if (!pk || pk.over) return;
+  pk.hold[i] = !pk.hold[i];
+  snd(620, .03, 'triangle', .08);
+  pkUI();
+}
+function pkDraw() {
+  if (!pk || pk.over) return;
+  pk.h = pk.h.map((c, i) => pk.hold[i] ? c : pk.d.pop());
+  pk.over = 1;
+  busy = 0;
+  pkUI();
+  const [n, m] = pe(pk.h);
+  done('Poker', pk.b, m, n);
+}
+
+/* ---------- SHARED MINI-GAME ENGINES ---------- */
+function needleP(el, w, sp, rid = roundId) {
+  return new Promise(res => {
+    const z = 6 + Math.random() * (88 - w);
+    el.innerHTML = `<div class="bar"><div class="zone" style="left:${z}%;width:${w}%"></div><div class="nd" id="nd"></div></div><div class="row"><button class="b" id="stp">STOP</button></div>`;
+    let x = 0, d = sp, on = 1;
+    const n = $('#nd');
+    onAbort(() => { if (on) { on = 0; res(0); } });
+    function f() {
+      if (!on || rid !== roundId || !el.isConnected) return;
+      x += d;
+      if (x >= 100) { x = 100; d = -Math.abs(d); }
+      else if (x <= 0) { x = 0; d = Math.abs(d); }
+      n.style.left = x + '%';
+      trackRAF(f);
+    }
+    trackRAF(f);
+    $('#stp').onclick = () => {
+      if (!on) return;
+      on = 0;
+      res(x >= z && x <= z + w ? 1 - Math.abs(x - z - w / 2) / (w / 2) : 0);
+    };
+  });
+}
+function memX(el, len, rid = roundId) {
+  return new Promise(async res => {
+    let doneFlag = 0;
+    const finish = val => { if (!doneFlag) { doneFlag = 1; res(val); } };
+    onAbort(() => finish(false));
+    const q = [...Array(len)].map(() => Math.random() * 4 | 0);
+    el.innerHTML = '<div class="pads">' + [0, 1, 2, 3].map(i => `<button class="pad p${i}" data-i="${i}"></button>`).join('') + '</div><p id="mm" class="res">Watch...</p>';
+    const pd = [...el.querySelectorAll('.pad')];
+    for (const i of q) {
+      await zz(500);
+      if (rid !== roundId || !el.isConnected) return finish(false);
+      pd[i].classList.add('lit');
+      snd(300 + i * 120, .3, 'sine', .15);
+      await zz(350);
+      if (rid !== roundId || !el.isConnected) return finish(false);
+      pd[i].classList.remove('lit');
+    }
+    T('mm', 'Repeat it!');
+    let k = 0;
+    pd.forEach(p => {
+      p.onclick = () => {
+        if (doneFlag || rid !== roundId) return;
+        p.classList.add('lit');
+        trackTimeout(() => p.classList.remove('lit'), 160);
+        snd(300 + p.dataset.i * 120, .15, 'sine', .1);
+        if (+p.dataset.i !== q[k]) return finish(false);
+        if (++k === len) finish(true);
+      };
+    });
+  });
+}
+function react(el, lim, rid = roundId) {
+  return new Promise(res => {
+    let doneFlag = 0;
+    const finish = val => { if (!doneFlag) { doneFlag = 1; res(val); } };
+    onAbort(() => finish(null));
+    el.innerHTML = '<div class="tap" id="rt">Wait for green...</div>';
+    const t = $('#rt');
+    let s = 0, ok = 0;
+    const to = trackTimeout(() => {
+      if (doneFlag || rid !== roundId || !t.isConnected) return;
+      t.style.background = 'var(--ok)';
+      t.textContent = 'TAP!';
+      s = performance.now();
+      ok = 1;
+    }, 1000 + Math.random() * 3000);
+    t.onclick = () => {
+      if (doneFlag || rid !== roundId) return;
+      if (!ok) { clearTimeout(to); return finish(null); }
+      const ms = performance.now() - s;
+      finish(lim && ms > lim ? null : ms);
+    };
+  });
+}
+
+/* ---------- SKILL TAB & QUESTS ---------- */
+function renderQuestCard() {
+  const qc = $('#questBox');
+  if (!qc) return;
+  const p = P();
+  p.qp = p.qp || {};
+  p.qc = p.qc || {};
+  qc.innerHTML = `<h3>📜 Skill &amp; Arcade Quests</h3>` + QUEST_DEFS.map(q => {
+    const cur = Math.min(q.goal, p.qp[q.id] || 0);
+    const ready = cur >= q.goal && !p.qc[q.id];
+    const claimed = Boolean(p.qc[q.id]);
+    return `<div class="qcard ${ready ? 'done' : ''}">
+      <div class="qinfo">
+        <div class="qtitle">${q.ic} ${escHTML(q.title)} <span style="opacity:.7">(${cur}/${q.goal})</span></div>
+        <div class="qsub">${escHTML(q.desc)}</div>
+        <div class="qmini-bar"><i style="width:${Math.round(cur / q.goal * 100)}%"></i></div>
+      </div>
+      ${claimed
+        ? `<span class="chip" style="opacity:.6">✅ Done</span>`
+        : ready
+          ? `<button class="b" style="padding:7px 12px;font-size:12px" onclick="claimQuest('${q.id}')">Claim +${q.reward} 🪙</button>`
+          : `<span class="chip" style="font-size:11px">+${q.reward} 🪙</span>`}
+    </div>`;
+  }).join('');
+}
+
+function tSkill() {
+  $('#main').innerHTML = `
+    <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+      ${[['sc', '🎯', 'Skill Check'], ['rc', '⚡', 'Reaction'], ['cm', '🎨', 'Color Match'], ['nr', '🔢', 'Number Rush'], ['mp', '🧩', 'Memory Pads']].map(([k, i, n], j) => `<button class="tl" style="--h:${j * 70}" onclick="skMode('${k}')"><b>${i}</b>${n}</button>`).join('')}
+    </div>
+    <div class="card" id="sa">Pick a game above. Every win pays coins and advances Skill Quests.</div>
+    <div class="card" id="questBox"></div>`;
+  renderQuestCard();
+}
+function skMode(m) {
+  abortRound();
+  $('#sa').innerHTML = {
+    sc: '<h3>🎯 Skill Check</h3><p>3 lives. Stop the needle in the zone. Center hits are PERFECT.</p><div id="sk"></div><p id="sm" class="res"></p><div class="row"><button class="b" onclick="skill()">Start</button></div>',
+    rc: '<h3>⚡ Reaction</h3><p>Tap when it turns green.</p><div id="rk"></div><p id="rm" class="res"></p><div class="row"><button class="b" onclick="rtest()">Go</button></div>',
+    cm: '<h3>🎨 Color Match</h3><p>Tap the name of the INK color, not the word. 15 seconds.</p><div id="sa2"></div><div class="row"><button class="b" onclick="stroop()">Start</button></div>',
+    nr: '<h3>🔢 Number Rush</h3><p>Tap 1 to 9 in order, fast.</p><div id="sa2"></div><div class="row"><button class="b" onclick="nrush()">Start</button></div>',
+    mp: '<h3>🧩 Memory Pads</h3><p>Repeat the growing pattern. Each level pays more.</p><div id="sa2"></div><div class="row"><button class="b" onclick="simon()">Start</button></div>'
+  }[m];
+}
+async function skill() {
+  if (busy) return;
+  const el = $('#sk');
+  if (!el) return;
+  const rid = startRound();
+  let st = 0, lv = 3, tot = 0;
+  try {
+    while (rid === roundId && el.isConnected && lv > 0) {
+      T('sm', '❤️'.repeat(lv) + ' · streak ' + st + ' · earned ' + tot);
+      const c = await needleP(el, Math.max(9, 28 - st * 1.5), Math.min(5, 1.5 + st * .15), rid);
+      if (rid !== roundId || !el.isConnected) return;
+      if (c > 0) {
+        st++;
+        const perf = c > .8;
+        if (perf) {
+          questProgress('q_perfect', 1, 'add');
+          renderQuestCard();
+        }
+        const g = 8 + st * 3 + (perf ? 15 : 0);
+        tot += g;
+        earn('Skill Check', g);
+        snd(600 + st * 40, .1, 'triangle', .15);
+        T('sm', perf ? '🎯 PERFECT +' + g : 'Hit +' + g);
+      } else {
+        lv--;
+        st = 0;
+        snd(140, .3, 'sawtooth', .12);
+        T('sm', 'Miss!');
+      }
+      await zz(600);
+    }
+    if (rid === roundId && el.isConnected) {
+      T('sm', 'Game over: earned ' + tot + ' 🪙');
+    }
+  } finally {
+    if (rid === roundId) busy = 0;
+  }
+}
+async function rtest() {
+  if (busy) return;
+  const el = $('#rk');
+  if (!el) return;
+  const rid = startRound();
+  try {
+    const ms = await react(el, null, rid);
+    if (rid !== roundId || !el.isConnected) return;
+    if (ms == null) return T('rm', 'Too early!');
+    const c = Math.max(5, Math.round(80 - ms / 8));
+    if (ms < 260) {
+      questProgress('q_react', 1, 'max');
+      renderQuestCard();
+    }
+    earn('Reaction', c);
+    T('rm', Math.round(ms) + ' ms');
+  } finally {
+    if (rid === roundId) busy = 0;
+  }
+}
+function stroop() {
+  if (busy) return;
+  const el = $('#sa2');
+  if (!el) return;
+  const rid = startRound();
+  const C = [['RED', '#ff4d6d'], ['BLUE', '#2bb8ff'], ['GREEN', '#00ffa3'], ['YELLOW', '#ffd24a']];
+  let t = 15, sc = 0, k;
+  const q = () => {
+    if (rid !== roundId || !el.isConnected) return;
+    const w = C[Math.random() * 4 | 0];
+    k = C[Math.random() * 4 | 0];
+    el.innerHTML = `<p class="res" id="st">${t}s · ${sc}</p><div class="big" style="color:${k[1]};font-weight:900">${w[0]}</div><div class="qg">${C.map(x => `<button class="qb" data-n="${x[0]}">${x[0]}</button>`).join('')}</div>`;
+    el.querySelectorAll('.qb').forEach(b => {
+      b.onclick = () => {
+        if (rid !== roundId) return;
+        if (b.dataset.n === k[0]) { sc++; snd(600 + sc * 20, .06, 'triangle', .15); }
+        else { sc = Math.max(0, sc - 1); snd(140, .15, 'square', .1); }
+        q();
+      };
+    });
+  };
+  q();
+  const iv = trackInterval(() => {
+    if (rid !== roundId || !el.isConnected) { clearInterval(iv); return; }
+    t--;
+    T('st', t + 's · ' + sc);
+    if (t <= 0) {
+      clearInterval(iv);
+      busy = 0;
+      questProgress('q_stroop', sc, 'max');
+      renderQuestCard();
+      if (sc) earn('Color Match', sc * 3);
+      el.innerHTML = `<div class="big">🎨</div><p class="res">Score ${sc} = ${sc * 3} coins</p>`;
+    }
+  }, 1000);
+}
+function nrush() {
+  if (busy) return;
+  const el = $('#sa2');
+  if (!el) return;
+  const rid = startRound();
+  let n = 1;
+  const t0 = performance.now();
+  el.innerHTML = `<p class="res" id="nt">Tap 1 to 9 in order</p><div class="kg" style="grid-template-columns:repeat(3,1fr)">${shuf([1, 2, 3, 4, 5, 6, 7, 8, 9]).map(v => `<button class="kn" style="padding:22px 0;font-size:20px" data-v="${v}">${v}</button>`).join('')}</div>`;
+  el.querySelectorAll('.kn').forEach(b => {
+    b.onclick = () => {
+      if (rid !== roundId) return;
+      if (+b.dataset.v !== n) { snd(140, .15, 'square', .1); return; }
+      snd(500 + n * 60, .08, 'triangle', .15);
+      b.classList.add('hit');
+      b.disabled = true;
+      if (n++ === 9) {
+        busy = 0;
+        const s = (performance.now() - t0) / 1000;
+        const c = Math.max(10, Math.round(100 - s * 7));
+        if (s < 6.5) {
+          questProgress('q_nrush', 1, 'max');
+          renderQuestCard();
+        }
+        earn('Number Rush', c);
+        T('nt', s.toFixed(1) + 's = ' + c + ' coins');
+        fx.tada();
+      }
+    };
+  });
+}
+async function simon() {
+  if (busy) return;
+  const el = $('#sa2');
+  if (!el) return;
+  const rid = startRound();
+  const seq = [];
+  let lv = 0;
+  el.innerHTML = '<div class="pads">' + [0, 1, 2, 3].map(i => `<button class="pad p${i}"></button>`).join('') + '</div><p id="mm" class="res"></p>';
+  const pd = [...el.querySelectorAll('.pad')];
+  const pl = async i => {
+    if (rid !== roundId || !pd[i]) return;
+    pd[i].classList.add('lit');
+    snd(300 + i * 120, .3);
+    await zz(350);
+    if (pd[i]) pd[i].classList.remove('lit');
+    await zz(150);
+  };
+  try {
+    while (rid === roundId && el.isConnected) {
+      seq.push(Math.random() * 4 | 0);
+      T('mm', 'Watch... level ' + (lv + 1));
+      await zz(500);
+      for (const i of seq) {
+        if (rid !== roundId) return;
+        await pl(i);
+      }
+      if (rid !== roundId) return;
+      T('mm', 'Your turn');
+      const ok = await new Promise(res => {
+        let doneFlag = 0, k = 0;
+        const finish = val => { if (!doneFlag) { doneFlag = 1; res(val); } };
+        onAbort(() => finish(0));
+        pd.forEach((p, i) => {
+          p.onclick = () => {
+            if (doneFlag || rid !== roundId) return;
+            pl(i);
+            if (i !== seq[k]) return finish(0);
+            if (++k === seq.length) finish(1);
+          };
+        });
+      });
+      if (rid !== roundId || !el.isConnected) return;
+      if (!ok) {
+        T('mm', 'Game over at level ' + lv);
+        snd(140, .5, 'sawtooth', .15);
+        break;
+      }
+      lv++;
+      questProgress('q_simon', lv, 'max');
+      renderQuestCard();
+      earn('Memory Pads', 10 + lv * 2);
+      await zz(400);
+    }
+  } finally {
+    if (rid === roundId) busy = 0;
+  }
+}
+
+/* ---------- AIM TAB ---------- */
+const WP = { Pistol: [8, 900, 18], SMG: [20, 700, 16], Shotgun: [4, 1300, 48] };
+
+function popText(parent, x, y, txt, color = 'var(--ac)') {
+  const el = document.createElement('div');
+  el.className = 'float-pop';
+  el.textContent = txt;
+  el.style.cssText = `left:${x}px;top:${y}px;color:${color}`;
+  parent.appendChild(el);
+  trackTimeout(() => el.remove(), 550);
+}
+
+function tAim() {
+  $('#main').innerHTML = `
+    <div class="card">
+      <h3>🎮 Dot trainer</h3>
+      <p>Hit the dots. A miss resets your combo. 15 seconds.</p>
+      <p id="aimt" class="res">Ready</p>
+      <div class="row"><button class="b" onclick="aim()">Start</button></div>
+      <div id="arena"></div>
+    </div>
+    <div class="card">
+      <h3>🔫 Shooter range</h3>
+      <p>Shoot the bad guys before their red ring triggers, spare the civilians.</p>
+      <div class="row">
+        <select id="wps">${Object.keys(WP).map(k => `<option>${k}</option>`).join('')}</select>
+        <button class="b" onclick="shoot()">Start</button>
+        <button class="chip" onclick="window.reloadG && reloadG()">Reload</button>
+      </div>
+      <p id="hud3" class="res"></p>
+      <div id="arena3"></div>
+    </div>`;
+}
+function aim() {
+  if (busy) return;
+  const ar = $('#arena');
+  if (!ar) return;
+  const rid = startRound();
+  let sc = 0, t = 15, cb = 0, mx = 0;
+  ar.innerHTML = '';
+  ar.onpointerdown = e => {
+    if (rid !== roundId) return;
+    if (e.target === ar) { cb = 0; snd(120, .1, 'square', .1); }
+  };
+  const sp = () => {
+    if (rid !== roundId || !ar.isConnected) return;
+    ar.querySelectorAll('.tg').forEach(x => x.remove());
+    const z = Math.max(24, 50 - sc * 1.2), b = document.createElement('button');
+    const pad = 8;
+    const maxX = Math.max(pad, ar.clientWidth - z - pad);
+    const maxY = Math.max(pad, ar.clientHeight - z - pad);
+    const bx = pad + Math.random() * (maxX - pad);
+    const by = pad + Math.random() * (maxY - pad);
+    b.className = 'tg';
+    b.style.cssText = `width:${z}px;height:${z}px;left:${bx}px;top:${by}px;animation:dl .15s`;
+    b.onpointerdown = e => {
+      e.stopPropagation();
+      if (rid !== roundId) return;
+      sc++; cb++; mx = Math.max(mx, cb);
+      snd(500 + Math.min(cb, 15) * 60, .07, 'triangle', .18);
+      const p = document.createElement('div');
+      p.style.cssText = `position:absolute;left:${bx}px;top:${by}px;width:${z}px;height:${z}px;border:3px solid var(--ac);border-radius:50%;animation:ring .3s forwards;pointer-events:none`;
+      ar.appendChild(p);
+      trackTimeout(() => p.remove(), 300);
+      popText(ar, bx, Math.max(4, by - 14), cb > 1 ? cb + 'x' : '+1');
+      sp();
+    };
+    ar.appendChild(b);
+  };
+  sp();
+  T('aimt', t + 's');
+  const iv = trackInterval(() => {
+    if (rid !== roundId || !ar.isConnected) { clearInterval(iv); return; }
+    t--;
+    T('aimt', t + 's · hits ' + sc + ' · combo ' + cb);
+    if (t <= 0) {
+      clearInterval(iv);
+      busy = 0;
+      questProgress('q_aim', mx, 'max');
+      const c = sc * 3 + mx * 2;
+      c ? earn('Aim', c) : toast('No hits');
+      T('aimt', 'Done: ' + sc + ' hits, best combo ' + mx + ' = ' + c + ' 🪙');
+      ar.innerHTML = `<div style="text-align:center;padding-top:85px"><div class="big">🎯</div><button class="b" onclick="aim()">Play Again</button></div>`;
+    }
+  }, 1000);
+}
+function shoot() {
+  if (busy) return;
+  const ar = $('#arena3');
+  if (!ar) return;
+  const rid = startRound();
+  const w = WP[$('#wps').value];
+  let hp = 100, am = w[0], sc = 0, t = 30, rl = 0, tk = 0, en = [];
+  ar.innerHTML = '';
+  const hud = () => T('hud3', `❤️ ${hp} · 🔫 ${rl ? 'RELOADING' : am + '/' + w[0]} · ⏱ ${t}s · 💀 ${sc}`);
+  const rm = o => { o.e.remove(); en = en.filter(x => x !== o); };
+  const rel = () => {
+    if (rl || am === w[0] || rid !== roundId) return;
+    rl = 1;
+    snd(300, .08, 'square', .15);
+    trackTimeout(() => snd(500, .08, 'square', .15), w[1] * .6);
+    trackTimeout(() => { if (rid === roundId) { rl = 0; am = w[0]; hud(); } }, w[1]);
+    hud();
+  };
+  window.reloadG = rel;
+
+  const iv = trackInterval(() => {
+    if (rid !== roundId || !ar.isConnected) { clearInterval(iv); return; }
+    tk++;
+    const now = performance.now();
+    if (tk % 10 === 0) t--;
+    if (en.length < 4 && Math.random() < .4) {
+      const civ = Math.random() < .25, e = document.createElement('div');
+      e.className = 'enemy-wrap';
+      e.textContent = civ ? '🧑‍🌾' : ['🥷', '🧟', '👹', '🤖'][Math.random() * 4 | 0];
+      e.style.left = (8 + Math.random() * Math.max(10, ar.clientWidth - 64)) + 'px';
+      e.style.top = (28 + Math.random() * Math.max(10, ar.clientHeight - 105)) + 'px';
+      ar.appendChild(e);
+      en.push({ e, civ, t0: now, warned: false });
+    }
+    en.slice().forEach(o => {
+      const a = now - o.t0;
+      if (!o.civ && a > 1050 && !o.warned) {
+        o.warned = true;
+        const ring = document.createElement('div');
+        ring.className = 'enemy-warn';
+        o.e.appendChild(ring);
+      }
+      if (!o.civ && a > 1650) {
+        rm(o);
+        hp -= 12;
+        snd(120, .3, 'sawtooth', .15);
+        noise(.15, .2, 200);
+        ar.style.boxShadow = 'inset 0 0 40px #f00';
+        trackTimeout(() => { if (ar) ar.style.boxShadow = ''; }, 150);
+      } else if (a > 2600) {
+        rm(o);
+      }
+    });
+    hud();
+    if (t <= 0 || hp <= 0) {
+      clearInterval(iv);
+      busy = 0;
+      window.reloadG = null;
+      questProgress('q_shoot', sc, 'max');
+      const c = sc * 6;
+      c > 0 ? earn('Shooter', c) : rec('Shooter', 0, 0);
+      ar.innerHTML = `<div style="text-align:center;padding-top:55px"><div class="big">${hp > 0 ? '🎖️' : '💀'}</div><p class="res">${sc} kills = ${c} coins</p><button class="b" onclick="shoot()">Play Again</button></div>`;
+      if (hp <= 0) snd(100, .6, 'sawtooth', .2);
+    }
+  }, 100);
+
+  ar.onpointerdown = ev => {
+    if (rid !== roundId || rl || t <= 0 || hp <= 0) return;
+    if (am <= 0) { snd(200, .03, 'square', .1); return rel(); }
+    const r = ar.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+    am--;
+    noise(.12, .35, w[2] > 40 ? 300 : 900);
+    snd(w[2] > 40 ? 90 : 180, .12, 'square', .2);
+    const f = document.createElement('div');
+    f.style.cssText = `position:absolute;left:${x - 12}px;top:${y - 12}px;width:24px;height:24px;border-radius:50%;background:radial-gradient(#fff,#ffd24a,#0000);pointer-events:none`;
+    ar.appendChild(f);
+    trackTimeout(() => f.remove(), 80);
+    en.slice().forEach(o => {
+      const ex = o.e.offsetLeft, ey = o.e.offsetTop;
+      if (Math.hypot(ex + 24 - x, ey + 24 - y) < w[2] + 10) {
+        rm(o);
+        if (o.civ) {
+          hp -= 15;
+          sc = Math.max(0, sc - 1);
+          snd(150, .3, 'sawtooth', .15);
+          popText(ar, ex, ey, '-15 ❤️', 'var(--bad)');
+        } else {
+          sc++;
+          snd(1100, .05, 'square', .12);
+          snd(700, .1, 'square', .12, .05);
+          popText(ar, ex, ey, '+6 🪙');
+        }
+      }
+    });
+    hud();
+    if (am <= 0) rel();
+  };
+  hud();
+}
+
+/* ---------- QUIZ TAB (Expanded Bank, Blitz Mode & Explanations) ---------- */
+const FL = 'FR France,JP Japan,BR Brazil,CA Canada,IT Italy,DE Germany,ES Spain,MX Mexico,IN India,CN China,AU Australia,GB United Kingdom,US United States,KR South Korea,EG Egypt,ZA South Africa,AR Argentina,SE Sweden,NO Norway,TR Turkey,GR Greece,PT Portugal,NL Netherlands,CH Switzerland,KE Kenya,NG Nigeria,TH Thailand,VN Vietnam,PL Poland,IE Ireland,NZ New Zealand,CL Chile,DZ Algeria,MA Morocco,SA Saudi Arabia,AE United Arab Emirates,CO Colombia,PE Peru,UA Ukraine,FI Finland,DK Denmark,BE Belgium,AT Austria,ID Indonesia,MY Malaysia,PH Philippines,SG Singapore,PK Pakistan'.split(',').map(s => [s.slice(0, 2), s.slice(3)]);
+const fl = c => [...c].map(x => String.fromCodePoint(127397 + x.charCodeAt(0))).join('');
+const TV = [
+  ['Which planet is the Red Planet?', 'Mars', 'Venus', 'Jupiter', 'Mercury', 'Iron oxide (rust) on Mars gives it its reddish appearance.'],
+  ['What is the capital of Australia?', 'Canberra', 'Sydney', 'Melbourne', 'Perth', 'Canberra was chosen as a compromise between rivals Sydney and Melbourne.'],
+  ['How many continents are there?', '7', '5', '6', '8', 'Asia, Africa, North America, South America, Antarctica, Europe, and Australia.'],
+  ['Who painted the Mona Lisa?', 'Leonardo da Vinci', 'Michelangelo', 'Raphael', 'Van Gogh', 'Da Vinci painted it in Florence during the Italian Renaissance.'],
+  ['What is H2O?', 'Water', 'Salt', 'Hydrogen', 'Oxygen', 'Each water molecule has two hydrogen atoms bonded to one oxygen atom.'],
+  ['What is the largest ocean?', 'Pacific', 'Atlantic', 'Indian', 'Arctic', 'The Pacific covers more than 30% of Earth’s surface.'],
+  ['How many players per team are on a soccer pitch?', '11', '9', '10', '12', '10 outfield players plus 1 goalkeeper per side.'],
+  ['Which gas do plants absorb?', 'Carbon dioxide', 'Oxygen', 'Nitrogen', 'Helium', 'Plants use CO₂ and sunlight during photosynthesis.'],
+  ['What is the fastest land animal?', 'Cheetah', 'Lion', 'Horse', 'Leopard', 'Cheetahs can sprint up to 110–120 km/h (70–75 mph).'],
+  ['Who wrote Romeo and Juliet?', 'Shakespeare', 'Dickens', 'Austen', 'Homer', 'William Shakespeare wrote the tragedy in the 1590s.'],
+  ['What is the smallest prime number?', '2', '0', '1', '3', '2 is the smallest and only even prime number.'],
+  ['What is the hardest natural substance?', 'Diamond', 'Gold', 'Iron', 'Quartz', 'Diamond scores 10 on the Mohs hardness scale.'],
+  ['What is the capital of Japan?', 'Tokyo', 'Kyoto', 'Osaka', 'Seoul', 'Tokyo became Japan’s capital in 1868.'],
+  ['How many sides does a hexagon have?', '6', '5', '7', '8', 'Hexa- is Greek for six.'],
+  ['Which element has the symbol Au?', 'Gold', 'Silver', 'Argon', 'Copper', 'Au comes from the Latin word for gold, aurum.'],
+  ['What is the longest river in Africa?', 'Nile', 'Congo', 'Niger', 'Zambezi', 'The Nile flows roughly 6,650 km north to the Mediterranean.'],
+  ['Which instrument has 88 keys?', 'Piano', 'Guitar', 'Violin', 'Flute', 'Standard modern pianos have 52 white keys and 36 black keys.'],
+  ['At what Celsius temperature does water boil?', '100', '90', '120', '80', 'At standard sea-level atmospheric pressure, water boils at 100°C.'],
+  ['In which year did World War II end?', '1945', '1939', '1950', '1918', 'WWII ended in 1945 following surrenders in May and September.'],
+  ['What is the largest mammal?', 'Blue whale', 'Elephant', 'Giraffe', 'Hippo', 'Blue whales can reach nearly 30 meters (98 feet) long.'],
+  ['Which planet is famous for its rings?', 'Saturn', 'Mars', 'Earth', 'Venus', 'Saturn’s bright rings are made mostly of ice and rock particles.'],
+  ['Which insect produces silk?', 'Silkworm', 'Bee', 'Ant', 'Fly', 'Silkworms spin cocoons made of raw silk thread.'],
+  ['How many days are in a leap year?', '366', '365', '364', '367', 'February gets a 29th day every 4 years (with century rules).'],
+  ['What is the speed of light approximately?', '300,000 km/s', '30,000 km/s', '3,000 km/s', '3,000,000 km/s', 'Light travels at ~299,792 km per second in a vacuum.'],
+  ['Which country is home to the Sahara Desert’s largest area?', 'Algeria', 'Egypt', 'Libya', 'Morocco', 'Over 80% of Algeria’s land area lies within the Sahara.'],
+  ['What is the chemical symbol for Iron?', 'Fe', 'Ir', 'In', 'I', 'Fe comes from ferrum, the Latin word for iron.'],
+  ['How many bones are in an adult human body?', '206', '186', '226', '256', 'Babies are born with ~270 bones that fuse into 206 by adulthood.'],
+  ['Which planet is closest to the Sun?', 'Mercury', 'Venus', 'Mars', 'Earth', 'Mercury orbits the Sun in just 88 Earth days.'],
+  ['What is the currency of Japan?', 'Yen', 'Won', 'Yuan', 'Baht', 'The Japanese Yen (¥) is the third most traded currency globally.'],
+  ['Which organ pumps blood through the body?', 'Heart', 'Liver', 'Lungs', 'Kidney', 'The human heart beats roughly 100,000 times a day.']
+];
+const mkF = c => { const o = shuf([c, ...shuf(FL.filter(x => x !== c)).slice(0, 3)]); return { q: 'Which country is this?', big: fl(c[0]), o: o.map(x => x[1]), a: o.indexOf(c), fact: `Flag code: ${c[0]} (${c[1]})` }; };
+const mkT = t => { const o = shuf(t.slice(1, 5)); return { q: t[0], o, a: o.indexOf(t[1]), fact: t[5] || '' }; };
+
+function runQuiz(el, qs, tag, cb, rid = roundId, timePerQ = 12) {
+  let i = 0, sc = 0, st = 0, gain = 0;
+  const next = () => {
+    if (rid !== roundId || !el.isConnected) return;
+    if (i >= qs.length) {
+      busy = 0;
+      el.innerHTML = `<div style="text-align:center"><div class="big">${sc >= qs.length * .7 ? '🏆' : '📚'}</div><h3>${sc}/${qs.length} correct</h3><p class="res">${gain ? 'Earned ' + gain + ' 🪙' : ''}</p>${tag ? `<div class="row"><button class="b" onclick="startQ('${tag === 'Flag Quiz' ? 'f' : tag === 'Speed Blitz' ? 'b' : 't'}')">Play Again</button></div>` : ''}</div>`;
+      if (cb) cb(sc);
+      return;
+    }
+    const q = qs[i];
+    let tl = timePerQ, dn = 0, iv;
+    el.innerHTML = `<div class="pbar"><i id="qt" style="width:100%;transition:width 1s linear"></i></div><p class="res">Question ${i + 1}/${qs.length} · streak ${st} 🔥</p>${q.big ? `<div class="big" style="font-size:90px">${q.big}</div>` : ''}<h3 style="text-align:center;font-size:18px">${q.q}</h3><div class="qg">${q.o.map(o => `<button class="qb">${o}</button>`).join('')}</div><div id="qexp"></div>`;
+    const bs = [...el.querySelectorAll('.qb')];
+    const fin = j => {
+      if (dn || rid !== roundId) return;
+      dn = 1;
+      clearInterval(iv);
+      bs[q.a].classList.add('ok');
+      if (j !== q.a && bs[j]) bs[j].classList.add('no');
+      if (j === q.a) {
+        sc++; st++;
+        if (tag) {
+          const c = 15 + st * 5;
+          gain += c;
+          earn(tag, c);
+          questProgress('q_quiz', 1, 'add');
+        }
+        jingle(2);
+      } else {
+        st = 0;
+        if (tag) rec(tag, 0, 0);
+        snd(140, .3, 'sawtooth', .1);
+        const exp = $('#qexp');
+        if (exp && q.fact) exp.innerHTML = `<div class="qfact">💡 ${escHTML(q.fact)}</div>`;
+      }
+      i++;
+      trackTimeout(next, j === q.a ? 950 : 1450);
+    };
+    bs.forEach((b, j) => { b.onclick = () => fin(j); });
+    iv = trackInterval(() => {
+      if (rid !== roundId || !el.isConnected) { clearInterval(iv); return; }
+      tl--;
+      const t = $('#qt');
+      if (t) t.style.width = tl / timePerQ * 100 + '%';
+      if (tl <= 0) fin(-1);
+    }, 1000);
+  };
+  next();
+}
+function tQuiz() {
+  $('#main').innerHTML = `
+    <div class="card"><h3>🧠 Quiz</h3><p>Right answers pay 15 coins + 5 per streak. Mix flags &amp; trivia or try fast Speed Blitz!</p>
+    <div class="row">
+      <button class="b" onclick="startQ('f')">🏳️ Flag Quiz</button>
+      <button class="b" onclick="startQ('t')">🧠 Trivia</button>
+      <button class="chip" onclick="startQ('b')">⚡ Speed Blitz (6s)</button>
+    </div></div>
+    <div class="card" id="qv" style="display:none"></div>`;
+}
+function startQ(m) {
+  const rid = startRound();
+  const v = $('#qv');
+  v.style.display = 'block';
+  if (m === 'f') {
+    runQuiz(v, shuf(FL).slice(0, 10).map(mkF), 'Flag Quiz', null, rid, 12);
+  } else if (m === 'b') {
+    const mix = shuf([...shuf(TV).slice(0, 6).map(mkT), ...shuf(FL).slice(0, 6).map(mkF)]);
+    runQuiz(v, mix, 'Speed Blitz', null, rid, 6);
+  } else {
+    runQuiz(v, shuf(TV).slice(0, 10).map(mkT), 'Trivia', null, rid, 12);
+  }
+}
+
+/* ---------- HEISTS TAB (Interactive Blueprints, 3 Approaches & 5 Tactile Mini-Games) ---------- */
+let hsel = 0, hgear = 'none', happroach = 'stealth';
+
+const HAPPROACH = {
+  stealth: ['🕶️', 'Ghost', 'Slower trace · Precision locks & lasers'],
+  tech: ['💻', 'Netrunner', 'Bypasses alarms · Harder circuits & higher payout'],
+  loud: ['💥', 'Blitz', 'Fast & chaotic · Huge loot capacity, rapid police trace']
+};
+
+const HGEAR = {
+  none: ['🎒', 'Basic Kit', 0, 'Standard crew loadout'],
+  stethoscope: ['🩺', 'Vault Stethoscope', 75, 'Safe dial highlights sweet spot & shows codes'],
+  emp: ['🔋', 'EMP Emitter', 110, 'Disables 1 laser beam & slows trace +20%'],
+  armorcar: ['🏎️', 'Nitro Getaway', 140, 'Extra getaway armor & +35% loot bag bonus']
+};
+
+const TG = [
+  {
+    ic: '🏪', name: 'Midnight Bodega', stars: 1, base: 140, cap: 8,
+    desc: 'Quick corner-store register & backroom safe.',
+    steps: [
+      ['🔌', 'Bypass Keypad', 'circuit'],
+      ['🔐', 'Crack Floor Safe', 'dial'],
+      ['💵', 'Pack Register', 'bag'],
+      ['🚗', 'Alley Escape', 'drive']
+    ]
+  },
+  {
+    ic: '💍', name: 'VVS Diamond Gallery', stars: 2, base: 280, cap: 10,
+    desc: 'Laser-wired display cases & biometric vault.',
+    steps: [
+      ['🔌', 'Spoof Cameras', 'circuit'],
+      ['🚨', 'Laser Hallway', 'laser'],
+      ['🔐', 'Rotary Vault', 'dial'],
+      ['💎', 'Sweep Cases', 'bag'],
+      ['🏎️', 'Highway Chase', 'drive']
+    ]
+  },
+  {
+    ic: '🏛️', name: 'Pacific Reserve Bank', stars: 3, base: 520, cap: 12,
+    desc: 'Multi-tumbler titanium vault & SWAT response.',
+    steps: [
+      ['🔌', 'Grid Override', 'circuit'],
+      ['🚨', 'Laser Corridor', 'laser'],
+      ['🔐', 'Titanium Tumbler', 'dial'],
+      ['🥇', 'Gold Bullion', 'bag'],
+      ['🚁', 'Interceptor Escape', 'drive']
+    ]
+  },
+  {
+    ic: '🛥️', name: 'Sovereign Mega-Yacht', stars: 4, base: 850, cap: 14,
+    desc: 'Offshore high-roller casino vault & speedboat getaway.',
+    steps: [
+      ['🔌', 'Bridge Firewall', 'circuit'],
+      ['🚨', 'Deck Laser Grid', 'laser'],
+      ['🔐', 'Captain Safe', 'dial'],
+      ['👑', 'Crown Relics', 'bag'],
+      ['🚤', 'Coast Guard Dodge', 'drive']
+    ]
+  }
+];
+
+function tHeist() {
+  const tgt = TG[hsel] || TG[0];
+  const estLoot = Math.round(tgt.base * (happroach === 'loud' ? 1.35 : happroach === 'tech' ? 1.2 : 1.0) * (hgear === 'armorcar' ? 1.35 : 1));
+  $('#main').innerHTML = `
+    <div class="card">
+      <h3>🕵️ Tactical Heist Planner</h3>
+      <div class="h-map">
+        <div class="h-grid-bg"></div>
+        <div class="h-targets">
+          ${TG.map((t, i) => `
+            <button class="h-tcard ${hsel === i ? 'on' : ''}" onclick="hsel=${i};tHeist()">
+              <div class="ht-top"><span>${t.ic}</span><span style="font-size:11px">${'⭐'.repeat(t.stars)}</span></div>
+              <span class="ht-name">${escHTML(t.name)}</span>
+              <span class="ht-meta">Est. ~${t.base} 💵 · ${t.steps.length} phases</span>
+            </button>`).join('')}
+        </div>
+        <p style="font-size:12px;opacity:.85;margin:6px 0 4px;position:relative;z-index:1">${escHTML(tgt.desc)}</p>
+        <div class="h-blueprint">
+          ${tgt.steps.map((s, idx) => `<div class="h-node"><span>${s[0]}</span><div>${idx + 1}. ${escHTML(s[1])}</div></div>`).join('')}
+        </div>
+      </div>
+
+      <h3>🎭 Approach</h3>
+      <div class="h-approach-row">
+        ${Object.entries(HAPPROACH).map(([k, a]) => `
+          <button class="h-app ${happroach === k ? 'on' : ''}" onclick="happroach='${k}';tHeist()">
+            <b>${a[0]} ${a[1]}</b>
+            <span style="opacity:.8">${a[2]}</span>
+          </button>`).join('')}
+      </div>
+
+      <h3>🛠️ Specialist Gear</h3>
+      <div class="row">
+        ${Object.entries(HGEAR).map(([k, g]) => `
+          <button class="chip ${hgear === k ? 'on' : ''}" onclick="hgear='${k}';tHeist()">
+            ${g[0]} ${g[1]} ${g[2] ? `(${g[2]} 🪙)` : ''}
+          </button>`).join('')}
+      </div>
+      <p style="text-align:center;font-size:12px;opacity:.8;margin:2px 0 8px">${HGEAR[hgear][3]} · Target Pot: <b>~${estLoot} 💵</b></p>
+
+      <h3>👥 Crew Roster</h3>
+      <div class="row">
+        ${Object.keys(S.p).map(n => `<label class="chip"><input type="checkbox" class="cr" value="${escHTML(n)}" ${n === S.c ? 'checked' : ''}> ${escHTML(n)}</label>`).join('')}
+      </div>
+      <div class="row"><button class="b" onclick="heist()">🚀 EXECUTE HEIST</button></div>
+    </div>
+    <div class="card" id="hv" style="text-align:center;opacity:.85">Configure your target, approach, and specialist gear above to launch the operation.</div>`;
+}
+
+/* Mini-Game 1: Circuit Node Pattern Hacker */
+function heistCircuit(el, df, rid) {
+  return new Promise(async res => {
+    let done = 0;
+    const finish = ok => { if (!done) { done = 1; res(ok); } };
+    onAbort(() => finish(false));
+
+    const len = Math.min(7, 3 + df + (happroach === 'tech' ? 1 : 0));
+    const seq = [];
+    while (seq.length < len) {
+      const n = Math.random() * 9 | 0;
+      if (!seq.length || seq[seq.length - 1] !== n) seq.push(n);
+    }
+
+    el.innerHTML = `
+      <p class="res" id="hcMsg">Memorize the ${len}-node firewall circuit...</p>
+      <div class="h-circuit">
+        ${[...Array(9)].map((_, i) => `<button class="h-node-btn" data-i="${i}">0${i + 1}</button>`).join('')}
+      </div>`;
+    const btns = [...el.querySelectorAll('.h-node-btn')];
+
+    for (const idx of seq) {
+      await zz(340);
+      if (rid !== roundId || !el.isConnected) return finish(false);
+      btns[idx].classList.add('lit');
+      snd(360 + idx * 55, .22, 'triangle', .14);
+      await zz(280);
+      if (rid !== roundId || !el.isConnected) return finish(false);
+      btns[idx].classList.remove('lit');
+    }
+
+    T('hcMsg', 'Tap the nodes in exact sequence!');
+    let step = 0;
+    btns.forEach((b, idx) => {
+      b.onclick = () => {
+        if (done || rid !== roundId) return;
+        if (idx === seq[step]) {
+          b.classList.add('ok');
+          trackTimeout(() => b.classList.remove('ok'), 220);
+          snd(520 + step * 70, .1, 'triangle', .15);
+          step++;
+          T('hcMsg', `Node ${step}/${len} unlocked`);
+          if (step === len) finish(true);
+        } else {
+          b.classList.add('bad');
+          snd(140, .3, 'sawtooth', .16);
+          finish(false);
+        }
+      };
+    });
+  });
+}
+
+/* Mini-Game 2: Interactive Safe Dial Tumbler */
+function heistDial(el, df, rid) {
+  return new Promise(res => {
+    let done = 0;
+    const finish = ok => { if (!done) { done = 1; res(ok); } };
+    onAbort(() => finish(false));
+
+    const pinsNeeded = Math.min(4, 2 + Math.floor(df / 2));
+    const codes = [...Array(pinsNeeded)].map(() => 5 + (Math.random() * 90 | 0));
+    let curPin = 0, val = 0, dir = 1, timeLeft = 14 + pinsNeeded * 3;
+    const tol = hgear === 'stethoscope' ? 8 : (happroach === 'stealth' ? 6 : 4);
+
+    el.innerHTML = `
+      <p class="res" id="hdHud">Crack ${pinsNeeded} tumblers · ${timeLeft}s</p>
+      <div class="h-pins" id="hdPins">
+        ${codes.map((c, i) => `<span class="h-pin" id="hpin${i}">PIN ${i + 1}: ${hgear === 'stethoscope' ? String(c).padStart(2, '0') : '??'}</span>`).join('')}
+      </div>
+      <div class="h-dial-wrap">
+        <div class="h-dial" id="hdWheel">
+          <div class="h-dial-ticks"></div>
+          <div class="h-dial-num" id="hdNum">00</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="chip" id="hdRev">🔄 Reverse</button>
+        <button class="b" id="hdCrack">🔓 Lock Pin</button>
+      </div>
+      <p style="text-align:center;font-size:11px;opacity:.75" id="hdHint">Watch the dial glow green &amp; click near the target!</p>`;
+
+    const wheel = $('#hdWheel'), numEl = $('#hdNum');
+    let lastTick = -1;
+
+    const anim = () => {
+      if (done || rid !== roundId || !el.isConnected) return;
+      const target = codes[curPin];
+      const dist = Math.min(Math.abs(val - target), 100 - Math.abs(val - target));
+      const speed = dist <= tol ? 0.28 : (0.55 + df * 0.12);
+      val = (val + dir * speed + 100) % 100;
+      const whole = Math.floor(val);
+      if (whole !== lastTick) {
+        lastTick = whole;
+        if (dist <= tol) {
+          snd(980, .03, 'square', .14);
+          wheel.style.borderColor = 'var(--ok)';
+        } else if (dist <= tol + 8) {
+          snd(620, .02, 'triangle', .07);
+          wheel.style.borderColor = '#ffd24a';
+        } else {
+          snd(320, .015, 'triangle', .03);
+          wheel.style.borderColor = '#555';
+        }
+      }
+      numEl.textContent = String(whole).padStart(2, '0');
+      wheel.style.transform = `rotate(${val * 3.6}deg)`;
+      numEl.style.transform = `rotate(${-val * 3.6}deg)`;
+      trackRAF(anim);
+    };
+    trackRAF(anim);
+
+    $('#hdRev').onclick = () => {
+      if (done || rid !== roundId) return;
+      dir *= -1;
+      snd(440, .05, 'triangle', .1);
+    };
+
+    $('#hdCrack').onclick = () => {
+      if (done || rid !== roundId) return;
+      const target = codes[curPin];
+      const whole = Math.floor(val);
+      const dist = Math.min(Math.abs(whole - target), 100 - Math.abs(whole - target));
+      if (dist <= tol) {
+        const pinEl = $('#hpin' + curPin);
+        if (pinEl) {
+          pinEl.classList.add('on');
+          pinEl.textContent = `PIN ${curPin + 1}: ${String(target).padStart(2, '0')} ✓`;
+        }
+        snd(880, .14, 'triangle', .18);
+        curPin++;
+        dir *= -1;
+        if (curPin >= pinsNeeded) {
+          clearInterval(iv);
+          finish(true);
+        } else {
+          T('hdHint', `Pin ${curPin} set! Finding Pin ${curPin + 1}...`);
+        }
+      } else {
+        snd(130, .25, 'sawtooth', .16);
+        timeLeft = Math.max(1, timeLeft - 2);
+        T('hdHint', `❌ Slip! Target was ${dist < 15 ? 'very close' : 'farther'} (-2s)`);
+      }
+    };
+
+    const iv = trackInterval(() => {
+      if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(false); }
+      timeLeft--;
+      T('hdHud', `Crack ${pinsNeeded} tumblers · ${timeLeft}s`);
+      if (timeLeft <= 0) {
+        clearInterval(iv);
+        finish(false);
+      }
+    }, 1000);
+  });
+}
+
+/* Mini-Game 3: Laser Corridor Sneak */
+function heistLaser(el, df, rid) {
+  return new Promise(res => {
+    let done = 0;
+    const finish = ok => { if (!done) { done = 1; res(ok); } };
+    onAbort(() => finish(false));
+
+    const beamCount = Math.max(2, (2 + df) - (hgear === 'emp' ? 1 : 0));
+    let pos = 0;
+    let timeLeft = 12;
+    const beams = [...Array(beamCount)].map((_, i) => ({
+      y: 22 + i * (58 / beamCount),
+      period: 1350 + (i % 3) * 350 - df * 70,
+      offset: i * 450,
+      active: true
+    }));
+
+    el.innerHTML = `
+      <p class="res" id="hlHud">Reach the green vault door! · ${timeLeft}s</p>
+      <div class="h-laser-box" id="hlBox">
+        <div class="h-goal-line">VAULT DOOR</div>
+        ${beams.map((_, i) => `<div class="h-laser" id="hlb${i}" style="top:${beams[i].y}%"></div>`).join('')}
+        <div class="h-runner" id="hlRun" style="bottom:8px">🥷</div>
+      </div>
+      <div class="row">
+        <button class="b" id="hlStep">⬆️ Dash Forward</button>
+        <button class="chip" id="hlBack">⬇️ Step Back</button>
+      </div>`;
+
+    const runner = $('#hlRun');
+    const stepSize = happroach === 'stealth' ? 22 : 26;
+
+    const tick = now => {
+      if (done || rid !== roundId || !el.isConnected) return;
+      beams.forEach((b, i) => {
+        const phase = ((now + b.offset) % b.period) / b.period;
+        b.active = phase < 0.54;
+        const dom = $('#hlb' + i);
+        if (dom) dom.classList.toggle('off', !b.active);
+        const runnerTopPct = 92 - pos * 0.82;
+        if (b.active && Math.abs(runnerTopPct - b.y) < 5.2) {
+          snd(120, .35, 'sawtooth', .2);
+          clearInterval(iv);
+          finish(false);
+        }
+      });
+      if (!done) trackRAF(tick);
+    };
+    trackRAF(tick);
+
+    const move = delta => {
+      if (done || rid !== roundId) return;
+      pos = Math.max(0, Math.min(100, pos + delta));
+      runner.style.bottom = (8 + pos * 1.65) + 'px';
+      snd(500 + pos * 4, .05, 'triangle', .1);
+      if (pos >= 100) {
+        clearInterval(iv);
+        finish(true);
+      }
+    };
+
+    $('#hlStep').onclick = () => move(stepSize);
+    $('#hlBack').onclick = () => move(-15);
+
+    const iv = trackInterval(() => {
+      if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(false); }
+      timeLeft--;
+      T('hlHud', `Reach the green vault door! · ${timeLeft}s`);
+      if (timeLeft <= 0) {
+        clearInterval(iv);
+        finish(false);
+      }
+    }, 1000);
+  });
+}
+
+/* Mini-Game 4: Tactical Loot Bag Packer */
+function heistBag(el, tgt, rid) {
+  return new Promise(res => {
+    let done = 0;
+    const maxCap = tgt.cap + (happroach === 'loud' ? 3 : 0) + (hgear === 'armorcar' ? 2 : 0);
+    let used = 0, cash = 0, timeLeft = 9;
+    const finish = () => {
+      if (!done) {
+        done = 1;
+        res({ cash, ok: cash > 0 });
+      }
+    };
+    onAbort(finish);
+
+    const pool = [
+      { ic: '💵', name: 'Cash Stack', val: Math.round(tgt.base * .18), wt: 1, trap: false },
+      { ic: '🪙', name: 'Gold Coins', val: Math.round(tgt.base * .26), wt: 2, trap: false },
+      { ic: '💎', name: 'Cut Diamond', val: Math.round(tgt.base * .42), wt: 2, trap: false },
+      { ic: '👑', name: 'Royal Relic', val: Math.round(tgt.base * .65), wt: 4, trap: false },
+      { ic: '🥇', name: 'Heavy Bullion', val: Math.round(tgt.base * .55), wt: 5, trap: false },
+      { ic: '🧨', name: 'Dye Pack!', val: -Math.round(tgt.base * .25), wt: 1, trap: true }
+    ];
+    const items = [...Array(12)].map(() => {
+      const r = Math.random();
+      if (r < .16) return { ...pool[5] };
+      if (r < .42) return { ...pool[0] };
+      if (r < .66) return { ...pool[1] };
+      if (r < .84) return { ...pool[2] };
+      if (r < .93) return { ...pool[3] };
+      return { ...pool[4] };
+    });
+
+    el.innerHTML = `
+      <p class="res" id="hbHud">Bag: 0/${maxCap} kg · Loot: 0 💵 · ${timeLeft}s</p>
+      <div class="h-vault-grid">
+        ${items.map((it, i) => `
+          <button class="h-loot-item ${it.trap ? 'trap' : ''}" data-i="${i}">
+            <b>${it.ic}</b>
+            <div>${escHTML(it.name)}</div>
+            <span>${it.trap ? 'TRAP!' : `+${it.val} 💵 · ${it.wt}kg`}</span>
+          </button>`).join('')}
+      </div>
+      <div class="row"><button class="b" id="hbDone">🎒 Zip Bag &amp; Move</button></div>`;
+
+    el.querySelectorAll('.h-loot-item').forEach(btn => {
+      btn.onclick = () => {
+        if (done || rid !== roundId) return;
+        const idx = +btn.dataset.i;
+        const it = items[idx];
+        if (btn.classList.contains('taken')) return;
+        if (!it.trap && used + it.wt > maxCap) {
+          snd(150, .15, 'square', .12);
+          toast('Bag too full for ' + it.wt + 'kg!');
+          return;
+        }
+        btn.classList.add('taken');
+        if (it.trap) {
+          cash = Math.max(0, cash + it.val);
+          snd(120, .35, 'sawtooth', .18);
+          toast('💥 Dye pack exploded! Lost cash!');
+        } else {
+          used += it.wt;
+          cash += it.val;
+          snd(700 + used * 45, .08, 'triangle', .14);
+        }
+        T('hbHud', `Bag: ${used}/${maxCap} kg · Loot: ${cash} 💵 · ${timeLeft}s`);
+      };
+    });
+
+    $('#hbDone').onclick = () => {
+      clearInterval(iv);
+      finish();
+    };
+
+    const iv = trackInterval(() => {
+      if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(); }
+      timeLeft--;
+      T('hbHud', `Bag: ${used}/${maxCap} kg · Loot: ${cash} 💵 · ${timeLeft}s`);
+      if (timeLeft <= 0) {
+        clearInterval(iv);
+        finish();
+      }
+    }, 1000);
+  });
+}
+
+/* Mini-Game 5: 3-Lane Getaway Pursuit */
+function heistDrive(el, df, rid) {
+  return new Promise(res => {
+    let done = 0;
+    const finish = ok => { if (!done) { done = 1; res(ok); } };
+    onAbort(() => finish(false));
+
+    let lane = 1;
+    let dist = 0;
+    const goalDist = 100;
+    let shields = hgear === 'armorcar' ? 2 : 1;
+    let obs = [];
+    const carIc = hgear === 'armorcar' ? '🏎️' : '🚗';
+
+    el.innerHTML = `
+      <p class="res" id="hdrHud">Escape: 0% · Armor: ${'🛡️'.repeat(shields)}</p>
+      <div class="h-road" id="hdrRoad">
+        <div class="h-lane"></div><div class="h-lane"></div><div class="h-lane"></div>
+        <div class="h-car" id="hdrCar" style="left:50%">${carIc}</div>
+      </div>
+      <div class="row">
+        <button class="b" id="hdrLeft" style="flex:1">⬅️ Left</button>
+        <button class="b" id="hdrRight" style="flex:1">Right ➡️</button>
+      </div>`;
+
+    const road = $('#hdrRoad'), car = $('#hdrCar');
+    const laneLeft = l => (l * 33.33 + 16.66) + '%';
+
+    const steer = d => {
+      if (done || rid !== roundId) return;
+      lane = Math.max(0, Math.min(2, lane + d));
+      car.style.left = laneLeft(lane);
+      snd(460, .04, 'triangle', .08);
+    };
+    $('#hdrLeft').onclick = () => steer(-1);
+    $('#hdrRight').onclick = () => steer(1);
+
+    let tickCount = 0;
+    const iv = trackInterval(() => {
+      if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(false); }
+      tickCount++;
+      dist += (hgear === 'armorcar' ? 3.2 : 2.5);
+
+      if (tickCount % Math.max(5, 9 - df) === 0) {
+        const l = Math.random() * 3 | 0;
+        const d = document.createElement('div');
+        d.className = 'h-obs';
+        d.textContent = ['🚓', '🚧'][Math.random() * 2 | 0];
+        d.style.left = laneLeft(l);
+        d.style.top = '-24px';
+        road.appendChild(d);
+        obs.push({ el: d, lane: l, y: -24 });
+      }
+
+      const speed = 11 + df * 2.2;
+      obs = obs.filter(o => {
+        o.y += speed;
+        o.el.style.top = o.y + 'px';
+        if (o.y > 165 && o.y < 205 && o.lane === lane) {
+          o.el.remove();
+          shields--;
+          snd(120, .3, 'sawtooth', .2);
+          noise(.15, .25, 250);
+          if (shields <= 0) {
+            clearInterval(iv);
+            finish(false);
+          }
+          return false;
+        }
+        if (o.y > 235) {
+          o.el.remove();
+          return false;
+        }
+        return true;
+      });
+
+      T('hdrHud', `Escape: ${Math.min(100, Math.round(dist))}% · Armor: ${'🛡️'.repeat(Math.max(0, shields))}`);
+      if (dist >= goalDist) {
+        clearInterval(iv);
+        finish(true);
+      }
+    }, 90);
+  });
+}
+
+/* Mid-Heist Tactical Pivot Choice */
+function heistPivot(el, loot, trace, rid) {
+  return new Promise(res => {
+    let done = 0;
+    const finish = choice => { if (!done) { done = 1; res(choice); } };
+    onAbort(() => finish('safe'));
+
+    el.innerHTML = `
+      <div style="text-align:center;padding:6px">
+        <div class="big">📡</div>
+        <h3>COMMS INTERCEPT — TACTICAL PIVOT</h3>
+        <p style="font-size:13px;opacity:.85">Police scanners are spiking (${trace}% trace). Current bag: <b>${loot} 💵</b>. How do you play the final stretch?</p>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="hpSafe">🕶️ Play Safe (Standard Loot)</button>
+          <button class="b" id="hpGreed">🔥 Push Vault (+45% Loot, +20% Trace)</button>
+        </div>
+      </div>`;
+    $('#hpSafe').onclick = () => finish('safe');
+    $('#hpGreed').onclick = () => finish('greed');
+  });
+}
+
+async function heist() {
+  if (busy) return;
+  const gear = HGEAR[hgear] || HGEAR.none;
+  if (gear[2] > 0) {
+    if (P().clean < gear[2]) return toast('Not enough coins for ' + gear[1]);
+    P().clean -= gear[2];
+    save();
+    refresh();
+  }
+  const rid = startRound();
+  const crew = [...document.querySelectorAll('.cr:checked')].map(x => x.value).filter(n => S.p[n]);
+  if (!crew.length) crew.push(S.c);
+
+  const tgt = TG[hsel] || TG[0];
+  const df = tgt.stars;
+  const el = $('#hv');
+  let loot = 0;
+  let trace = happroach === 'loud' ? 25 : 0;
+  let stepResults = tgt.steps.map(() => 'pending');
+  let busted = false;
+
+  const traceGainBase = Math.round((happroach === 'stealth' ? 24 : happroach === 'tech' ? 30 : 38) * (hgear === 'emp' ? 0.8 : 1));
+
+  const renderHud = (curIdx) => `
+    <div class="ft">${tgt.ic} ${escHTML(tgt.name.toUpperCase())} · ${HAPPROACH[happroach][0]} ${HAPPROACH[happroach][1].toUpperCase()}</div>
+    <div class="h-blueprint">
+      ${tgt.steps.map((s, j) => `
+        <div class="h-node ${stepResults[j] === 'ok' ? 'done' : stepResults[j] === 'fail' ? 'fail' : j === curIdx ? 'cur' : ''}">
+          <span>${s[0]}</span>
+          <div>${escHTML(s[1])}</div>
+        </div>`).join('')}
+    </div>
+    <div class="h-hud">
+      <div class="h-stat"><b>💵 ${loot}</b>Bagged Loot</div>
+      <div class="h-stat"><b style="color:${trace >= 70 ? 'var(--bad)' : 'var(--ac)'}">${trace}%</b>Police Trace</div>
+      <div class="h-stat"><b>${crew.length}</b>Crew Cut</div>
+    </div>
+    <div class="h-trace-bar"><i style="width:${Math.min(100, trace)}%"></i></div>`;
+
+  try {
+    for (let i = 0; i < tgt.steps.length && !busted; i++) {
+      if (rid !== roundId || !el.isConnected) return;
+
+      if (i === tgt.steps.length - 1 && loot > 0) {
+        el.innerHTML = renderHud(i) + `<div id="hpiv"></div>`;
+        const choice = await heistPivot($('#hpiv'), loot, trace, rid);
+        if (rid !== roundId || !el.isConnected) return;
+        if (choice === 'greed') {
+          loot = Math.round(loot * 1.45);
+          trace = Math.min(100, trace + 20);
+          toast('🔥 Greed activated! +45% Loot!');
+          if (trace >= 100) {
+            busted = true;
+            break;
+          }
+        }
+      }
+
+      const [ic, nm, ty] = tgt.steps[i];
+      const operative = crew[i % crew.length];
+      el.innerHTML = renderHud(i) + `
+        <div id="rd" style="text-align:center;padding:8px 0">
+          <div class="av" style="width:54px;height:54px;font-size:28px;margin:auto">${avh(S.p[operative])}</div>
+          <h3 style="margin-top:6px">${ic} Phase ${i + 1}: ${escHTML(nm)}</h3>
+          <p style="font-size:13px;opacity:.85">Operative: <b>${escHTML(operative)}</b></p>
+          <button class="b" id="rdy">Engage Phase</button>
+        </div>
+        <div id="hs"></div>`;
+
+      await new Promise(r => {
+        onAbort(r);
+        $('#rdy').onclick = r;
+      });
+      if (rid !== roundId || !el.isConnected) return;
+      $('#rd').style.display = 'none';
+      const hs = $('#hs');
+
+      let ok = false;
+      if (ty === 'circuit') {
+        ok = await heistCircuit(hs, df, rid);
+      } else if (ty === 'dial') {
+        ok = await heistDial(hs, df, rid);
+      } else if (ty === 'laser') {
+        ok = await heistLaser(hs, df, rid);
+      } else if (ty === 'bag') {
+        const resBag = await heistBag(hs, tgt, rid);
+        const mult = (happroach === 'loud' ? 1.35 : happroach === 'tech' ? 1.2 : 1.0) * (hgear === 'armorcar' ? 1.35 : 1);
+        loot += Math.round(resBag.cash * mult);
+        ok = resBag.ok;
+      } else if (ty === 'drive') {
+        ok = await heistDrive(hs, df, rid);
+      }
+
+      if (rid !== roundId || !el.isConnected) return;
+      if (ok) {
+        stepResults[i] = 'ok';
+        snd(820, .14, 'triangle', .16);
+      } else {
+        stepResults[i] = 'fail';
+        trace = Math.min(100, trace + traceGainBase);
+        snd(145, .32, 'sawtooth', .16);
+        if (ty === 'drive') loot = Math.floor(loot * 0.45);
+        if (trace >= 100) busted = true;
+      }
+
+      hs.innerHTML = `<p class="res ${ok ? 'win' : 'lose'}">${ok ? '✅ Phase Cleared!' : `🚨 Tripped Alarm! Police Trace at ${trace}%`}</p>`;
+      await zz(850);
+    }
+  } finally {
+    if (rid === roundId) busy = 0;
+  }
+
+  if (rid !== roundId || !el.isConnected) return;
+  if (busted) loot = 0;
+  const share = Math.floor(loot / crew.length);
+  crew.forEach(w => {
+    if (S.p[w]) {
+      S.p[w].dirty += share;
+      rec('Heist', share, loot > 0, w);
+    }
+  });
+  refresh();
+  loot ? jingle(5) : snd(130, .5, 'sawtooth', .18);
+
+  el.innerHTML = `
+    <div style="text-align:center">
+      <div class="big">${busted ? '🚔' : loot ? '💰' : '💨'}</div>
+      <h3>${busted ? 'TRACE 100% — CREW BUSTED!' : loot ? 'HEIST ACCOMPLISHED!' : 'ESCAPED EMPTY-HANDED'}</h3>
+      <p class="res ${loot ? 'win' : 'lose'}">${loot ? `Total Haul: ${loot} 💵 (${share} 💵 per crew member)` : 'All loot was lost in the heat.'}</p>
+      <p style="font-size:12px;opacity:.8">Final Police Trace: ${trace}% · Approach: ${HAPPROACH[happroach][1]}</p>
+      <div class="row">
+        <button class="b" onclick="heist()">🔁 Replay Heist</button>
+        <button class="chip" onclick="tHeist()">🗺️ Change Plan</button>
+        ${loot ? `<button class="chip" onclick="go('laundry')">🧺 Launder Cash</button>` : ''}
+      </div>
+    </div>`;
+}
+
+/* ---------- LAUNDRY TAB ---------- */
+const wdur = p => Math.round(45000 * Math.pow(.72, p.wl || 0));
+const wcost = p => 250 * Math.pow(2, p.wl || 0);
+
+function tLaundry() {
+  const p = P(), mx = (p.wl || 0) >= 8;
+  $('#main').innerHTML = `
+    <div class="card">
+      <h3>🧺 Laundering machine · Lv ${p.wl || 0}</h3>
+      <p>Dirty cash: <b id="ld"></b> 💵<br>Wash time ${Math.round(wdur(p) / 1000)}s · 20% fee · 12% raid risk</p>
+      <div class="dr" id="wd">🌀</div>
+      <div class="pbar"><i id="wp"></i></div>
+      <p id="wm" class="res"></p>
+      <div class="row">${[.25, .5, 1].map(f => `<button class="b" onclick="wash(${f})">Wash ${f * 100}%</button>`).join('')}</div>
+    </div>
+    <div class="card">
+      <h3>⬆️ Upgrade</h3>
+      <p>${mx ? 'Max level reached.' : 'Next level washes in ' + Math.round(wdur({ wl: (p.wl || 0) + 1 }) / 1000) + 's.'}</p>
+      ${mx ? '' : `<div class="row"><button class="b" onclick="wup()">Upgrade 🪙 ${wcost(p)}</button></div>`}
+    </div>`;
+  wtick();
+}
+function wash(f) {
+  const p = P();
+  if (p.job) return toast('Machine is busy');
+  const a = Math.floor(p.dirty * f);
+  if (a < 1) return toast('No dirty cash');
+  p.dirty -= a;
+  p.job = { a, s: Date.now(), e: Date.now() + wdur(p) };
+  save();
+  refresh();
+  wtick();
+}
+function wup() {
+  const p = P();
+  if (p.clean < wcost(p)) return toast('Not enough coins');
+  p.clean -= wcost(p);
+  p.wl = (p.wl || 0) + 1;
+  save();
+  refresh();
+  snd(400, .1, 'square');
+  jingle(4);
+  tLaundry();
+}
+function wtick() {
+  for (const n in S.p) {
+    const p = S.p[n];
+    if (p.job && Date.now() >= p.job.e) {
+      const a = p.job.a;
+      p.job = null;
+      if (Math.random() < .12) {
+        rec('Laundry', -a, 0, n);
+        S.wmsg = 'Raid! ' + n + ' lost ' + a + ' 💵';
+        snd(140, .4, 'sawtooth', .1);
+      } else {
+        const c = Math.floor(a * .8);
+        p.clean += c;
+        rec('Laundry', c, 1, n);
+        S.wmsg = n + ' washed +' + c + ' 🪙';
+        jingle(3);
+      }
+      toast(S.wmsg);
+      save();
+      refresh();
+    }
+  }
+  const p = P(), w = $('#wd');
+  if (!w) return;
+  T('ld', p.dirty);
+  if (p.job) {
+    $('#wp').style.width = Math.min(100, (Date.now() - p.job.s) / (p.job.e - p.job.s) * 100) + '%';
+    w.classList.add('spin');
+    T('wm', 'Washing ' + p.job.a + '... ' + Math.ceil((p.job.e - Date.now()) / 1000) + 's');
+  } else {
+    w.classList.remove('spin');
+    $('#wp').style.width = '0';
+    T('wm', S.wmsg || 'Machine idle');
+  }
+}
+setInterval(wtick, 500);
+
+/* ---------- CONNECT TAB (LAN + Online Room Signaling + WebRTC + All Games Hub) ---------- */
+let pc, dc, peer = '', chat = [], duel = null, pend = null, bcRoom = null, roomPin = '', savedHostPin = '', roomRole = '';
+let sigSockets = [], sigRole = '', sigSeenIds = new Set(), sigOnMessage = null, sigBeaconTimer = null, sigStorageListener = null;
+let roomIceQueue = [], roomAnswering = false, roomConnectTimeout = null, roomNegotiationTimer = null;
+let roomRelayFallbackActive = false, roomIceDone = false;
+
+const SIG_CHANNELS = [
+  { kind: 'mqtt', url: 'wss://broker.emqx.io:8084/mqtt', proto: ['mqtt'] },
+  { kind: 'mqtt', url: 'wss://broker.hivemq.com:8884/mqtt', proto: ['mqtt'] },
+  { kind: 'mqtt', url: 'wss://test.mosquitto.org:8081', proto: ['mqtt'] },
+  { kind: 'json_ws', url: 'wss://ws.ifelse.io', proto: undefined }
+];
+
+const MP_GAMES = [
+  { id: 'blackjack', cat: 'casino', ic: '🃏', name: 'Blackjack', desc: 'Beat 21 without busting — highest hand wins the pot' },
+  { id: 'slots', cat: 'casino', ic: '🎰', name: 'Lucky Slots', desc: '3-reel spin showdown — highest payout multiplier wins' },
+  { id: 'roulette', cat: 'casino', ic: '🎡', name: 'Roulette', desc: 'Shared wheel spin — pick Red/Black/Even/Odd/1-18/19-36' },
+  { id: 'coin', cat: 'casino', ic: '🪙', name: 'Coin Flip', desc: 'Shared coin toss — call Heads or Tails for the pot' },
+  { id: 'plinko', cat: 'casino', ic: '🔻', name: 'Plinko', desc: 'Drop a peg ball and see who lands the higher multiplier' },
+  { id: 'keno', cat: 'casino', ic: '🔢', name: 'Keno', desc: 'Shared 8-ball draw — pick 5 from 1–20; most hits wins' },
+  { id: 'poker', cat: 'casino', ic: '♠️', name: 'Video Poker', desc: '5-card draw — hold cards & draw for the best hand' },
+  { id: 'duel', cat: 'quiz', ic: '⚔️', name: 'Quiz Duel', desc: '5-question head-to-head trivia & flag battle' },
+  { id: 'reaction', cat: 'arcade', ic: '⚡', name: 'Reaction Race', desc: 'Tap when green — fastest reaction time wins' },
+  { id: 'skill', cat: 'arcade', ic: '🎯', name: 'Needle Stop', desc: 'Stop the needle inside the glowing zone' },
+  { id: 'stroop', cat: 'arcade', ic: '🎨', name: 'Color Match', desc: 'Match the INK color fast — highest score wins' },
+  { id: 'nrush', cat: 'arcade', ic: '🔢', name: 'Number Rush', desc: 'Tap 1 to 9 in order — fastest clear wins' },
+  { id: 'simon', cat: 'arcade', ic: '🧩', name: 'Memory Pads', desc: 'Shared pad sequence — longest streak wins' },
+  { id: 'aim', cat: 'arcade', ic: '🎮', name: 'Dot Blitz', desc: 'Hit as many targets as possible in 8 seconds' }
+];
+
+let mpCat = 'casino';
+let mpSelected = 'blackjack';
+let mpSession = null;
+let mpIncoming = null;
+
+function makeShortCode(len = 6) {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  for (let i = 0; i < len; i++) out += chars[Math.random() * chars.length | 0];
+  return out;
+}
+
+function mqttConnectPacket(clientId, keepAlive = 30) {
+  const enc = s => new TextEncoder().encode(s);
+  const proto = enc('MQTT');
+  const cid = enc(clientId);
+  const vh = new Uint8Array(2 + proto.length + 1 + 1 + 2);
+  let p = 0;
+  vh[p++] = 0; vh[p++] = proto.length;
+  vh.set(proto, p); p += proto.length;
+  vh[p++] = 4;
+  vh[p++] = 0x02;
+  vh[p++] = (keepAlive >> 8) & 0xff;
+  vh[p++] = keepAlive & 0xff;
+  const pl = new Uint8Array(2 + cid.length);
+  pl[0] = (cid.length >> 8) & 0xff;
+  pl[1] = cid.length & 0xff;
+  pl.set(cid, 2);
+  const body = new Uint8Array(vh.length + pl.length);
+  body.set(vh, 0);
+  body.set(pl, vh.length);
+  return mqttWrapFixed(0x10, body);
+}
+
+function mqttSubscribePacket(topic) {
+  const t = new TextEncoder().encode(topic);
+  const body = new Uint8Array(2 + 2 + t.length + 1);
+  body[0] = 0; body[1] = 1;
+  body[2] = (t.length >> 8) & 0xff;
+  body[3] = t.length & 0xff;
+  body.set(t, 4);
+  body[4 + t.length] = 0;
+  return mqttWrapFixed(0x82, body);
+}
+
+function mqttPublishPacket(topic, payloadStr) {
+  const t = new TextEncoder().encode(topic);
+  const pl = new TextEncoder().encode(payloadStr);
+  const body = new Uint8Array(2 + t.length + pl.length);
+  body[0] = (t.length >> 8) & 0xff;
+  body[1] = t.length & 0xff;
+  body.set(t, 2);
+  body.set(pl, 2 + t.length);
+  return mqttWrapFixed(0x30, body);
+}
+
+function mqttWrapFixed(typeByte, body) {
+  const lenBytes = [];
+  let x = body.length;
+  do {
+    let encByte = x % 128;
+    x = Math.floor(x / 128);
+    if (x > 0) encByte |= 128;
+    lenBytes.push(encByte);
+  } while (x > 0);
+  const out = new Uint8Array(1 + lenBytes.length + body.length);
+  out[0] = typeByte;
+  out.set(lenBytes, 1);
+  out.set(body, 1 + lenBytes.length);
+  return out;
+}
+
+function mqttParsePublishPayloads(buf) {
+  const bytes = new Uint8Array(buf);
+  const messages = [];
+  let idx = 0;
+  while (idx < bytes.length) {
+    const fixed = bytes[idx++];
+    let remLen = 0, mult = 1, b;
+    do {
+      if (idx >= bytes.length) return messages;
+      b = bytes[idx++];
+      remLen += (b & 127) * mult;
+      mult *= 128;
+    } while ((b & 128) !== 0);
+    if (idx + remLen > bytes.length) return messages;
+    const pktType = (fixed >> 4) & 0x0f;
+    if (pktType === 3 && remLen >= 2) {
+      const tLen = (bytes[idx] << 8) | bytes[idx + 1];
+      const plStart = idx + 2 + tLen;
+      if (plStart <= idx + remLen) {
+        const plBytes = bytes.slice(plStart, idx + remLen);
+        messages.push(new TextDecoder().decode(plBytes));
+      }
+    }
+    idx += remLen;
+  }
+  return messages;
+}
+
+function isRoomTransportOpen() {
+  return Boolean((dc && dc.readyState === 'open') || (roomRelayFallbackActive && roomPin));
+}
+
+function closeSignaling(keepForRelay = false) {
+  if (sigBeaconTimer) {
+    clearInterval(sigBeaconTimer);
+    sigBeaconTimer = null;
+  }
+  if (!keepForRelay) {
+    if (sigStorageListener) {
+      try { window.removeEventListener('storage', sigStorageListener); } catch (e) {}
+      sigStorageListener = null;
+    }
+    if (sigSockets.length) {
+      for (const entry of sigSockets) {
+        entry.closed = true;
+        if (entry.pingIv) {
+          try { clearInterval(entry.pingIv); } catch (e) {}
+        }
+        if (entry.retryTimer) {
+          try { clearTimeout(entry.retryTimer); } catch (e) {}
+        }
+        if (entry.ws) {
+          try {
+            entry.ws.onopen = entry.ws.onmessage = entry.ws.onclose = entry.ws.onerror = null;
+            entry.ws.close();
+          } catch (e) {}
+        }
+      }
+      sigSockets = [];
+    }
+    sigRole = '';
+    sigOnMessage = null;
+    sigSeenIds.clear();
+  }
+}
+
+function acceptSignalMessage(raw, onSignal) {
+  if (!raw || !onSignal) return;
+  try {
+    const msg = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.room && roomPin && msg.room !== roomPin) return;
+    if (msg.from && sigRole && msg.from === sigRole) return;
+    if (msg.id) {
+      if (sigSeenIds.has(msg.id)) return;
+      sigSeenIds.add(msg.id);
+      if (sigSeenIds.size > 4000) {
+        const first = sigSeenIds.values().next().value;
+        sigSeenIds.delete(first);
+      }
+    }
+    if (msg.type === 'app_pkt' && msg.payload && typeof msg.payload === 'object') {
+      if (!dc || dc.readyState !== 'open') {
+        roomRelayFallbackActive = true;
+        if (!peer && typeof msg.payload.n === 'string') {
+          peer = msg.payload.n.slice(0, 20);
+          if (tab === 'connect') tConnect();
+        }
+        rx(msg.payload);
+      }
+      return;
+    }
+    onSignal(msg);
+  } catch (e) {}
+}
+
+function openRoomSignaling(pin, role, onSignal) {
+  closeSignaling(false);
+  sigRole = role;
+  sigOnMessage = onSignal;
+  const topics = [
+    'luckyvault/v7/room/' + pin,
+    'luckyvault/v6/room/' + pin
+  ];
+
+  SIG_CHANNELS.forEach((cfg, idx) => {
+    const entry = {
+      cfg,
+      idx,
+      ws: null,
+      pingIv: null,
+      retryTimer: null,
+      mqttReady: false,
+      closed: false
+    };
+    sigSockets.push(entry);
+
+    const connectSocket = () => {
+      if (entry.closed || !roomPin || roomPin !== pin) return;
+      if (dc && dc.readyState === 'open' && !roomRelayFallbackActive) return;
+      entry.mqttReady = false;
+      const clientId = 'lv_' + pin + '_' + role + '_' + idx + '_' + Math.random().toString(36).slice(2, 7);
+      try {
+        const ws = cfg.proto ? new WebSocket(cfg.url, cfg.proto) : new WebSocket(cfg.url);
+        ws.binaryType = 'arraybuffer';
+        entry.ws = ws;
+
+        ws.onopen = () => {
+          if (entry.closed || entry.ws !== ws) return;
+          if (cfg.kind === 'mqtt') {
+            try {
+              ws.send(mqttConnectPacket(clientId, 25));
+              topics.forEach(t => ws.send(mqttSubscribePacket(t)));
+              entry.mqttReady = true;
+            } catch (e) {}
+          }
+          if (roomRelayFallbackActive) {
+            sendSignal(pin, { type: 'app_pkt', payload: { t: 'hi', n: S.c } });
+          } else if (sigRole === 'host' && pc && pc.localDescription) {
+            sendSignal(pin, { type: 'offer', sdp: pc.localDescription, iceDone: roomIceDone, room: pin });
+          } else if (sigRole === 'guest' && (!dc || dc.readyState !== 'open')) {
+            sendSignal(pin, { type: 'hello', room: pin });
+          }
+          entry.pingIv = trackInterval(() => {
+            if (ws.readyState === WebSocket.OPEN) {
+              try {
+                if (cfg.kind === 'mqtt') ws.send(new Uint8Array([0xc0, 0x00]));
+                else ws.send(JSON.stringify({ type: 'ping', room: pin, from: sigRole }));
+              } catch (e) {}
+            }
+          }, 12000);
+        };
+
+        ws.onmessage = ev => {
+          if (entry.closed || entry.ws !== ws) return;
+          if (cfg.kind === 'mqtt') {
+            const payloads = mqttParsePublishPayloads(ev.data);
+            for (const pl of payloads) acceptSignalMessage(pl, sigOnMessage);
+          } else {
+            if (typeof ev.data === 'string') {
+              acceptSignalMessage(ev.data, sigOnMessage);
+            } else if (ev.data instanceof ArrayBuffer) {
+              try {
+                acceptSignalMessage(new TextDecoder().decode(ev.data), sigOnMessage);
+              } catch (e) {}
+            }
+          }
+        };
+
+        ws.onclose = () => {
+          if (entry.pingIv) { clearInterval(entry.pingIv); entry.pingIv = null; }
+          entry.mqttReady = false;
+          if (!entry.closed && roomPin === pin) {
+            entry.retryTimer = trackTimeout(connectSocket, 900 + idx * 350);
+          }
+        };
+
+        ws.onerror = () => {};
+      } catch (e) {
+        if (!entry.closed && roomPin === pin) {
+          entry.retryTimer = trackTimeout(connectSocket, 1200 + idx * 350);
+        }
+      }
+    };
+
+    connectSocket();
+  });
+
+  sigStorageListener = ev => {
+    if (!ev || !ev.key || !ev.newValue) return;
+    if (ev.key.startsWith('lv_sig_' + pin + '_')) {
+      acceptSignalMessage(ev.newValue, sigOnMessage);
+    }
+  };
+  try { window.addEventListener('storage', sigStorageListener); } catch (e) {}
+
+  if (role === 'host') {
+    sigBeaconTimer = trackInterval(() => {
+      if (!roomPin || roomPin !== pin) return;
+      if (dc && dc.readyState === 'open') return;
+      if (roomRelayFallbackActive) {
+        sendSignal(pin, { type: 'app_pkt', payload: { t: 'hi', n: S.c } });
+      } else if (pc && pc.localDescription) {
+        sendSignal(pin, { type: 'room_announce', sdp: pc.localDescription, iceDone: roomIceDone, room: pin });
+      }
+    }, 1100);
+  } else {
+    sigBeaconTimer = trackInterval(() => {
+      if (!roomPin || roomPin !== pin) return;
+      if (dc && dc.readyState === 'open') return;
+      if (roomRelayFallbackActive) {
+        sendSignal(pin, { type: 'app_pkt', payload: { t: 'hi', n: S.c } });
+      } else {
+        sendSignal(pin, { type: 'hello', room: pin });
+      }
+    }, 1100);
+  }
+}
+
+function sendSignal(pin, data) {
+  if (!pin) return;
+  const msgId = Math.random().toString(36).slice(2) + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+  sigSeenIds.add(msgId);
+  const packetObj = {
+    ...data,
+    room: pin,
+    from: sigRole || roomRole || 'peer',
+    id: msgId
+  };
+  const packetStr = JSON.stringify(packetObj);
+  const topics = [
+    'luckyvault/v7/room/' + pin,
+    'luckyvault/v6/room/' + pin
+  ];
+
+  for (const entry of sigSockets) {
+    if (entry && entry.ws && entry.ws.readyState === WebSocket.OPEN) {
+      try {
+        if (entry.cfg.kind === 'mqtt') {
+          topics.forEach(t => entry.ws.send(mqttPublishPacket(t, packetStr)));
+        } else {
+          entry.ws.send(packetStr);
+        }
+      } catch (e) {}
+    }
+  }
+  if (bcRoom) {
+    try { bcRoom.postMessage(packetObj); } catch (e) {}
+  }
+  try {
+    const key = 'lv_sig_' + pin + '_' + (sigRole || roomRole || 'peer') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    localStorage.setItem(key, packetStr);
+    trackTimeout(() => { try { localStorage.removeItem(key); } catch (e) {} }, 15000);
+  } catch (e) {}
+}
+
+function makePeerConnection() {
+  return new RTCPeerConnection({
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:stun3.l.google.com:19302' },
+      { urls: 'stun:stun4.l.google.com:19302' },
+      { urls: 'stun:stun.services.mozilla.com' },
+      { urls: 'stun:global.stun.twilio.com:3478' }
+    ],
+    iceCandidatePoolSize: 6
+  });
+}
+
+function waitForIceComplete(conn, maxMs = 1500) {
+  return new Promise(resolve => {
+    if (!conn || conn.iceGatheringState === 'complete') {
+      roomIceDone = true;
+      return resolve();
+    }
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      roomIceDone = true;
+      try { conn.removeEventListener('icegatheringstatechange', check); } catch (e) {}
+      clearTimeout(to);
+      resolve();
+    };
+    const check = () => {
+      if (conn.iceGatheringState === 'complete') finish();
+    };
+    const to = setTimeout(finish, maxMs);
+    conn.addEventListener('icegatheringstatechange', check);
+  });
+}
+
+const send = o => {
+  try {
+    if (dc && dc.readyState === 'open') {
+      dc.send(JSON.stringify(o));
+      return true;
+    }
+  } catch (e) {}
+  if (roomPin && (roomRelayFallbackActive || (pc && pc.connectionState !== 'connected'))) {
+    roomRelayFallbackActive = true;
+    sendSignal(roomPin, { type: 'app_pkt', payload: o });
+    return true;
+  }
+  return false;
+};
+
+function clearRoomTimeout() {
+  if (roomConnectTimeout) {
+    clearTimeout(roomConnectTimeout);
+    roomConnectTimeout = null;
+  }
+  if (roomNegotiationTimer) {
+    clearTimeout(roomNegotiationTimer);
+    roomNegotiationTimer = null;
+  }
+}
+
+function closeRoom(preserveSavedPin = true) {
+  abortRound();
+  clearRoomTimeout();
+  closeSignaling(false);
+  if (bcRoom) { try { bcRoom.close(); } catch (e) {} bcRoom = null; }
+  if (dc) { try { dc.close(); } catch (e) {} dc = null; }
+  if (pc) { try { pc.close(); } catch (e) {} pc = null; }
+  roomIceQueue = [];
+  roomAnswering = false;
+  roomRelayFallbackActive = false;
+  roomIceDone = false;
+  peer = '';
+  roomPin = '';
+  roomRole = '';
+  if (!preserveSavedPin) savedHostPin = '';
+  duel = null;
+  pend = null;
+  mpSession = null;
+  mpIncoming = null;
+}
+
+async function flushQueuedIce(conn) {
+  if (!conn || !conn.remoteDescription || !roomIceQueue.length) return;
+  const batch = roomIceQueue.splice(0, roomIceQueue.length);
+  for (const cand of batch) {
+    try {
+      await conn.addIceCandidate(new RTCIceCandidate(cand));
+    } catch (e) {}
+  }
+}
+
+function activateOnlineRelayFallback(pin, role) {
+  if (!pin || roomPin !== pin) return;
+  if (dc && dc.readyState === 'open') return;
+  roomRelayFallbackActive = true;
+  sendSignal(pin, { type: 'app_pkt', payload: { t: 'hi', n: S.c } });
+  if (role === 'host') {
+    T('rstat', 'Online relay active in room ' + pin + ' — ready to play & chat!');
+  } else {
+    T('jstat', 'Online relay connected to room ' + pin + '!');
+    if (tab === 'connect') tConnect();
+  }
+}
+
+function wire(ch) {
+  dc = ch;
+  ch.onopen = () => {
+    clearRoomTimeout();
+    roomRelayFallbackActive = false;
+    closeSignaling(false);
+    send({ t: 'hi', n: S.c });
+    if (tab === 'connect') tConnect();
+  };
+  ch.onclose = () => {
+    abortRound();
+    if (!roomRelayFallbackActive) {
+      peer = '';
+      mpSession = null;
+      mpIncoming = null;
+      if (tab === 'connect') tConnect();
+    }
+  };
+  ch.onmessage = e => { try { rx(JSON.parse(e.data)); } catch (err) {} };
+}
+
+function applyReceivedCoins(amount, senderName, label = 'Coins') {
+  const amt = Math.max(1, Math.floor(Number(amount) || 0));
+  P().clean += amt;
+  save();
+  refresh();
+  fx.cash();
+  toast('🎁 +' + amt.toLocaleString() + ' 🪙 ' + label + (senderName ? ' from ' + senderName : ''));
+  if (tab === 'profile') tProfile();
+  if (tab === 'settings') tSettings();
+}
+
+function applyReceivedDirty(amount, senderName, label = 'Dirty Cash') {
+  const amt = Math.max(1, Math.floor(Number(amount) || 0));
+  P().dirty += amt;
+  save();
+  refresh();
+  fx.cash();
+  toast('🎁 +' + amt.toLocaleString() + ' 💵 ' + label + (senderName ? ' from ' + senderName : ''));
+  if (tab === 'profile') tProfile();
+  if (tab === 'settings') tSettings();
+}
+
+function rx(m) {
+  if (!m || typeof m !== 'object' || typeof m.t !== 'string') return;
+  if (m.t === 'hi' && typeof m.n === 'string') {
+    const prevPeer = peer;
+    peer = m.n.slice(0, 20);
+    if (roomRelayFallbackActive && roomPin) {
+      sendSignal(roomPin, { type: 'app_pkt', payload: { t: 'hi_ack', n: S.c } });
+    }
+    if (prevPeer !== peer) {
+      toast(peer + ' connected!');
+      jingle(3);
+    }
+    if (tab === 'connect') tConnect();
+  } else if (m.t === 'hi_ack' && typeof m.n === 'string') {
+    const prevPeer = peer;
+    peer = m.n.slice(0, 20);
+    if (prevPeer !== peer) {
+      toast(peer + ' connected!');
+      jingle(3);
+    }
+    if (tab === 'connect') tConnect();
+  } else if (m.t === 'chat' && typeof m.n === 'string' && typeof m.m === 'string') {
+    chat.push(m.n.slice(0, 20) + ': ' + m.m.slice(0, 300));
+    cview();
+  } else if (m.t === 'cheat_gift_coins' && Number.isFinite(Number(m.amt)) && Number(m.amt) > 0) {
+    const target = typeof m.to === 'string' ? m.to.trim() : '';
+    if (!target || target === S.c || S.p[target]) {
+      if (target && S.p[target] && S.p[target] !== P()) {
+        S.p[target].clean += Math.floor(Number(m.amt));
+        save();
+        refresh();
+        fx.cash();
+        toast('🎁 +' + Math.floor(Number(m.amt)).toLocaleString() + ' 🪙 gifted to ' + target);
+      } else {
+        applyReceivedCoins(m.amt, typeof m.from === 'string' ? m.from.slice(0, 20) : 'GYRO', 'Gift');
+      }
+    }
+  } else if (m.t === 'cheat_gift_dirty' && Number.isFinite(Number(m.amt)) && Number(m.amt) > 0) {
+    const target = typeof m.to === 'string' ? m.to.trim() : '';
+    if (!target || target === S.c || S.p[target]) {
+      if (target && S.p[target] && S.p[target] !== P()) {
+        S.p[target].dirty += Math.floor(Number(m.amt));
+        save();
+        refresh();
+        fx.cash();
+        toast('🎁 +' + Math.floor(Number(m.amt)).toLocaleString() + ' 💵 gifted to ' + target);
+      } else {
+        applyReceivedDirty(m.amt, typeof m.from === 'string' ? m.from.slice(0, 20) : 'GYRO', 'Gift');
+      }
+    }
+  } else if (m.t === 'cheat_reset_coins') {
+    P().clean = 0;
+    save();
+    refresh();
+    snd(120, .4, 'sawtooth', .15);
+    toast('⚠️ Your coins were reset to 0!');
+    if (tab === 'profile') tProfile();
+  } else if (m.t === 'cheat_reset_all') {
+    const keepName = S.c;
+    S.p[keepName] = mk();
+    save();
+    refresh();
+    snd(100, .6, 'sawtooth', .2);
+    toast('⚠️ Your entire profile was reset!');
+    go(tab);
+  } else if (m.t === 'mp_invite' && typeof m.game === 'string' && [50, 100, 250].includes(Number(m.w))) {
+    const gObj = MP_GAMES.find(g => g.id === m.game);
+    if (!gObj) return;
+    mpIncoming = {
+      game: m.game,
+      w: Number(m.w),
+      from: String(m.n || peer || 'Friend').slice(0, 20),
+      seed: m.seed || {},
+      sid: typeof m.sid === 'string' ? m.sid : Math.random().toString(36).slice(2, 10)
+    };
+    toast(mpIncoming.from + ' invited you to ' + gObj.name);
+    renderMpStage();
+  } else if (m.t === 'mp_accept') {
+    if (mpSession && !mpSession.started) {
+      mpSession.started = true;
+      launchMpGame(mpSession);
+    }
+  } else if (m.t === 'mp_decline') {
+    abortRound();
+    toast('Invite declined');
+    mpSession = null;
+    renderMpStage();
+  } else if (m.t === 'mp_cancel') {
+    abortRound();
+    toast('Match cancelled by opponent');
+    mpSession = null;
+    mpIncoming = null;
+    renderMpStage();
+  } else if (m.t === 'mp_result' && mpSession && m.sid === mpSession.sid && typeof m.metric === 'number') {
+    mpSession.oppMetric = m.metric;
+    mpSession.oppLabel = typeof m.label === 'string' ? m.label.slice(0, 40) : '';
+    resolveMpSession();
+  } else if (
+    m.t === 'duel' &&
+    Number.isInteger(m.w) && [50, 100, 250].includes(m.w) &&
+    Array.isArray(m.qs) && m.qs.length === 5 &&
+    m.qs.every(q => q && typeof q.q === 'string' && Array.isArray(q.o) && q.o.length === 4 && q.o.every(v => typeof v === 'string') && Number.isInteger(q.a) && q.a >= 0 && q.a < 4)
+  ) {
+    const qs = m.qs.map(q => ({ ...q, q: escHTML(q.q), o: q.o.map(escHTML), big: escHTML(q.big || '') }));
+    mpIncoming = {
+      game: 'duel',
+      w: m.w,
+      from: String(m.n || peer || 'Friend').slice(0, 20),
+      qs,
+      sid: typeof m.sid === 'string' ? m.sid : Math.random().toString(36).slice(2, 10)
+    };
+    toast(mpIncoming.from + ' sent a Quiz Duel invite');
+    renderMpStage();
+  } else if (m.t === 'ok') {
+    if (mpSession && !mpSession.started) {
+      mpSession.started = true;
+      launchMpGame(mpSession);
+    } else if (duel) {
+      runDuel();
+    }
+  } else if (m.t === 'no') {
+    abortRound();
+    toast('Duel declined');
+    mpSession = null;
+    duel = null;
+    renderMpStage();
+  } else if (m.t === 'score' && mpSession && Number.isInteger(m.s) && m.s >= 0 && m.s <= 5) {
+    mpSession.oppMetric = m.s;
+    mpSession.oppLabel = m.s + '/5';
+    resolveMpSession();
+  } else if (m.t === 'score' && duel && Number.isInteger(m.s) && m.s >= 0 && m.s <= 5) {
+    duel.opp = m.s;
+    duelEnd();
+  }
+}
+
+function cview() {
+  const e = $('#clog');
+  if (e) {
+    e.replaceChildren(...chat.slice(-30).map(x => {
+      const line = document.createElement('div');
+      const isMine = String(x).startsWith('You:');
+      line.style.color = isMine ? 'var(--ac)' : 'var(--tx)';
+      line.textContent = String(x);
+      return line;
+    }));
+    e.scrollTop = 1e9;
+  }
+}
+
+function copyPin() {
+  try { navigator.clipboard.writeText(roomPin); toast('Room code ' + roomPin + ' copied'); } catch (e) { toast('Code: ' + roomPin); }
+}
+
+function renderHostRoomBox(statusText = '') {
+  const box = $('#cbox');
+  if (!box || !roomPin) return;
+  box.innerHTML = `
+    <p style="text-align:center">Share this 6-character room code with your friend (works over LAN &amp; online):</p>
+    <div class="room-code">${escHTML(roomPin)}</div>
+    <div class="row">
+      <button class="chip" onclick="copyPin()">Copy Code</button>
+      <button class="b" onclick="resetSameRoom()">🔁 Reset Room (Same Code)</button>
+      <button class="chip" onclick="mkRoom(true)">🎲 New Code</button>
+    </div>
+    <p id="rstat" class="res" style="opacity:.85">${escHTML(statusText || ('Waiting for friend in room ' + roomPin + '...'))}</p>`;
+}
+
+async function mkRoom(forceNewCode = false) {
+  const reuseCode = !forceNewCode && (roomPin || savedHostPin);
+  closeRoom(true);
+  const pin = reuseCode ? String(reuseCode).toUpperCase() : makeShortCode(6);
+  roomPin = pin;
+  savedHostPin = pin;
+  roomRole = 'host';
+  roomIceQueue = [];
+  roomAnswering = false;
+  roomRelayFallbackActive = false;
+  roomIceDone = false;
+  renderHostRoomBox((reuseCode ? 'Reopening room ' : 'Opening LAN & online channels for room ') + pin + '...');
+
+  try {
+    const conn = makePeerConnection();
+    pc = conn;
+    wire(conn.createDataChannel('g'));
+
+    conn.onconnectionstatechange = () => {
+      if (!conn || pc !== conn || !roomPin) return;
+      if (conn.connectionState === 'connecting') {
+        T('rstat', 'Peer signaling detected — establishing WebRTC link...');
+      } else if (conn.connectionState === 'failed' || conn.connectionState === 'disconnected') {
+        if (dc && dc.readyState === 'open') return;
+        activateOnlineRelayFallback(pin, 'host');
+      }
+    };
+
+    conn.onicecandidate = ev => {
+      if (ev.candidate && roomPin === pin && pc === conn) {
+        sendSignal(pin, { type: 'ice', candidate: ev.candidate });
+      } else if (!ev.candidate && roomPin === pin && pc === conn) {
+        roomIceDone = true;
+        if (conn.localDescription) {
+          sendSignal(pin, { type: 'offer', sdp: conn.localDescription, iceDone: true });
+        }
+      }
+    };
+
+    const offer = await conn.createOffer();
+    await conn.setLocalDescription(offer);
+    if (roomPin !== pin || pc !== conn) return;
+
+    if ('BroadcastChannel' in window) {
+      bcRoom = new BroadcastChannel('lv_room_' + pin);
+      bcRoom.onmessage = async ev => {
+        const msg = ev.data;
+        if (!msg || typeof msg !== 'object' || msg.from === 'host') return;
+        await handleHostSignal(msg);
+      };
+    }
+
+    const handleHostSignal = async msg => {
+      if (!pc || pc !== conn || roomPin !== pin) return;
+      if (msg.type === 'hello') {
+        if (conn.localDescription) {
+          sendSignal(pin, { type: 'offer', sdp: conn.localDescription, iceDone: roomIceDone });
+        }
+        if (roomRelayFallbackActive) {
+          sendSignal(pin, { type: 'app_pkt', payload: { t: 'hi', n: S.c } });
+        }
+        T('rstat', 'Friend detected in room ' + pin + ' — sending room offer...');
+      } else if (msg.type === 'relay_ready') {
+        activateOnlineRelayFallback(pin, 'host');
+      } else if (msg.type === 'answer' && msg.sdp) {
+        if (!conn.currentRemoteDescription && conn.signalingState !== 'stable') {
+          try {
+            T('rstat', 'Peer signaling detected — establishing WebRTC link...');
+            await conn.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+            await flushQueuedIce(conn);
+          } catch (e) {}
+        }
+      } else if (msg.type === 'ice' && msg.candidate) {
+        if (conn.remoteDescription) {
+          try { await conn.addIceCandidate(new RTCIceCandidate(msg.candidate)); } catch (e) {}
+        } else {
+          roomIceQueue.push(msg.candidate);
+        }
+      }
+    };
+
+    openRoomSignaling(pin, 'host', handleHostSignal);
+    sendSignal(pin, { type: 'offer', sdp: conn.localDescription, iceDone: roomIceDone });
+    waitForIceComplete(conn, 1500).then(() => {
+      if (roomPin === pin && pc === conn && conn.localDescription && (!dc || dc.readyState !== 'open')) {
+        sendSignal(pin, { type: 'offer', sdp: conn.localDescription, iceDone: true });
+      }
+    });
+    T('rstat', 'Waiting for friend in room ' + pin + '...');
+  } catch (e) {
+    roomRelayFallbackActive = true;
+    openRoomSignaling(pin, 'host', msg => {
+      if (msg && msg.type === 'hello') {
+        sendSignal(pin, { type: 'app_pkt', payload: { t: 'hi', n: S.c } });
+      }
+    });
+    T('rstat', 'Online room ' + pin + ' ready via relay.');
+  }
+}
+
+async function resetSameRoom() {
+  const targetPin = (roomPin || savedHostPin || '').toUpperCase();
+  if (!targetPin) return mkRoom(false);
+  savedHostPin = targetPin;
+  await mkRoom(false);
+  toast('Room ' + targetPin + ' reset with same code');
+}
+
+function joinUI(prefill = '') {
+  $('#cbox').innerHTML = `
+    <p style="text-align:center">Enter your friend's 6-character room code (LAN or Online):</p>
+    <div class="row">
+      <input id="pinIn" maxlength="7" value="${escHTML(prefill)}" placeholder="A7K9P2" style="text-transform:uppercase;text-align:center;font:900 22px monospace;letter-spacing:4px;width:180px" onkeydown="if(event.key==='Enter')doJoin()">
+      <button class="b" onclick="doJoin()">Join</button>
+    </div>
+    <p id="jstat" class="res"></p>
+    <div id="jretry" class="row"></div>`;
+  const inp = $('#pinIn');
+  if (inp) inp.focus();
+}
+
+async function doJoin(forcedPin) {
+  const pin = String(forcedPin ?? ($('#pinIn')?.value || '')).trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (pin.length < 5 || pin.length > 7) return toast('Enter a 5–7 character code');
+  closeRoom(true);
+  roomPin = pin;
+  roomRole = 'guest';
+  roomIceQueue = [];
+  roomAnswering = false;
+  roomRelayFallbackActive = false;
+  roomIceDone = false;
+  T('jstat', 'Searching for room ' + pin + '...');
+  const retryBox = $('#jretry');
+  if (retryBox) retryBox.innerHTML = '';
+
+  try {
+    const conn = makePeerConnection();
+    pc = conn;
+    conn.ondatachannel = e => wire(e.channel);
+
+    conn.onconnectionstatechange = () => {
+      if (!conn || pc !== conn || roomPin !== pin) return;
+      if (conn.connectionState === 'connecting') {
+        T('jstat', 'Peer signaling detected — establishing WebRTC link...');
+      } else if (conn.connectionState === 'failed' || conn.connectionState === 'disconnected') {
+        if (dc && dc.readyState === 'open') return;
+        activateOnlineRelayFallback(pin, 'guest');
+      }
+    };
+
+    conn.onicecandidate = ev => {
+      if (ev.candidate && roomPin === pin && pc === conn) {
+        sendSignal(pin, { type: 'ice', candidate: ev.candidate });
+      } else if (!ev.candidate && roomPin === pin && pc === conn) {
+        roomIceDone = true;
+        if (conn.localDescription) {
+          sendSignal(pin, { type: 'answer', sdp: conn.localDescription, iceDone: true });
+        }
+      }
+    };
+
+    const handleGuestSignal = async msg => {
+      if (!pc || pc !== conn || roomPin !== pin) return;
+      if ((msg.type === 'offer' || msg.type === 'room_announce') && msg.sdp && !conn.currentRemoteDescription && !roomAnswering) {
+        roomAnswering = true;
+        clearRoomTimeout();
+        T('jstat', 'Peer signaling detected — establishing WebRTC link...');
+        try {
+          await conn.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+          await flushQueuedIce(conn);
+          const ans = await conn.createAnswer();
+          await conn.setLocalDescription(ans);
+          sendSignal(pin, { type: 'answer', sdp: conn.localDescription, iceDone: roomIceDone });
+          waitForIceComplete(conn, 1500).then(() => {
+            if (roomPin === pin && pc === conn && conn.localDescription && (!dc || dc.readyState !== 'open')) {
+              sendSignal(pin, { type: 'answer', sdp: conn.localDescription, iceDone: true });
+            }
+          });
+          roomNegotiationTimer = trackTimeout(() => {
+            if (roomPin === pin && pc === conn && (!dc || dc.readyState !== 'open')) {
+              activateOnlineRelayFallback(pin, 'guest');
+            }
+          }, 4200);
+        } catch (e) {
+          roomAnswering = false;
+        }
+      } else if (msg.type === 'ice' && msg.candidate) {
+        if (conn.remoteDescription) {
+          try { await conn.addIceCandidate(new RTCIceCandidate(msg.candidate)); } catch (e) {}
+        } else {
+          roomIceQueue.push(msg.candidate);
+        }
+      }
+    };
+
+    if ('BroadcastChannel' in window) {
+      bcRoom = new BroadcastChannel('lv_room_' + pin);
+      bcRoom.onmessage = async ev => {
+        const msg = ev.data;
+        if (!msg || typeof msg !== 'object' || msg.from === 'guest') return;
+        await handleGuestSignal(msg);
+      };
+    }
+
+    openRoomSignaling(pin, 'guest', handleGuestSignal);
+    sendSignal(pin, { type: 'hello' });
+
+    roomConnectTimeout = trackTimeout(() => {
+      if (roomPin !== pin || pc !== conn) return;
+      if (dc && dc.readyState === 'open') return;
+      if (conn.connectionState === 'connected') return;
+      sendSignal(pin, { type: 'relay_ready' });
+      activateOnlineRelayFallback(pin, 'guest');
+      const rb = $('#jretry');
+      if (rb) {
+        rb.innerHTML = `<button class="chip" onclick="doJoin('${escHTML(pin)}')">🔄 Reconnect P2P</button>`;
+      }
+    }, 3500);
+  } catch (e) {
+    activateOnlineRelayFallback(pin, 'guest');
+  }
+}
+
+function csend() {
+  const i = $('#cm'), m = i.value.trim();
+  if (!m) return;
+  chat.push('You: ' + m);
+  send({ t: 'chat', n: S.c, m });
+  i.value = '';
+  cview();
+}
+
+const duelQs = () => shuf(TV).slice(0, 3).map(mkT).concat(shuf(FL).slice(0, 2).map(mkF));
+
+function setMpCat(cat) {
+  abortRound();
+  mpCat = cat;
+  const list = cat === 'all' ? MP_GAMES : MP_GAMES.filter(g => g.cat === cat);
+  if (list.length && !list.some(g => g.id === mpSelected)) {
+    mpSelected = list[0].id;
+  }
+  tConnect();
+}
+
+function selectMpGame(id) {
+  abortRound();
+  mpSelected = id;
+  document.querySelectorAll('.mp-tile').forEach(btn => {
+    btn.classList.toggle('on', btn.dataset.g === id);
+  });
+  const gObj = MP_GAMES.find(g => g.id === id);
+  const descEl = $('#mpSelectedDesc');
+  if (descEl && gObj) descEl.textContent = gObj.ic + ' ' + gObj.name + ' — ' + gObj.desc;
+}
+
+function buildGameSeed(gameId) {
+  if (gameId === 'duel') return { qs: duelQs() };
+  if (gameId === 'keno') {
+    const draw = [];
+    while (draw.length < 8) {
+      const n = 1 + Math.random() * 20 | 0;
+      if (!draw.includes(n)) draw.push(n);
+    }
+    return { draw };
+  }
+  if (gameId === 'coin') return { outcome: Math.random() < .5 ? 0 : 1 };
+  if (gameId === 'roulette') return { number: WH[Math.random() * 37 | 0] };
+  if (gameId === 'simon') return { seq: [...Array(5)].map(() => Math.random() * 4 | 0) };
+  return {};
+}
+
+function sendMpInvite() {
+  if (!isRoomTransportOpen()) return toast('Connect to a room first');
+  if (mpSession && mpSession.started) return toast('Finish the active match first');
+  const w = +($('#wg')?.value || 50);
+  if (P().clean < w) return toast('Not enough coins');
+  abortRound();
+  const sid = Math.random().toString(36).slice(2, 10);
+  const seed = buildGameSeed(mpSelected);
+  mpSession = {
+    sid,
+    game: mpSelected,
+    w,
+    seed,
+    started: false,
+    settled: false,
+    myMetric: null,
+    myLabel: '',
+    oppMetric: null,
+    oppLabel: ''
+  };
+  if (mpSelected === 'duel') {
+    send({ t: 'duel', w, qs: seed.qs, n: S.c, sid });
+  } else {
+    send({ t: 'mp_invite', game: mpSelected, w, seed, n: S.c, sid });
+  }
+  renderMpStage();
+}
+
+function acceptMpInvite() {
+  if (!mpIncoming) return;
+  const inc = mpIncoming;
+  mpIncoming = null;
+  if (P().clean < inc.w) {
+    send({ t: 'mp_decline' });
+    renderMpStage();
+    return toast('Not enough coins');
+  }
+  mpSession = {
+    sid: inc.sid || Math.random().toString(36).slice(2, 10),
+    game: inc.game,
+    w: inc.w,
+    seed: inc.seed || {},
+    qs: inc.qs,
+    started: true,
+    settled: false,
+    myMetric: null,
+    myLabel: '',
+    oppMetric: null,
+    oppLabel: ''
+  };
+  send(inc.game === 'duel' ? { t: 'ok' } : { t: 'mp_accept', sid: mpSession.sid });
+  launchMpGame(mpSession);
+}
+
+function declineMpInvite() {
+  abortRound();
+  mpIncoming = null;
+  send({ t: 'mp_decline' });
+  renderMpStage();
+}
+
+function abortMpMatchRefund() {
+  if (!mpSession) return;
+  const refund = mpSession.started && !mpSession.settled ? mpSession.w : 0;
+  abortRound();
+  if (refund > 0) {
+    P().clean += refund;
+    save();
+    refresh();
+    toast('Stake refunded (' + refund + ' 🪙)');
+  }
+  send({ t: 'mp_cancel', sid: mpSession.sid });
+  mpSession = null;
+  renderMpStage();
+}
+
+function submitMpScore(metric, label) {
+  if (!mpSession || mpSession.myMetric != null) return;
+  busy = 0;
+  mpSession.myMetric = Number(metric);
+  mpSession.myLabel = String(label || metric);
+  send({ t: 'mp_result', sid: mpSession.sid, game: mpSession.game, metric: mpSession.myMetric, label: mpSession.myLabel });
+  if (mpSession.oppMetric == null) {
+    const st = $('#mpArena');
+    if (st) {
+      st.insertAdjacentHTML('beforeend', `
+        <div class="mp-scorebar"><span>Your Result: ${escHTML(mpSession.myLabel)}</span><span>⏳ Waiting for ${escHTML(peer || 'opponent')}...</span></div>
+        <div class="row" id="mpWaitCancel" style="display:none"><button class="chip danger" onclick="abortMpMatchRefund()">Cancel &amp; Refund Stake</button></div>`);
+      trackTimeout(() => {
+        const wc = $('#mpWaitCancel');
+        if (wc && mpSession && !mpSession.settled) wc.style.display = 'flex';
+      }, 10000);
+    }
+  }
+  resolveMpSession();
+}
+
+function resolveMpSession() {
+  if (!mpSession || mpSession.settled || mpSession.myMetric == null || mpSession.oppMetric == null) return;
+  mpSession.settled = true;
+  abortRound();
+  const s = mpSession;
+  const gObj = MP_GAMES.find(g => g.id === s.game) || { name: 'Match' };
+  const lowerIsBetter = ['reaction', 'nrush'].includes(s.game);
+  const diff = lowerIsBetter ? (s.oppMetric - s.myMetric) : (s.myMetric - s.oppMetric);
+  const win = diff > 0;
+  const tie = Math.abs(diff) < 1e-6;
+
+  if (win) P().clean += s.w * 2;
+  else if (tie) P().clean += s.w;
+  save();
+  refresh();
+  rec('MP ' + gObj.name, win ? s.w : tie ? 0 : -s.w, win);
+
+  const st = $('#mpArena');
+  if (st) {
+    st.innerHTML = `
+      <div style="text-align:center">
+        <div class="big">${win ? '🏆' : tie ? '🤝' : '💥'}</div>
+        <h3>${gObj.name} — ${win ? 'YOU WIN!' : tie ? 'TIE GAME!' : 'YOU LOSE!'}</h3>
+        <p class="res ${win ? 'win' : tie ? '' : 'lose'}">${win ? '+' + s.w + ' 🪙 won' : tie ? 'Stakes returned (' + s.w + ' 🪙)' : '-' + s.w + ' 🪙 lost'}</p>
+        <div class="mp-scorebar">
+          <span>You: <b>${escHTML(s.myLabel)}</b></span>
+          <span>${escHTML(peer || 'Opponent')}: <b>${escHTML(s.oppLabel)}</b></span>
+        </div>
+        <button class="b" onclick="mpSession=null;renderMpStage()">Play Another Game</button>
+      </div>`;
+  }
+  win ? jingle(5) : tie ? snd(320, .2) : snd(140, .4, 'sawtooth', .12);
+  mpSession = null;
+}
+
+function launchMpGame(sess) {
+  const st = $('#mpArena');
+  if (!st) return;
+  P().clean -= sess.w;
+  save();
+  refresh();
+  const rid = startRound();
+  const gObj = MP_GAMES.find(g => g.id === sess.game);
+  st.innerHTML = `<div class="mp-scorebar"><span>${gObj ? gObj.ic + ' ' + gObj.name : 'Match'}</span><span>Pot: ${sess.w * 2} 🪙</span></div><div id="mpPlayArea"></div>`;
+  const area = $('#mpPlayArea');
+
+  if (sess.game === 'duel') {
+    const qs = sess.qs || (sess.seed && sess.seed.qs) || duelQs();
+    runQuiz(area, qs, null, sc => submitMpScore(sc, sc + '/5'), rid);
+  } else if (sess.game === 'blackjack') {
+    const h = [card(), card()];
+    const renderBj = () => {
+      const total = val(h);
+      area.innerHTML = `<div class="felt"><div class="ft">LIVE BLACKJACK · TARGET ≤ 21</div><div class="cards">${h.map(cd).join('')}</div><div class="ft">YOUR HAND: ${total}</div></div><div class="row"><button class="b" id="mpHit" ${total >= 21 ? 'disabled' : ''}>Hit</button><button class="chip" id="mpStand">Stand</button></div>`;
+      const finishBj = () => {
+        const finalVal = val(h);
+        const score = finalVal > 21 ? -1 : finalVal;
+        submitMpScore(score, finalVal > 21 ? 'BUST (' + finalVal + ')' : finalVal + ' pts');
+      };
+      $('#mpHit').onclick = () => {
+        if (rid !== roundId) return;
+        h.push(card());
+        snd(700, .05, 'triangle', .1);
+        if (val(h) >= 21) finishBj();
+        else renderBj();
+      };
+      $('#mpStand').onclick = () => {
+        if (rid !== roundId) return;
+        finishBj();
+      };
+    };
+    renderBj();
+  } else if (sess.game === 'slots') {
+    area.innerHTML = `<div class="sm"><div class="bn">MP SLOTS</div><div class="reels">${[0, 1, 2].map(i => `<div class="rl" id="mpr${i}"><i>🍒</i><i>🍋</i><i>🔔</i></div>`).join('')}<div class="pl"></div></div></div><p id="mpSlotTxt" class="res">Spinning...</p>`;
+    (async () => {
+      const r = [0, 1, 2].map(() => SY[Math.random() * 5 | 0]);
+      const stp = [8, 13, 18];
+      for (let f = 0; f <= 18; f++) {
+        if (rid !== roundId) return;
+        for (let i = 0; i < 3; i++) {
+          const e = $('#mpr' + i);
+          if (!e) return;
+          if (f < stp[i]) {
+            for (const x of e.children) x.textContent = SY[Math.random() * 5 | 0];
+          } else if (f === stp[i]) {
+            e.children[1].textContent = r[i];
+            snd(180, .08, 'square', .15);
+          }
+        }
+        await zz(80);
+      }
+      if (rid !== roundId) return;
+      const mult = r[0] === r[1] && r[1] === r[2] ? SM[r[0]] : r.filter(x => x === '🍒').length === 2 ? 1 : 0;
+      T('mpSlotTxt', r.join(' ') + ' (x' + mult + ')');
+      submitMpScore(mult, r.join(' ') + ' · x' + mult);
+    })();
+  } else if (sess.game === 'roulette') {
+    const winningNum = (sess.seed && typeof sess.seed.number === 'number') ? sess.seed.number : WH[Math.random() * 37 | 0];
+    const bets = [
+      ['red', '🔴 Red'],
+      ['black', '⚫ Black'],
+      ['even', 'Even'],
+      ['odd', 'Odd'],
+      ['low', '1–18'],
+      ['high', '19–36']
+    ];
+    area.innerHTML = `<p class="res">Shared wheel ready! Pick your bet, then spin.</p><div class="row">${bets.map(([k, lbl]) => `<button class="chip mp-rb" data-k="${k}">${lbl}</button>`).join('')}</div><div class="row"><button class="b" id="mpRSpin">🎡 Spin</button></div><p id="mpRRes" class="res"></p>`;
+    let picked = 'red';
+    area.querySelectorAll('.mp-rb').forEach(b => {
+      if (b.dataset.k === picked) b.classList.add('on');
+      b.onclick = () => {
+        picked = b.dataset.k;
+        area.querySelectorAll('.mp-rb').forEach(x => x.classList.toggle('on', x === b));
+      };
+    });
+    $('#mpRSpin').onclick = async () => {
+      if (rid !== roundId) return;
+      $('#mpRSpin').disabled = true;
+      T('mpRRes', 'Wheel spinning...');
+      await zz(900);
+      if (rid !== roundId) return;
+      const pay = rpay(picked, winningNum);
+      const colorIc = winningNum === 0 ? '🟢' : RED.includes(winningNum) ? '🔴' : '⚫';
+      T('mpRRes', winningNum + ' ' + colorIc + ' · Payout x' + pay);
+      submitMpScore(pay, winningNum + ' ' + colorIc + ' (x' + pay + ')');
+    };
+  } else if (sess.game === 'coin') {
+    const outcome = (sess.seed && (sess.seed.outcome === 0 || sess.seed.outcome === 1)) ? sess.seed.outcome : (Math.random() < .5 ? 0 : 1);
+    area.innerHTML = `<div class="cstage" style="height:150px"><div class="cn" id="mpCn">👑</div></div><div class="row"><button class="b" id="mpH">👑 Heads</button><button class="b" id="mpT">🦅 Tails</button></div><p id="mpCRes" class="res"></p>`;
+    const playCoin = async choice => {
+      if (rid !== roundId) return;
+      $('#mpH').disabled = true;
+      $('#mpT').disabled = true;
+      const cn = $('#mpCn');
+      if (cn) {
+        cn.textContent = outcome ? '🦅' : '👑';
+        try {
+          await cn.animate([
+            { transform: 'rotateY(0deg) scale(1)' },
+            { transform: 'rotateY(1080deg) scale(1.25)' }
+          ], { duration: 900 }).finished;
+        } catch (e) {}
+      }
+      if (rid !== roundId) return;
+      const hit = choice === outcome ? 1 : 0;
+      const sideName = outcome ? 'Tails' : 'Heads';
+      T('mpCRes', sideName + (hit ? ' — Matched!' : ' — Missed'));
+      submitMpScore(hit, (choice ? 'Tails' : 'Heads') + ' → ' + sideName + (hit ? ' ✓' : ' ✗'));
+    };
+    $('#mpH').onclick = () => playCoin(0);
+    $('#mpT').onclick = () => playCoin(1);
+  } else if (sess.game === 'plinko') {
+    area.innerHTML = `<p class="res">Drop your Plinko ball!</p><div class="row"><button class="b" id="mpDrop">🔻 Drop Ball</button></div><p id="mpPRes" class="res"></p>`;
+    $('#mpDrop').onclick = async () => {
+      if (rid !== roundId) return;
+      $('#mpDrop').disabled = true;
+      let k = 0;
+      for (let s = 0; s < 8; s++) {
+        k += Math.random() < .5 ? 1 : 0;
+        snd(380 + s * 50, .04, 'triangle', .08);
+        await zz(110);
+        if (rid !== roundId) return;
+      }
+      const mult = PM[k];
+      T('mpPRes', 'Landed on x' + mult);
+      submitMpScore(mult, 'x' + mult);
+    };
+  } else if (sess.game === 'keno') {
+    const draw = (sess.seed && Array.isArray(sess.seed.draw) && sess.seed.draw.length === 8) ? sess.seed.draw : (() => {
+      const d = [];
+      while (d.length < 8) { const n = 1 + Math.random() * 20 | 0; if (!d.includes(n)) d.push(n); }
+      return d;
+    })();
+    const chosen = [];
+    area.innerHTML = `<p class="res" id="mpKInfo">Pick 5 numbers (0/5)</p><div class="kg">${[...Array(20)].map((_, i) => `<button class="kn mp-kn" data-n="${i + 1}">${i + 1}</button>`).join('')}</div><div class="row"><button class="b" id="mpKGo" disabled>Lock In</button></div>`;
+    area.querySelectorAll('.mp-kn').forEach(b => {
+      b.onclick = () => {
+        const n = +b.dataset.n;
+        const idx = chosen.indexOf(n);
+        if (idx >= 0) { chosen.splice(idx, 1); b.classList.remove('sel'); }
+        else if (chosen.length < 5) { chosen.push(n); b.classList.add('sel'); }
+        T('mpKInfo', 'Pick 5 numbers (' + chosen.length + '/5)');
+        $('#mpKGo').disabled = chosen.length !== 5;
+      };
+    });
+    $('#mpKGo').onclick = () => {
+      if (rid !== roundId || chosen.length !== 5) return;
+      const hits = chosen.filter(n => draw.includes(n)).length;
+      submitMpScore(hits, hits + '/5 hits');
+    };
+  } else if (sess.game === 'poker') {
+    const d = deck();
+    let h = d.splice(0, 5);
+    const held = [false, false, false, false, false];
+    const renderMpPoker = () => {
+      area.innerHTML = `<div class="felt"><div class="cards">${h.map((c, i) => `<span class="cd big ${'♥♦'.includes(c.s) ? 'rd' : ''} ${held[i] ? 'hold' : ''}" data-i="${i}">${({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[c.r] || c.r) + c.s}</span>`).join('')}</div></div><p class="res">Tap cards to hold, then Draw</p><div class="row"><button class="b" id="mpPkDraw">Draw Hand</button></div>`;
+      area.querySelectorAll('.cd').forEach(elCd => {
+        elCd.onclick = () => {
+          const i = +elCd.dataset.i;
+          held[i] = !held[i];
+          renderMpPoker();
+        };
+      });
+      $('#mpPkDraw').onclick = () => {
+        if (rid !== roundId) return;
+        h = h.map((c, i) => held[i] ? c : d.pop());
+        const [handName, mult] = pe(h);
+        submitMpScore(mult, handName + ' (x' + mult + ')');
+      };
+    };
+    renderMpPoker();
+  } else if (sess.game === 'reaction') {
+    (async () => {
+      const ms = await react(area, 5000, rid);
+      if (rid !== roundId) return;
+      if (ms == null) submitMpScore(9999, 'Too early / Slow');
+      else submitMpScore(Math.round(ms), Math.round(ms) + ' ms');
+    })();
+  } else if (sess.game === 'skill') {
+    (async () => {
+      const c = await needleP(area, 22, 2.2, rid);
+      if (rid !== roundId) return;
+      const pts = Math.round(c * 100);
+      submitMpScore(pts, pts + ' acc');
+    })();
+  } else if (sess.game === 'stroop') {
+    const C = [['RED', '#ff4d6d'], ['BLUE', '#2bb8ff'], ['GREEN', '#00ffa3'], ['YELLOW', '#ffd24a']];
+    let left = 8, sc = 0, targetKey;
+    const drawWord = () => {
+      if (rid !== roundId) return;
+      const w = C[Math.random() * 4 | 0];
+      targetKey = C[Math.random() * 4 | 0];
+      area.innerHTML = `<p class="res" id="mpStHud">${left}s · Score ${sc}</p><div class="big" style="color:${targetKey[1]};font-weight:900">${w[0]}</div><div class="qg">${C.map(x => `<button class="qb mp-st-b" data-n="${x[0]}">${x[0]}</button>`).join('')}</div>`;
+      area.querySelectorAll('.mp-st-b').forEach(b => {
+        b.onclick = () => {
+          if (rid !== roundId) return;
+          if (b.dataset.n === targetKey[0]) { sc++; snd(620 + sc * 25, .06, 'triangle', .12); }
+          else { sc = Math.max(0, sc - 1); snd(140, .12, 'square', .1); }
+          drawWord();
+        };
+      });
+    };
+    drawWord();
+    const iv = trackInterval(() => {
+      if (rid !== roundId) { clearInterval(iv); return; }
+      left--;
+      T('mpStHud', left + 's · Score ' + sc);
+      if (left <= 0) {
+        clearInterval(iv);
+        submitMpScore(sc, sc + ' pts');
+      }
+    }, 1000);
+  } else if (sess.game === 'nrush') {
+    let cur = 1;
+    const t0 = performance.now();
+    area.innerHTML = `<p class="res">Tap 1 → 9 fast!</p><div class="kg" style="grid-template-columns:repeat(3,1fr)">${shuf([1, 2, 3, 4, 5, 6, 7, 8, 9]).map(v => `<button class="kn mp-nr-b" style="padding:18px 0;font-size:18px" data-v="${v}">${v}</button>`).join('')}</div>`;
+    area.querySelectorAll('.mp-nr-b').forEach(b => {
+      b.onclick = () => {
+        if (rid !== roundId) return;
+        if (+b.dataset.v !== cur) { snd(140, .12, 'square', .1); return; }
+        b.classList.add('hit');
+        b.disabled = true;
+        snd(500 + cur * 55, .07, 'triangle', .12);
+        if (cur++ === 9) {
+          const sec = +((performance.now() - t0) / 1000).toFixed(2);
+          submitMpScore(sec, sec + 's');
+        }
+      };
+    });
+  } else if (sess.game === 'simon') {
+    const seq = (sess.seed && Array.isArray(sess.seed.seq) && sess.seed.seq.length) ? sess.seed.seq : [...Array(5)].map(() => Math.random() * 4 | 0);
+    area.innerHTML = `<div class="pads">${[0, 1, 2, 3].map(i => `<button class="pad p${i}" data-i="${i}"></button>`).join('')}</div><p id="mpSimTxt" class="res">Watch sequence...</p>`;
+    const pads = [...area.querySelectorAll('.pad')];
+    (async () => {
+      for (const idx of seq) {
+        await zz(380);
+        if (rid !== roundId) return;
+        pads[idx].classList.add('lit');
+        snd(320 + idx * 110, .25);
+        await zz(300);
+        if (rid !== roundId) return;
+        pads[idx].classList.remove('lit');
+      }
+      if (rid !== roundId) return;
+      T('mpSimTxt', 'Repeat all ' + seq.length + ' pads!');
+      let step = 0, hits = 0, finished = false;
+      const doneSimon = reason => {
+        if (finished || rid !== roundId) return;
+        finished = true;
+        submitMpScore(hits, hits + '/' + seq.length + (reason ? ' (' + reason + ')' : ''));
+      };
+      onAbort(() => doneSimon('aborted'));
+      pads.forEach((p, idx) => {
+        p.onclick = () => {
+          if (finished || rid !== roundId) return;
+          p.classList.add('lit');
+          trackTimeout(() => p.classList.remove('lit'), 180);
+          if (idx === seq[step]) {
+            hits++;
+            step++;
+            snd(420 + step * 60, .1, 'triangle', .14);
+            if (step === seq.length) doneSimon('perfect');
+          } else {
+            snd(140, .25, 'sawtooth', .14);
+            doneSimon('miss');
+          }
+        };
+      });
+    })();
+  } else if (sess.game === 'aim') {
+    let hits = 0, left = 8;
+    area.innerHTML = `<p class="res" id="mpAimHud">8s · Hits: 0</p><div id="mpAimBox" style="position:relative;height:210px;background:radial-gradient(#1c1c3a,#050510);border-radius:12px;overflow:hidden"></div>`;
+    const box = $('#mpAimBox');
+    const spawnDot = () => {
+      if (rid !== roundId || !box) return;
+      box.innerHTML = '';
+      const dot = document.createElement('button');
+      dot.className = 'tg';
+      dot.style.cssText = `width:38px;height:38px;left:${Math.max(4, Math.random() * (box.clientWidth - 44))}px;top:${Math.max(4, Math.random() * (box.clientHeight - 44))}px`;
+      dot.onpointerdown = e => {
+        e.stopPropagation();
+        if (rid !== roundId) return;
+        hits++;
+        snd(550 + hits * 35, .06, 'triangle', .14);
+        T('mpAimHud', left + 's · Hits: ' + hits);
+        spawnDot();
+      };
+      box.appendChild(dot);
+    };
+    spawnDot();
+    const iv = trackInterval(() => {
+      if (rid !== roundId) { clearInterval(iv); return; }
+      left--;
+      T('mpAimHud', left + 's · Hits: ' + hits);
+      if (left <= 0) {
+        clearInterval(iv);
+        submitMpScore(hits, hits + ' hits');
+      }
+    }, 1000);
+  }
+}
+
+function renderMpStage() {
+  const wrap = $('#mpStageWrap');
+  if (!wrap) return;
+  if (mpIncoming) {
+    const gObj = MP_GAMES.find(g => g.id === mpIncoming.game) || { ic: '🎮', name: 'Game' };
+    wrap.innerHTML = `<div class="mp-stage"><p class="res">📩 <b>${escHTML(mpIncoming.from)}</b> invited you to <b>${gObj.ic} ${escHTML(mpIncoming.name)}</b> for <b>${mpIncoming.w} 🪙</b> each (Pot: ${mpIncoming.w * 2} 🪙).</p><div class="row"><button class="b" onclick="acceptMpInvite()">Accept &amp; Play</button><button class="chip danger" onclick="declineMpInvite()">Decline</button></div><div id="mpArena"></div></div>`;
+    return;
+  }
+  if (mpSession && !mpSession.started) {
+    const gObj = MP_GAMES.find(g => g.id === mpSession.game) || { ic: '🎮', name: 'Game' };
+    wrap.innerHTML = `<div class="mp-stage"><p class="res">⏳ Waiting for <b>${escHTML(peer || 'friend')}</b> to accept <b>${gObj.ic} ${escHTML(gObj.name)}</b> (${mpSession.w} 🪙)...</p><div class="row"><button class="chip" onclick="abortRound();mpSession=null;renderMpStage()">Cancel Invite</button></div><div id="mpArena"></div></div>`;
+    return;
+  }
+  if (mpSession && mpSession.started) {
+    wrap.innerHTML = `<div class="mp-stage"><div id="mpArena"></div></div>`;
+    return;
+  }
+  wrap.innerHTML = `<div class="mp-stage"><div id="mpArena"><p style="text-align:center;opacity:.75;margin:4px 0">Select any casino or mini-game above, pick a stake, and send a match invite.</p></div></div>`;
+}
+
+function disconnectRoom() {
+  closeRoom(true);
+  tConnect();
+}
+
+function tConnect() {
+  const on = isRoomTransportOpen();
+  const linkLabel = (dc && dc.readyState === 'open') ? 'P2P' : (roomRelayFallbackActive ? 'Online Relay' : 'Room');
+  const filteredGames = mpCat === 'all'
+    ? [...MP_GAMES.filter(g => g.cat === 'casino'), ...MP_GAMES.filter(g => g.cat !== 'casino')]
+    : MP_GAMES.filter(g => g.cat === mpCat);
+  const activeGame = MP_GAMES.find(g => g.id === mpSelected) || MP_GAMES[0];
+
+  $('#main').innerHTML = `
+    <div class="card"><h3>🌐 Connect</h3>
+      <p class="res">${on ? '🟢 Connected to ' + escHTML(peer || 'friend') + ' (' + linkLabel + ')' : roomPin ? '🟡 Room ' + escHTML(roomPin) + ' active' : '⚪ Not connected'}</p>
+      ${on ? `
+        <div class="mp-banner">🎰 <b>All 7 Casino Games Ready:</b> Blackjack, Lucky Slots, Roulette, Coin Flip, Plinko, Keno &amp; Video Poker</div>
+        <div class="mp-cat">
+          <button class="chip ${mpCat === 'casino' ? 'on' : ''}" onclick="setMpCat('casino')">🎰 Casino (7)</button>
+          <button class="chip ${mpCat === 'all' ? 'on' : ''}" onclick="setMpCat('all')">All (${MP_GAMES.length})</button>
+          <button class="chip ${mpCat === 'arcade' ? 'on' : ''}" onclick="setMpCat('arcade')">🎮 Skill, Aim &amp; Reflex (6)</button>
+          <button class="chip ${mpCat === 'quiz' ? 'on' : ''}" onclick="setMpCat('quiz')">🧠 Quiz (1)</button>
+        </div>
+        <div class="mp-picker">
+          ${filteredGames.map(g => `<button class="mp-tile ${g.id === mpSelected ? 'on' : ''}" data-g="${g.id}" onclick="selectMpGame('${g.id}')"><b>${g.ic}</b>${escHTML(g.name)}${g.cat === 'casino' ? '<span class="mp-tag">CASINO</span>' : ''}</button>`).join('')}
+        </div>
+        <p id="mpSelectedDesc" class="res" style="font-size:13px;opacity:.85">${activeGame.ic} ${escHTML(activeGame.name)} — ${escHTML(activeGame.desc)}</p>
+        <div class="row">
+          <span style="font-size:13px;font-weight:700">Stake:</span>
+          <select id="wg">${[50, 100, 250].map(w => `<option value="${w}">${w} 🪙</option>`).join('')}</select>
+          <button class="b" onclick="sendMpInvite()">🚀 Start Game</button>
+        </div>
+        <div id="mpStageWrap"></div>
+        <hr style="border:0;border-top:1px solid var(--bd2);margin:12px 0">
+        <h3>💬 Room Chat</h3>
+        <div id="clog" class="card" style="height:100px;overflow:auto;font-size:13px;margin:6px 0"></div>
+        <div class="row"><input id="cm" placeholder="Message" style="flex:1" onkeydown="if(event.key==='Enter')csend()"><button class="b" onclick="csend()">Send</button></div>
+        <div class="row" style="margin-top:10px">
+          <button class="b" onclick="resetSameRoom()">🔁 Reset Room (Same Code)</button>
+          <button class="chip danger" onclick="disconnectRoom()">Disconnect</button>
+        </div>` : `
+        <p>Create a room to get a short 6-character code, or enter a friend's room code to connect over LAN or online, chat, and play all 7 casino games and mini-games together.</p>
+        <div class="row">
+          <button class="b" onclick="mkRoom(false)">${savedHostPin ? 'Reopen ' + escHTML(savedHostPin) : 'Create room'}</button>
+          <button class="chip" onclick="joinUI()">Join room</button>
+          ${savedHostPin ? `<button class="chip" onclick="mkRoom(true)">🎲 New Code</button>` : ''}
+          <button class="chip danger" onclick="disconnectRoom()">Reset Room</button>
+        </div>
+        <p class="mp-mode-note">Supports local tabs/LAN plus cross-network online signaling with automatic online relay fallback.</p>
+        <div id="cbox"></div>`}
+    </div>
+    <div class="card"><h3>👥 Players on this device</h3><p>${Object.keys(S.p).map(escHTML).join(', ')}</p></div>`;
+  if (on) {
+    renderMpStage();
+    cview();
+  } else if (roomPin && pc && pc.localDescription) {
+    renderHostRoomBox('Waiting for friend in room ' + roomPin + '...');
+  }
+}
+
+/* ---------- PROFILE & SETTINGS ---------- */
+function pfile(inp) {
+  const f = inp.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = c.height = 96;
+      const s = Math.min(im.width, im.height);
+      c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 96, 96);
+      P().av = c.toDataURL('image/jpeg', .8);
+      save();
+      refresh();
+      tProfile();
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+function pname() {
+  const n = $('#pn').value.trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14);
+  if (!n || n === S.c) return;
+  if (S.p[n]) return toast('Name taken');
+  S.p[n] = S.p[S.c];
+  delete S.p[S.c];
+  S.c = n;
+  save();
+  refresh();
+  tProfile();
+}
+function setAvatarEmoji(e) {
+  P().em = e;
+  P().av = null;
+  save();
+  refresh();
+  tProfile();
+}
+function tProfile() {
+  const p = P(), s = p.st, k = Object.keys(s);
+  let n = 0, w = 0, nt = 0;
+  k.forEach(g => { n += s[g].plays; w += s[g].wins; nt += s[g].net; });
+  const lv = 1 + Math.floor(Math.sqrt(n));
+  const f = (n - (lv - 1) ** 2) / (lv ** 2 - (lv - 1) ** 2);
+  const doneQuests = Object.keys(p.qc || {}).length;
+
+  $('#main').innerHTML = `
+    <div class="card" style="text-align:center">
+      <div class="av" style="width:90px;height:90px;font-size:50px;margin:auto">${avh(p)}</div>
+      <h3 style="font-size:22px;margin-top:8px">${escHTML(S.c)}</h3>
+      <p>Level ${lv} · Quests ${doneQuests}/${QUEST_DEFS.length}</p>
+      <div class="pbar"><i style="width:${f * 100}%"></i></div>
+      <div class="row"><input id="pn" value="${escHTML(S.c)}" maxlength="14" onkeydown="if(event.key==='Enter')pname()"><button class="b" onclick="pname()">Rename</button></div>
+      <div class="row"><label class="b" style="cursor:pointer">📷 Upload picture<input type="file" accept="image/*" hidden onchange="pfile(this)"></label></div>
+      <div class="row" id="avrow"></div>
+    </div>
+    <div class="st3">
+      <div><b>${p.clean.toLocaleString()}</b>🪙 Coins</div>
+      <div><b>${p.dirty.toLocaleString()}</b>💵 Dirty</div>
+      <div><b>${n}</b>Rounds</div>
+      <div><b>${n ? Math.round(w / n * 100) : 0}%</b>Win rate</div>
+      <div><b>${nt}</b>Net</div>
+      <div><b>${p.wl || 0}</b>Washer Lv</div>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>Game</th><th>Plays</th><th>Win%</th><th>Net</th></tr>
+        ${k.map(g => `<tr><td>${escHTML(g)}</td><td>${s[g].plays}</td><td>${Math.round(s[g].wins / s[g].plays * 100)}%</td><td style="color:var(--${s[g].net < 0 ? 'bad' : 'ok'})">${s[g].net}</td></tr>`).join('') || '<tr><td colspan="4">Nothing yet. Go play!</td></tr>'}
+      </table>
+    </div>`;
+
+  const avrow = $('#avrow');
+  AVATARS.forEach(e => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = e;
+    b.onclick = () => setAvatarEmoji(e);
+    avrow.appendChild(b);
+  });
+}
+
+/* ---------- SETTINGS & GYRO CHEAT MENU ---------- */
+let cheatSubTab = 'presets'; // 'presets' | 'custom'
+let cheatCurrency = 'clean'; // 'clean' | 'dirty'
+let gyroCheatUnlocked = false;
+let gyroPassPromptOpen = false;
+let selectedGiftTarget = ''; // '' | '__PEER__' | local player name
+let giftCurrency = 'clean'; // 'clean' | 'dirty'
+let confirmResetFlag = false;
+let confirmDelPlayer = '';
+
+function openGyroPassPrompt() {
+  if (S.c !== 'GYRO') return;
+  gyroPassPromptOpen = true;
+  tSettings();
+  const inp = $('#gyroPassInput');
+  if (inp) inp.focus();
+}
+
+function closeGyroPassPrompt() {
+  gyroPassPromptOpen = false;
+  tSettings();
+}
+
+function unlockGyroCheat() {
+  if (S.c !== 'GYRO') return;
+  const inp = $('#gyroPassInput');
+  const val = inp ? inp.value : '';
+  if (val === 'xQc') {
+    gyroCheatUnlocked = true;
+    gyroPassPromptOpen = false;
+    jingle(4);
+    toast('🔓 Cheat menu unlocked for GYRO');
+    tSettings();
+  } else {
+    snd(140, .25, 'sawtooth', .15);
+    toast('❌ Incorrect password');
+    if (inp) {
+      inp.value = '';
+      inp.focus();
+    }
+  }
+}
+
+function lockGyroCheat() {
+  gyroCheatUnlocked = false;
+  gyroPassPromptOpen = false;
+  selectedGiftTarget = '';
+  giftCurrency = 'clean';
+  snd(320, .12, 'triangle', .12);
+  toast('🔒 Cheat menu locked');
+  tSettings();
+}
+
+function setTheme(k) {
+  S.t = k;
+  save();
+  refresh();
+  tSettings();
+}
+function addP() {
+  const n = $('#nn').value.trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14);
+  if (!n || S.p[n]) return toast('Pick a new name');
+  S.p[n] = mk();
+  switchPlayer(n);
+}
+function delP(n) {
+  if (Object.keys(S.p).length < 2) return toast('Keep at least one player');
+  if (confirmDelPlayer !== n) {
+    confirmDelPlayer = n;
+    tSettings();
+    trackTimeout(() => { if (confirmDelPlayer === n) { confirmDelPlayer = ''; if (tab === 'settings') tSettings(); } }, 3000);
+    return toast('Tap Delete again to confirm');
+  }
+  confirmDelPlayer = '';
+  delete S.p[n];
+  if (S.c === n) S.c = Object.keys(S.p)[0];
+  save();
+  refresh();
+  tSettings();
+  toast('Deleted ' + n);
+}
+function resetCurrentPlayer() {
+  if (!confirmResetFlag) {
+    confirmResetFlag = true;
+    tSettings();
+    trackTimeout(() => { if (confirmResetFlag) { confirmResetFlag = false; if (tab === 'settings') tSettings(); } }, 3000);
+    return toast('Tap Reset again to confirm');
+  }
+  confirmResetFlag = false;
+  S.p[S.c] = mk();
+  save();
+  refresh();
+  tSettings();
+  toast('Player reset');
+}
+function cheatGiveCoins(amount) {
+  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
+  const val = Math.floor(Number(amount));
+  if (!Number.isFinite(val) || val <= 0) return toast('Enter a valid positive number');
+  if (cheatCurrency === 'dirty') {
+    P().dirty += val;
+    save();
+    refresh();
+    fx.cash();
+    toast('+' + val.toLocaleString() + ' 💵 added to GYRO');
+  } else {
+    P().clean += val;
+    save();
+    refresh();
+    fx.cash();
+    toast('+' + val.toLocaleString() + ' 🪙 added to GYRO');
+  }
+}
+function cheatCustomGive() {
+  const inp = $('#cheatCustomAmt');
+  if (!inp) return;
+  cheatGiveCoins(inp.value);
+  inp.value = '';
+}
+function setCheatSubTab(t) {
+  cheatSubTab = t;
+  tSettings();
+}
+function setCheatCurrency(cur) {
+  cheatCurrency = cur === 'dirty' ? 'dirty' : 'clean';
+  tSettings();
+}
+function setGiftCurrency(cur) {
+  giftCurrency = cur === 'dirty' ? 'dirty' : 'clean';
+  tSettings();
+}
+function selectGiftPlayer(targetKey) {
+  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return;
+  selectedGiftTarget = selectedGiftTarget === targetKey ? '' : targetKey;
+  tSettings();
+  if (selectedGiftTarget) {
+    const inp = $('#giftCustomAmt');
+    if (inp) inp.focus();
+  }
+}
+function giftCoinsToPlayer(amount) {
+  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
+  if (!selectedGiftTarget) return toast('Tap a player name first');
+  const val = Math.floor(Number(amount));
+  if (!Number.isFinite(val) || val <= 0) return toast('Enter a valid positive number');
+  const isDirty = giftCurrency === 'dirty';
+  const sym = isDirty ? '💵' : '🪙';
+
+  if (selectedGiftTarget === '__PEER__') {
+    if (!isRoomTransportOpen()) return toast('Connected friend is offline');
+    send({ t: isDirty ? 'cheat_gift_dirty' : 'cheat_gift_coins', amt: val, from: 'GYRO' });
+    fx.cash();
+    toast('🎁 Sent +' + val.toLocaleString() + ' ' + sym + ' to ' + (peer || 'connected player'));
+  } else {
+    if (!S.p[selectedGiftTarget]) return toast('Player not found');
+    if (isDirty) S.p[selectedGiftTarget].dirty += val;
+    else S.p[selectedGiftTarget].clean += val;
+    if (isRoomTransportOpen()) {
+      send({ t: isDirty ? 'cheat_gift_dirty' : 'cheat_gift_coins', to: selectedGiftTarget, amt: val, from: 'GYRO' });
+    }
+    save();
+    refresh();
+    fx.cash();
+    toast('🎁 Gave +' + val.toLocaleString() + ' ' + sym + ' to ' + selectedGiftTarget);
+    tSettings();
+  }
+}
+function cheatRemoteAction(type) {
+  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
+  const connected = isRoomTransportOpen();
+  if (!connected) return toast('No connected player right now');
+  if (type === 'coins') {
+    send({ t: 'cheat_reset_coins' });
+    snd(650, .12, 'square', .15);
+    toast('Reset coins for ' + (peer || 'connected player'));
+  } else if (type === 'all') {
+    send({ t: 'cheat_reset_all' });
+    snd(520, .18, 'square', .15);
+    toast('Reset everything for ' + (peer || 'connected player'));
+  }
+}
+
+function tSettings() {
+  const isGyro = S.c === 'GYRO';
+  const connected = isRoomTransportOpen();
+  const otherLocalPlayers = Object.keys(S.p).filter(n => n !== 'GYRO');
+  const targetLabel = selectedGiftTarget === '__PEER__' ? (peer || 'Connected Friend') : selectedGiftTarget;
+  const selfSym = cheatCurrency === 'dirty' ? '💵' : '🪙';
+  const giftSym = giftCurrency === 'dirty' ? '💵' : '🪙';
+
+  $('#main').innerHTML = `
+    <div class="card"><h3>🎨 Theme &amp; Sound</h3>
+      <div class="row">${THEMES.map(([k, l]) => `<button class="chip ${S.t === k ? 'on' : ''}" onclick="setTheme('${k}')">${l}</button>`).join('')}</div>
+      <div class="row" style="justify-content:flex-start"><button class="chip ${!S.muted ? 'on' : ''}" onclick="toggleMute()">${S.muted ? '🔇 Sound: Muted' : '🔊 Sound: Enabled'}</button></div>
+    </div>
+    <div class="card"><h3>👥 Players</h3>
+      <div id="plist"></div>
+      <div class="row"><input id="nn" placeholder="New username" maxlength="14" onkeydown="if(event.key==='Enter')addP()"><button class="b" onclick="addP()">Add</button></div>
+    </div>
+    <div class="card"><h3>⚠️ Data</h3>
+      <div class="row"><button class="chip danger ${confirmResetFlag ? 'confirming' : ''}" onclick="resetCurrentPlayer()">${confirmResetFlag ? 'Confirm Reset Current Player?' : 'Reset current player'}</button></div>
+      <p style="opacity:.6">To install: Chrome menu, then Add to Home screen or Install app.</p>
+    </div>
+    ${isGyro ? (!gyroCheatUnlocked ? `
+    <div class="card cheat-card">
+      <h3>🔐 Cheat Menu Locked <span class="cheat-badge">GYRO ONLY</span></h3>
+      <p style="font-size:13px;opacity:.85">Password required to access the GYRO cheat menu.</p>
+      <div class="row" style="justify-content:flex-start;margin-top:10px">
+        <button class="b" onclick="openGyroPassPrompt()">🔑 Password</button>
+      </div>
+      ${gyroPassPromptOpen ? `
+        <div class="row" style="margin-top:10px">
+          <input id="gyroPassInput" type="password" placeholder="Enter password..." style="flex:1" onkeydown="if(event.key==='Enter')unlockGyroCheat()">
+          <button class="b" onclick="unlockGyroCheat()">Unlock</button>
+          <button class="chip" onclick="closeGyroPassPrompt()">Cancel</button>
+        </div>
+      ` : ''}
+    </div>
+    ` : `
+    <div class="card cheat-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <h3 style="margin:0">⚡ Cheat Mode <span class="cheat-badge">GYRO ONLY</span></h3>
+        <button class="chip" onclick="lockGyroCheat()">🔒 Lock</button>
+      </div>
+      <p style="font-size:13px;opacity:.85">Instant coin injection, gifting to players &amp; connected player controls.</p>
+      <div class="row" style="justify-content:flex-start;margin-top:10px">
+        <button class="chip ${cheatCurrency === 'clean' ? 'on' : ''}" onclick="setCheatCurrency('clean')">🪙 Coins</button>
+        <button class="chip ${cheatCurrency === 'dirty' ? 'on' : ''}" onclick="setCheatCurrency('dirty')">💵 Dirty Money</button>
+        <button class="chip ${cheatSubTab === 'presets' ? 'on' : ''}" onclick="setCheatSubTab('presets')">⚡ Presets</button>
+        <button class="chip ${cheatSubTab === 'custom' ? 'on' : ''}" onclick="setCheatSubTab('custom')">✏️ Custom Amount</button>
+      </div>
+      ${cheatSubTab === 'presets' ? `
+        <div class="row">
+          <button class="b" onclick="cheatGiveCoins(500)">+500 ${selfSym}</button>
+          <button class="b" onclick="cheatGiveCoins(2500)">+2,500 ${selfSym}</button>
+          <button class="b" onclick="cheatGiveCoins(10000)">+10,000 ${selfSym}</button>
+          <button class="b" onclick="cheatGiveCoins(100000)">+100,000 ${selfSym}</button>
+        </div>
+      ` : `
+        <div class="row">
+          <input id="cheatCustomAmt" type="number" min="1" step="1" placeholder="Enter ${cheatCurrency === 'dirty' ? 'dirty money' : 'coin'} amount..." style="flex:1" onkeydown="if(event.key==='Enter')cheatCustomGive()">
+          <button class="b" onclick="cheatCustomGive()">Give</button>
+        </div>
+      `}
+      <hr style="border:0;border-top:1px solid var(--bd2);margin:12px 0">
+      <h3>🎁 Gift Coins or Dirty Money to Other Players</h3>
+      <p style="font-size:13px;opacity:.85">Tap a player's name to open buttons:</p>
+      <div class="mp-target-list">
+        ${otherLocalPlayers.map(n => `<button class="mp-target-btn ${selectedGiftTarget === n ? 'on' : ''}" onclick="selectGiftPlayer('${escHTML(n)}')">👤 ${escHTML(n)} <span style="opacity:.75">(${S.p[n].clean} 🪙 · ${S.p[n].dirty} 💵)</span></button>`).join('')}
+        ${connected ? `<button class="mp-target-btn ${selectedGiftTarget === '__PEER__' ? 'on' : ''}" onclick="selectGiftPlayer('__PEER__')">🌐 ${escHTML(peer || 'Connected Friend')}</button>` : ''}
+        ${!otherLocalPlayers.length && !connected ? `<span style="font-size:12px;opacity:.65">Add another player above or connect in the Connect tab.</span>` : ''}
+      </div>
+      ${selectedGiftTarget ? `
+        <div class="mp-gift-panel">
+          <p class="res" style="margin:0 0 8px">Give to <b>${escHTML(targetLabel)}</b>:</p>
+          <div class="row" style="margin-top:0">
+            <button class="chip ${giftCurrency === 'clean' ? 'on' : ''}" onclick="setGiftCurrency('clean')">🪙 Coins</button>
+            <button class="chip ${giftCurrency === 'dirty' ? 'on' : ''}" onclick="setGiftCurrency('dirty')">💵 Dirty Money</button>
+          </div>
+          <div class="row">
+            <button class="b" onclick="giftCoinsToPlayer(100)">+100 ${giftSym}</button>
+            <button class="b" onclick="giftCoinsToPlayer(500)">+500 ${giftSym}</button>
+            <button class="b" onclick="giftCoinsToPlayer(2500)">+2,500 ${giftSym}</button>
+            <button class="b" onclick="giftCoinsToPlayer(10000)">+10,000 ${giftSym}</button>
+          </div>
+          <div class="row">
+            <input id="giftCustomAmt" type="number" min="1" step="1" placeholder="Custom ${giftCurrency === 'dirty' ? 'dirty money' : 'coins'}..." style="flex:1" onkeydown="if(event.key==='Enter'&&this.value)giftCoinsToPlayer(this.value)">
+            <button class="b" onclick="const i=$('#giftCustomAmt');if(i&&i.value){giftCoinsToPlayer(i.value);i.value=''}">Send</button>
+          </div>
+        </div>
+      ` : ''}
+      <hr style="border:0;border-top:1px solid var(--bd2);margin:12px 0">
+      <h3>🌐 Connected Player Control</h3>
+      <p style="font-size:13px;opacity:.85">${connected ? '🟢 Target: <b>' + escHTML(peer || 'Connected Player') + '</b>' : '⚪ Connect with another player in the Connect tab first.'}</p>
+      <div class="row">
+        <button class="chip danger" ${connected ? '' : 'disabled style="opacity:.45;cursor:not-allowed"'} onclick="cheatRemoteAction('coins')">💸 Reset Their Coins</button>
+        <button class="chip danger" ${connected ? '' : 'disabled style="opacity:.45;cursor:not-allowed"'} onclick="cheatRemoteAction('all')">💥 Reset Everything</button>
+      </div>
+    </div>
+    `) : ''}`;
+
+  const plist = $('#plist');
+  Object.keys(S.p).forEach(n => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.style.justifyContent = 'space-between';
+    const label = document.createElement('span');
+    label.textContent = (n === S.c ? '⭐ ' : '') + n;
+    const actions = document.createElement('span');
+    const useBtn = document.createElement('button');
+    useBtn.className = 'chip';
+    useBtn.textContent = 'Use';
+    useBtn.onclick = () => switchPlayer(n);
+    const delBtn = document.createElement('button');
+    delBtn.className = 'chip' + (confirmDelPlayer === n ? ' danger confirming' : '');
+    delBtn.textContent = confirmDelPlayer === n ? 'Confirm?' : 'Delete';
+    delBtn.onclick = () => delP(n);
+    actions.append(useBtn, ' ', delBtn);
+    row.append(label, actions);
+    plist.appendChild(row);
+  });
+}
+
+/* ---------- PWA MANIFEST & BOOT ---------- */
+try {
+  const ic = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#000"/><text x="50" y="70" font-size="60" text-anchor="middle">🎰</text></svg>');
+  const l = document.createElement('link');
+  l.rel = 'manifest';
+  l.href = URL.createObjectURL(new Blob([JSON.stringify({ name: 'Lucky Vault', short_name: 'Vault', start_url: location.href, display: 'standalone', background_color: '#000000', theme_color: '#000000', icons: [{ src: ic, sizes: 'any', type: 'image/svg+xml' }] })], { type: 'application/manifest+json' }));
+  document.head.appendChild(l);
+} catch (e) {}
+
+save();
+refresh();
+go('casino');
+</script>
+</body>
 </html>
